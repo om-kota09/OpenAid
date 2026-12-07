@@ -20,7 +20,7 @@ env:
 
 jobs:
   api:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -60,7 +60,7 @@ jobs:
           git diff --exit-code -- ../../packages/api-client/openapi.json
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: apps/web
@@ -84,7 +84,7 @@ jobs:
       - run: npm run typecheck
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [api, web]
     services:
       postgres:
@@ -134,7 +134,7 @@ jobs:
           retention-days: 7
 
   containers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [api, web]
     steps:
       - uses: actions/checkout@v4
