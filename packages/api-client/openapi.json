@@ -355,6 +355,11 @@
             "title": "Distances",
             "type": "boolean"
           },
+          "from_query": {
+            "default": false,
+            "title": "From Query",
+            "type": "boolean"
+          },
           "in_launch_region": {
             "title": "In Launch Region",
             "type": "boolean"

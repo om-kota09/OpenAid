@@ -167,6 +167,22 @@ TOWN_POINTS: dict[str, tuple[float, float]] = {
 }
 
 
+_ZIP_WORD = re.compile(r"(?<!\d)(\d{5})(?:-\d{4})?(?!\d)")
+
+
+def split_zip(text: str) -> tuple[str | None, str]:
+    """An Illinois ZIP code typed among the search words, and the words without it (D-042).
+
+    "food pantry 60608" -> ("60608", "food pantry"). Only codes in the Census table count, so
+    other numbers (a case number, a street number) stay as typed.
+    """
+    for match in _ZIP_WORD.finditer(text):
+        if match.group(1) in ZIPS:
+            rest = (text[: match.start()] + " " + text[match.end() :]).strip()
+            return match.group(1), re.sub(r"\s+", " ", rest)
+    return None, text
+
+
 def resolve_area(value: str) -> ResolvedArea:
     raw = value.strip()
     key = raw.lower()

@@ -137,3 +137,9 @@ Short records. "Assumption" means a product default chosen up front, not researc
   - Only the curated cities in `geo.py` resolve to counties. The town points only say where to measure from, so a town missing from the curated list still asks for a county. A test checks that every curated city has a point.
   - Counties still give no distances: a county is too large for "about N miles" to mean anything. The search response says whether distances apply (`area.distances`), and the sort control is shown only then.
   - Coverage is unchanged: a town search shows the same services as a search for its county, in a different order.
+- **D-042 (2026-10-06) A ZIP code typed with the search words is used as the area.**
+  - Before, "legal help near 60505" searched for the word "60505", which no listing contains. It ignored the ZIP and showed services from any county, and "food 60608" found nothing.
+  - Now the search API looks for an Illinois ZIP in the words (`geo.split_zip`; only codes in the Census table count, so a case or street number is left alone). When no area is chosen, the ZIP becomes the area: county coverage, distances and the nearest-office sort all apply. Either way, the ZIP is dropped from the words.
+  - An area the person chose always wins over a ZIP in the words. The response flags `area.from_query`, and the results page says "Showing services for ZIP code 60505, taken from your search words".
+  - The words, including the ZIP, still never go into the URL (D-008). The ZIP is not written to the address bar either; it is used only for that search.
+  - Town names in the words are not treated this way: they often appear in organization names ("Legal Aid Chicago"), so removing them would hide matches.

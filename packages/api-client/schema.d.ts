@@ -630,6 +630,11 @@ export interface components {
              * @default false
              */
             distances: boolean;
+            /**
+             * From Query
+             * @default false
+             */
+            from_query: boolean;
             /** In Launch Region */
             in_launch_region: boolean;
             /**

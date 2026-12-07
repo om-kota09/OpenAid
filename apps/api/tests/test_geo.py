@@ -84,3 +84,14 @@ def test_curated_towns_carry_a_census_point_for_distances():
     # Spellings that resolve to the same town share its point; counties have none.
     assert resolve_area("Saint Charles").point == resolve_area("St. Charles").point
     assert resolve_area("Kane County").point is None
+
+
+def test_an_illinois_zip_is_found_among_search_words():
+    from openaid_api.geo import split_zip
+
+    assert split_zip("food pantry 60608") == ("60608", "food pantry")
+    assert split_zip("help near 60505-1234 please") == ("60505", "help near please")
+    assert split_zip("60123") == ("60123", "")
+    # Other numbers stay as typed: not Illinois, too long, or part of a longer number.
+    assert split_zip("lawyer 90210") == (None, "lawyer 90210")
+    assert split_zip("case 606081234") == (None, "case 606081234")

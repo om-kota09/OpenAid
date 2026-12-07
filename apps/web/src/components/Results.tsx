@@ -298,6 +298,13 @@ export function Results({ locale }: { locale: Locale }) {
               />
             </Notice>
           )}
+          {data?.area?.from_query && (
+            <Notice>
+              <p>
+                <bdi dir="ltr">{t.results.areaFromQuery(data.area.query)}</bdi>
+              </p>
+            </Notice>
+          )}
           {data?.area && !data.area.in_launch_region && <Notice>{t.results.outOfRegion}</Notice>}
 
           {areaError && (

@@ -113,6 +113,7 @@ export const en = {
     prev: "Previous page",
     next: "Next page",
     page: (p: number, total: number) => `Page ${p} of ${total}`,
+    areaFromQuery: (zip: string) => `Showing services for ZIP code ${zip}, taken from your search words.`,
     sortLabel: "Sort by",
     sortRelevance: "Best match",
     sortNearest: "Nearest office",

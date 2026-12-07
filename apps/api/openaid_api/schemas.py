@@ -58,6 +58,8 @@ class AreaInfo(BaseModel):
     kind: Literal["county", "city", "zip"] = "county"
     # True when distances are measured from this place: ZIP codes and towns, not counties.
     distances: bool = False
+    # True when the ZIP code was found in the search words rather than the area field (D-042).
+    from_query: bool = False
 
 
 class ResultCard(BaseModel):

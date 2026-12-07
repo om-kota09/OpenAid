@@ -114,6 +114,7 @@ export const ar: Dictionary = {
     prev: "الصفحة السابقة",
     next: "الصفحة التالية",
     page: (p: number, total: number) => `الصفحة ${p} من ${total}`,
+    areaFromQuery: (zip: string) => `نعرض الخدمات للرمز البريدي ${zip} الوارد في كلمات البحث.`,
     sortLabel: "الترتيب حسب",
     sortRelevance: "الأكثر تطابقًا",
     sortNearest: "أقرب مكتب",

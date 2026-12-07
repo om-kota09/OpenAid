@@ -121,6 +121,7 @@ export const es: Dictionary = {
     prev: "Página anterior",
     next: "Página siguiente",
     page: (p: number, total: number) => `Página ${p} de ${total}`,
+    areaFromQuery: (zip: string) => `Mostramos servicios para el código postal ${zip}, tomado de su búsqueda.`,
     sortLabel: "Ordenar por",
     sortRelevance: "Mejor coincidencia",
     sortNearest: "Oficina más cercana",

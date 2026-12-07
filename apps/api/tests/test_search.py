@@ -201,3 +201,21 @@ def test_town_searches_measure_distances_from_the_town(client):
     county = search(client, area="IL-kane", page_size=50)
     assert county["area"]["distances"] is False
     assert sorted(slugs(res)) == sorted(slugs(county))
+
+
+def test_a_zip_typed_with_the_words_becomes_the_area(client):
+    # 60505 is Aurora, Kane County. Before D-042 "legal help near 60505" ignored the ZIP.
+    res = search(client, q="legal help near 60505", page_size=50)
+    assert res["area"]["counties"] == ["IL-kane"] and res["area"]["from_query"] is True
+    assert "willow-immigration-services" not in slugs(res)  # Will County only
+    assert "riverbend-immigration-consultations" in slugs(res)
+    assert any(i["distance_miles"] is not None for i in res["items"])
+    # Only the ZIP: every Kane result, as if it had been typed in the area field.
+    only = search(client, q="60505", page_size=50)
+    assert only["total"] == search(client, area="60505", page_size=50)["total"] > 0
+
+
+def test_a_chosen_area_wins_over_a_zip_in_the_words(client):
+    res = search(client, q="legal 60505", area="IL-will", page_size=50)
+    assert res["area"]["counties"] == ["IL-will"] and res["area"]["from_query"] is False
+    assert "willow-immigration-services" in slugs(res)

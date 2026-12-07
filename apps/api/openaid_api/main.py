@@ -28,6 +28,7 @@ from .geo import (
     UnknownArea,
     ZipNotSupported,
     resolve_area,
+    split_zip,
 )
 from .models import CorrectionReport, Service, ServiceSource
 from .plans import PlanError
@@ -187,6 +188,14 @@ def create_app() -> FastAPI:
         req: SearchRequest, request: Request, session: Session = Depends(get_session)
     ) -> SearchResponse:
         ratelimit.check(session, request, "search")
+        # A ZIP code typed among the words ("food 60608") never matches listing text; use it
+        # as the area when none is chosen, and drop it from the words either way (D-042).
+        from_query = False
+        if req.q:
+            zip_code, words = split_zip(req.q)
+            if zip_code:
+                from_query = not req.area
+                req = req.model_copy(update={"q": words or None, "area": req.area or zip_code})
         area = None
         if req.area:
             try:
@@ -245,6 +254,7 @@ def create_app() -> FastAPI:
                 in_launch_region=area.in_launch_region,
                 kind=area.kind,  # type: ignore[arg-type]
                 distances=area.point is not None,
+                from_query=from_query,
             )
             if area
             else None,

@@ -313,6 +313,18 @@ test("a town search can also sort by nearest office; a county search cannot", as
   await expect(page.getByLabel("Trier par")).toHaveCount(0);
 });
 
+test("a ZIP code typed with the search words is used as the area", async ({ page }) => {
+  await page.goto("/en/resources");
+  await page.getByRole("searchbox").fill("legal help near 60505");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByText("Showing services for ZIP code 60505, taken from your search words.")).toBeVisible();
+  await expect(page.getByRole("article").filter({ hasText: "Immigration legal consultations" })).toBeVisible();
+  // Will County only: not shown for an Aurora ZIP.
+  await expect(page.getByRole("article").filter({ hasText: "Immigration legal services" })).toHaveCount(0);
+  await expect(page).not.toHaveURL(/60505/); // search words stay out of the URL
+  await expectNoSeriousAxeViolations(page);
+});
+
 test("detail page: office map in Spanish, loaded only on request", async ({ page }) => {
   await page.route("https://tile.openstreetmap.org/**", (route) =>
     route.fulfill({ contentType: "image/png", body: PIXEL }),
