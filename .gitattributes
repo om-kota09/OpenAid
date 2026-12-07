@@ -1,0 +1,6 @@
+# Store and check out text files with LF on every platform. Shell scripts run in Linux
+# containers and CI, and Prettier expects LF, so a Windows checkout must not convert them.
+* text=auto eol=lf
+
+# The CSV template keeps the CRLF line endings spreadsheet programs write.
+*.csv -text
