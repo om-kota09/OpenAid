@@ -27,7 +27,7 @@ A few things make search work for the people it's meant for:
 - **Cross-language vocabulary.** A small hand-written table maps French, Arabic and Spanish words ("avocat", "محامي", "abogado") to the English terms listings use, so non-English searches find English records.
 - **Forgiving input.** Typos are corrected against words that actually appear in published listings (and the correction is shown). Everyday sentences fall back to partial matches, labelled as such, instead of an empty page. ZIP codes resolve to counties through a table built from the Census ZCTA-county relationship file.
 
-Search behaviour was measured on fixed query sets kept separate from tuning; the numbers and what didn't work (including a multilingual embedding model that couldn't tell unanswerable questions apart from real ones) are in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Measured results.** `scripts/run_benchmarks.py` runs 138 hand-labelled queries against the current code and writes [data/eval/RESULTS.md](data/eval/RESULTS.md). On the latest run, Ask's average top-5 recall (the share of a question's relevant services found in the top 5) was 0.898 over the 77 answerable questions and 0.921 over the 42 held-out ones, and directory search over the real data had Recall@10 of 0.81 (dev) and 0.82 (held-out). The query sets were written for this project and haven't been reviewed by anyone outside it. What didn't work, such as a multilingual embedding model that couldn't tell unanswerable questions from real ones, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 **Ask.** `/ask` answers a plain-language question from published listings only. Retrieval is lexical over per-section chunks of each listing, tagged with the listing's version so an edited or withdrawn listing is never quoted. The answer provider sits behind a strict validator: every cited source must come from the retrieved set, every quote must appear verbatim in its passage, and links or markup are rejected. If validation fails twice, the matched services are shown instead of an answer. Questions like "do I qualify?" get services and a note that OpenAid can't decide eligibility. The only provider included is a deterministic extractive one, so no model API is called.
 
@@ -73,6 +73,7 @@ To browse the real dataset instead of the demo one, see "Data import" in [docs/O
 ```bash
 scripts/check.sh                    # ruff, mypy, pytest, contract check, eslint, prettier, tsc, Vitest, next build
 (cd apps/web && npx playwright test)  # browser journeys and accessibility checks
+python scripts/run_benchmarks.py <url of an empty database>   # evaluation sets, writes data/eval/RESULTS.md
 ```
 
 ## Status and limits
