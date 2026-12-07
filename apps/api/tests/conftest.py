@@ -28,6 +28,12 @@ os.environ["OPENAID_AUTH_JWKS_URL"] = "https://auth.test/.well-known/jwks.json"
 os.environ["OPENAID_AUTH_ISSUER"] = "https://auth.test/auth/v1"
 os.environ["OPENAID_AUTH_AUDIENCE"] = "authenticated"
 
+# Tests configure themselves through the environment above; a developer's apps/api/.env
+# (identity provider, assistant key) must not leak into them.
+from openaid_api.config import Settings  # noqa: E402
+
+Settings.model_config["env_file"] = None
+
 API_DIR = Path(__file__).resolve().parents[1]
 FIXTURE = API_DIR.parents[1] / "data" / "fixtures" / "demo.json"
 
