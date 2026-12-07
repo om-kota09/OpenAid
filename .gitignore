@@ -1,0 +1,32 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Dependencies and caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Build output
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+apps/web/*.tsbuildinfo
+
+# Test and local artifacts
+apps/web/test-results/
+apps/web/playwright-report/
+*.log
+pgdata/
+uploads/
+tmp/
+
+# Deployment secrets
+deploy/*.env
+apps/api/var/

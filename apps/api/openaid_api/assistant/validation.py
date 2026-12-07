@@ -1,0 +1,93 @@
+"""Check a provider's raw output before anything reaches a user.
+
+Checks: JSON and schema, source IDs from the retrieved allowlist only, quoted text present in
+a cited passage, next-step resources from the retrieved services only, no links or markup in
+answer text. Citation existence is not proof of support; see docs/DECISIONS.md D-023.
+"""
+
+import json
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from .retrieval import Passage
+
+Outcome = Literal["answered", "needs_clarification", "insufficient_evidence"]
+LimitationCode = Literal[
+    "no_eligibility_determination",
+    "sources_conflict",
+    "stale_source",
+    "provider_text_in_english",
+    "coverage_unknown",
+    "provider_timeout",
+    "provider_rate_limited",
+    "provider_unavailable",
+    "budget_exhausted",
+    "answer_not_verified",
+    "no_matching_services",
+    "outside_launch_region",
+    "demo_data",
+]
+
+
+class DraftSection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=600)
+    quote: str = Field(min_length=1, max_length=600)
+    source_ids: list[str] = Field(min_length=1, max_length=4)
+
+
+class DraftStep(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    resource_id: str = Field(max_length=160)
+    action: Literal["contact", "visit", "call", "read"]
+
+
+class DraftAnswer(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    outcome: Outcome
+    sections: list[DraftSection] = Field(default_factory=list, max_length=4)
+    next_steps: list[DraftStep] = Field(default_factory=list, max_length=5)
+    limitations: list[LimitationCode] = Field(default_factory=list, max_length=6)
+    clarifying_question: str | None = Field(default=None, max_length=300)
+
+
+_LINK_OR_MARKUP = re.compile(r"(https?://|www\.|<[a-z/!]|\]\(|javascript:)", re.IGNORECASE)
+_SPACE = re.compile(r"\s+")
+
+
+def _norm(text: str) -> str:
+    return _SPACE.sub(" ", text).strip().casefold()
+
+
+def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, list[str]]:
+    """Return (answer, []) when valid, else (None, problems). Problems never echo raw text."""
+    try:
+        answer = DraftAnswer.model_validate(json.loads(raw))
+    except json.JSONDecodeError:
+        return None, ["output is not valid JSON"]
+    except ValidationError as exc:
+        return None, [f"schema: {'.'.join(map(str, e['loc']))} {e['type']}" for e in exc.errors()]
+
+    by_id = {p.id: p for p in passages}
+    services = {p.service_slug for p in passages}
+    problems: list[str] = []
+    for i, section in enumerate(answer.sections):
+        unknown = [sid for sid in section.source_ids if sid not in by_id]
+        if unknown:
+            problems.append(f"sections.{i}: source IDs not in the retrieved allowlist")
+            continue
+        if not any(_norm(section.quote) in _norm(by_id[sid].text) for sid in section.source_ids):
+            problems.append(f"sections.{i}: quote not found in the cited sources")
+        for field_name in ("text", "quote"):
+            if _LINK_OR_MARKUP.search(getattr(section, field_name)):
+                problems.append(f"sections.{i}.{field_name}: links or markup are not allowed")
+    for i, step in enumerate(answer.next_steps):
+        if step.resource_id not in services:
+            problems.append(f"next_steps.{i}: resource not among the retrieved services")
+    if answer.clarifying_question and _LINK_OR_MARKUP.search(answer.clarifying_question):
+        problems.append("clarifying_question: links or markup are not allowed")
+    if answer.outcome == "answered" and not answer.sections:
+        problems.append("outcome answered needs at least one section")
+    return (None, problems) if problems else (answer, [])

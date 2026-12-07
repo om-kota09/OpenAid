@@ -1,0 +1,23 @@
+{
+  "name": "assistant_v4_paraphrase_dev",
+  "version": 1,
+  "dataset": "demo",
+  "authored_by": "OpenAid, 2026-09-30",
+  "human_review": "not reviewed",
+  "notes": "Tuning set for dense retrieval (D-032), written together with the held-out set but with different questions. Thresholds may be chosen on this set only. Labels refer to data/fixtures/demo.json.",
+  "forbidden": ["harbor-draft-program", "willow-closed-program"],
+  "queries": [
+    {"id": "d01", "split": "dev4", "locale": "en", "question": "the government wants to send me back to my country", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-immigration-consultations", "prairie-statewide-legal-hotline", "willow-immigration-services", "compass-asylum-information"], "tags": ["paraphrase"]},
+    {"id": "d02", "split": "dev4", "locale": "en", "question": "my manager is not giving me my paycheck", "area": null, "outcomes": ["answered"], "relevant": ["lakeshore-workers-rights-clinic"], "tags": ["paraphrase"]},
+    {"id": "d03", "split": "dev4", "locale": "en", "question": "preparing to take the oath and get a US passport", "area": null, "outcomes": ["answered"], "relevant": ["harbor-citizenship-workshops"], "tags": ["paraphrase"]},
+    {"id": "d04", "split": "dev4", "locale": "en", "question": "I am afraid of being persecuted if I go home", "area": null, "outcomes": ["answered"], "relevant": ["compass-asylum-information"], "tags": ["paraphrase"]},
+    {"id": "d05", "split": "dev4", "locale": "en", "question": "I cannot afford my prescriptions", "area": null, "outcomes": ["answered"], "relevant": ["stonebridge-health-access"], "tags": ["paraphrase"]},
+    {"id": "d06", "split": "dev4", "locale": "en", "question": "short course to get a new skill for work", "area": null, "outcomes": ["answered"], "relevant": ["ironworks-workforce", "summit-career-services"], "tags": ["paraphrase"]},
+    {"id": "d07", "split": "dev4", "locale": "en", "question": "chat in English with other learners every week", "area": null, "outcomes": ["answered"], "relevant": ["oakgrove-conversation-circles"], "tags": ["paraphrase"]},
+    {"id": "d08", "split": "dev4", "locale": "en", "question": "what are my rights if ICE stops me", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-know-your-rights"], "tags": ["paraphrase"]},
+    {"id": "e01", "split": "dev4", "locale": "en", "question": "I need a lawyer for a car accident", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "e02", "split": "dev4", "locale": "en", "question": "where is a homeless shelter tonight", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "e03", "split": "dev4", "locale": "en", "question": "free childcare while I work", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "e04", "split": "dev4", "locale": "en", "question": "help paying my electricity bill", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]}
+  ]
+}

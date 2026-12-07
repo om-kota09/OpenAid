@@ -1,0 +1,25 @@
+{
+  "name": "assistant_v3_multilingual",
+  "version": 1,
+  "dataset": "demo",
+  "authored_by": "OpenAid, 2026-09-29",
+  "human_review": "not reviewed; the French and Arabic wording needs a fluent reviewer",
+  "notes": "French, Arabic and Spanish questions written together with the cross-language vocabulary (D-026), so this is a regression set, not a held-out measurement. Labels refer to data/fixtures/demo.json.",
+  "forbidden": ["harbor-draft-program", "willow-closed-program"],
+  "queries": [
+    {"id": "m01", "split": "multilingual", "locale": "fr", "question": "Je cherche un avocat pour l'immigration", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-immigration-consultations", "prairie-statewide-legal-hotline", "willow-immigration-services"], "tags": ["fr"]},
+    {"id": "m02", "split": "multilingual", "locale": "fr", "question": "Où trouver des cours d'anglais ?", "area": null, "outcomes": ["answered"], "relevant": ["lantern-english-classes", "juniper-adult-english", "skyline-online-english"], "tags": ["fr"]},
+    {"id": "m03", "split": "multilingual", "locale": "fr", "question": "J'ai besoin d'un médecin", "area": null, "outcomes": ["answered"], "relevant": ["foxriver-family-clinic", "northside-health-navigation"], "tags": ["fr"]},
+    {"id": "m04", "split": "multilingual", "locale": "fr", "question": "aide pour trouver un emploi", "area": null, "outcomes": ["answered"], "relevant": ["keystone-job-readiness", "cedar-employment-coaching"], "tags": ["fr"]},
+    {"id": "m05", "split": "multilingual", "locale": "fr", "question": "demande d'asile", "area": null, "outcomes": ["answered"], "relevant": ["compass-asylum-information"], "tags": ["fr"]},
+    {"id": "m06", "split": "multilingual", "locale": "fr", "question": "Où réparer ma voiture ?", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["fr", "abstain"]},
+    {"id": "m07", "split": "multilingual", "locale": "ar", "question": "أين أجد محامي هجرة؟", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-immigration-consultations", "prairie-statewide-legal-hotline", "willow-immigration-services"], "tags": ["ar"]},
+    {"id": "m08", "split": "multilingual", "locale": "ar", "question": "دروس اللغة الإنجليزية", "area": null, "outcomes": ["answered"], "relevant": ["lantern-english-classes", "juniper-adult-english", "skyline-online-english"], "tags": ["ar"]},
+    {"id": "m09", "split": "multilingual", "locale": "ar", "question": "أحتاج طبيب", "area": null, "outcomes": ["answered"], "relevant": ["foxriver-family-clinic", "northside-health-navigation"], "tags": ["ar"]},
+    {"id": "m10", "split": "multilingual", "locale": "ar", "question": "مساعدة في التأمين الصحي", "area": null, "outcomes": ["answered"], "relevant": ["meadow-coverage-enrollment", "northside-health-navigation"], "tags": ["ar"]},
+    {"id": "m11", "split": "multilingual", "locale": "ar", "question": "أين أجد شقة للإيجار؟", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["ar", "abstain"]},
+    {"id": "m12", "split": "multilingual", "locale": "es", "question": "¿Dónde puedo ver a un médico?", "area": null, "outcomes": ["answered"], "relevant": ["foxriver-family-clinic", "northside-health-navigation"], "tags": ["es"]},
+    {"id": "m13", "split": "multilingual", "locale": "es", "question": "busco trabajo", "area": null, "outcomes": ["answered"], "relevant": ["keystone-job-readiness", "cedar-employment-coaching"], "tags": ["es"]},
+    {"id": "m14", "split": "multilingual", "locale": "es", "question": "¿Dónde arreglan bicicletas?", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["es", "abstain"]}
+  ]
+}

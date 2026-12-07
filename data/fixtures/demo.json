@@ -1,0 +1,1231 @@
+{
+ "dataset": "demo",
+ "label": "SYNTHETIC DEMO DATA. All organizations, services and contact details are fictional.",
+ "sources": [
+  {
+   "key": "demo",
+   "url": "https://example.org/demo-source/",
+   "publisher": "Synthetic demo source (not a real publisher)",
+   "retrieved_at": "2026-09-02T15:00:00Z",
+   "usage_notes": "Synthetic, for development only."
+  }
+ ],
+ "organizations": [
+  {
+   "external_id": "riverbend",
+   "name": "Riverbend Immigrant Legal Center (demo)",
+   "website": "https://example.org/riverbend"
+  },
+  {
+   "external_id": "prairie",
+   "name": "Prairie State Legal Line (demo)",
+   "website": "https://example.org/prairie"
+  },
+  {
+   "external_id": "lakeshore",
+   "name": "Lakeshore Justice Project (demo)",
+   "website": "https://example.org/lakeshore"
+  },
+  {
+   "external_id": "harbor",
+   "name": "Harbor Citizenship Network (demo)",
+   "website": "https://example.org/harbor"
+  },
+  {
+   "external_id": "compass",
+   "name": "Compass Asylum Information Line (demo)",
+   "website": "https://example.org/compass"
+  },
+  {
+   "external_id": "willow",
+   "name": "Willow Valley Legal Services (demo)",
+   "website": "https://example.org/willow"
+  },
+  {
+   "external_id": "northside",
+   "name": "Northside Community Health Navigators (demo)",
+   "website": "https://example.org/northside"
+  },
+  {
+   "external_id": "meadow",
+   "name": "Meadow Health Enrollment Partners (demo)",
+   "website": "https://example.org/meadow"
+  },
+  {
+   "external_id": "foxriver",
+   "name": "Fox River Family Clinic (demo)",
+   "website": "https://example.org/foxriver"
+  },
+  {
+   "external_id": "stonebridge",
+   "name": "Stonebridge Health Access (demo)",
+   "website": "https://example.org/stonebridge"
+  },
+  {
+   "external_id": "beacon",
+   "name": "Beacon Coverage Helpline (demo)",
+   "website": "https://example.org/beacon"
+  },
+  {
+   "external_id": "keystone",
+   "name": "Keystone Workforce Center (demo)",
+   "website": "https://example.org/keystone"
+  },
+  {
+   "external_id": "cedar",
+   "name": "Cedar Job Readiness Program (demo)",
+   "website": "https://example.org/cedar"
+  },
+  {
+   "external_id": "summit",
+   "name": "Summit Career Services (demo)",
+   "website": "https://example.org/summit"
+  },
+  {
+   "external_id": "ironworks",
+   "name": "Ironworks Workforce Alliance (demo)",
+   "website": "https://example.org/ironworks"
+  },
+  {
+   "external_id": "openpath",
+   "name": "Open Path Resume Lab (demo)",
+   "website": "https://example.org/openpath"
+  },
+  {
+   "external_id": "lantern",
+   "name": "Lantern English Classes (demo)",
+   "website": "https://example.org/lantern"
+  },
+  {
+   "external_id": "brightwater",
+   "name": "Brightwater Literacy Council (demo)",
+   "website": "https://example.org/brightwater"
+  },
+  {
+   "external_id": "oakgrove",
+   "name": "Oak Grove Library Conversation Circles (demo)",
+   "website": "https://example.org/oakgrove"
+  },
+  {
+   "external_id": "skyline",
+   "name": "Skyline Online English (demo)",
+   "website": "https://example.org/skyline"
+  },
+  {
+   "external_id": "juniper",
+   "name": "Juniper Adult Learning (demo)",
+   "website": "https://example.org/juniper"
+  }
+ ],
+ "services": [
+  {
+   "external_id": "demo-riverbend-immigration-consultations",
+   "slug": "riverbend-immigration-consultations",
+   "organization": "riverbend",
+   "name": "Immigration legal consultations",
+   "description": "Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions.",
+   "description_es": "Consultas gratuitas con abogados de inmigración sobre peticiones familiares, renovaciones y otras preguntas.",
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "in_person",
+    "phone"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": "Residents of Kane and DuPage counties. Income limits apply according to the source.",
+   "what_to_bring": [
+    "Any immigration notices you have received",
+    "A photo ID if you have one"
+   ],
+   "phone": "(312) 555-0101",
+   "url": "https://example.org/riverbend-immigration-consultations",
+   "synonyms": "abogado inmigración attorney lawyer immigration",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-kane",
+    "IL-dupage"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "101 Example Ave",
+     "city": "Aurora",
+     "county_code": "IL-kane",
+     "hours": null,
+     "latitude": 41.76753,
+     "longitude": -88.29066
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "We offer free consultations to residents of Kane and DuPage counties, in English and Spanish.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-prairie-statewide-legal-hotline",
+   "slug": "prairie-statewide-legal-hotline",
+   "organization": "prairie",
+   "name": "Statewide immigration legal hotline",
+   "description": "Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois.",
+   "description_es": "Ayuda por teléfono y en línea para preguntas legales de inmigración en todo Illinois.",
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "phone",
+    "online"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0102",
+   "url": "https://example.org/prairie-statewide-legal-hotline",
+   "synonyms": "abogado hotline línea legal immigration",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "pl"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-lakeshore-workers-rights-clinic",
+   "slug": "lakeshore-workers-rights-clinic",
+   "organization": "lakeshore",
+   "name": "Workers' rights legal clinic",
+   "description": "Legal advice on unpaid wages, workplace safety and employment discrimination for Cook County workers.",
+   "description_es": null,
+   "categories": [
+    "legal",
+    "employment"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": "Serves people who live or work in Cook County. The office is in Elgin.",
+   "what_to_bring": null,
+   "phone": "(312) 555-0103",
+   "url": "https://example.org/lakeshore-workers-rights-clinic",
+   "synonyms": "wage theft salario trabajo",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-cook"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "103 Example Ave",
+     "city": "Elgin",
+     "county_code": "IL-kane",
+     "hours": null,
+     "latitude": 42.04349,
+     "longitude": -88.2384
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-harbor-citizenship-workshops",
+   "slug": "harbor-citizenship-workshops",
+   "organization": "harbor",
+   "name": "Citizenship application workshops",
+   "description": "Group workshops that help eligible permanent residents prepare a naturalization application.",
+   "description_es": null,
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "unknown",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0104",
+   "url": "https://example.org/harbor-citizenship-workshops",
+   "synonyms": "naturalization ciudadanía N-400",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-dupage"
+   ],
+   "languages": [],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "104 Example Ave",
+     "city": "Wheaton",
+     "county_code": "IL-dupage",
+     "hours": null,
+     "latitude": 41.88472,
+     "longitude": -88.10844
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-compass-asylum-information",
+   "slug": "compass-asylum-information",
+   "organization": "compass",
+   "name": "Asylum information line",
+   "description": "National phone line with general information about the asylum process and how to find legal help.",
+   "description_es": null,
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "phone"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0105",
+   "url": "https://example.org/compass-asylum-information",
+   "synonyms": "asilo asylum refugee",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "US"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "ar"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-willow-immigration-services",
+   "slug": "willow-immigration-services",
+   "organization": "willow",
+   "name": "Immigration legal services",
+   "description": "Legal representation and advice for immigration matters for Will County residents.",
+   "description_es": null,
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "in_person",
+    "phone"
+   ],
+   "fee_status": "fees_vary",
+   "fee_details": "Fees depend on the type of case, according to the source.",
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0106",
+   "url": "https://example.org/willow-immigration-services",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-will"
+   ],
+   "languages": [
+    "en"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "106 Example Ave",
+     "city": "Joliet",
+     "county_code": "IL-will",
+     "hours": null,
+     "latitude": 41.54365,
+     "longitude": -88.04193
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-willow-closed-program",
+   "slug": "willow-closed-program",
+   "organization": "willow",
+   "name": "Former walk-in legal clinic",
+   "description": "This walk-in clinic has closed and is kept only for plan history.",
+   "description_es": null,
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [],
+   "fee_status": "unknown",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0107",
+   "url": "https://example.org/willow-closed-program",
+   "synonyms": null,
+   "publication_state": "archived",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-will"
+   ],
+   "languages": [
+    "en"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-harbor-draft-program",
+   "slug": "harbor-draft-program",
+   "organization": "harbor",
+   "name": "Draft: DACA renewal clinic",
+   "description": "Unpublished draft record awaiting review.",
+   "description_es": null,
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [],
+   "fee_status": "unknown",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0108",
+   "url": "https://example.org/harbor-draft-program",
+   "synonyms": null,
+   "publication_state": "draft",
+   "review_state": "unreviewed",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": null,
+   "areas": [
+    "IL-dupage"
+   ],
+   "languages": [],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-northside-health-navigation",
+   "slug": "northside-health-navigation",
+   "organization": "northside",
+   "name": "Community health navigation",
+   "description": "Navigators help people find clinics, understand medical bills and apply for health coverage.",
+   "description_es": "Navegadores ayudan a encontrar clínicas, entender facturas médicas y solicitar cobertura.",
+   "categories": [
+    "health"
+   ],
+   "delivery_modes": [
+    "in_person",
+    "phone"
+   ],
+   "fee_status": "sliding_scale",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0109",
+   "url": "https://example.org/northside-health-navigation",
+   "synonyms": "clínica salud seguro médico doctor",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-cook"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "zh"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "109 Example Ave",
+     "city": "Chicago",
+     "county_code": "IL-cook",
+     "hours": null,
+     "latitude": 41.85888,
+     "longitude": -87.67066
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-meadow-coverage-enrollment",
+   "slug": "meadow-coverage-enrollment",
+   "organization": "meadow",
+   "name": "Health coverage enrollment help",
+   "description": "Certified assisters help with health insurance applications and renewals.",
+   "description_es": null,
+   "categories": [
+    "health"
+   ],
+   "delivery_modes": [
+    "in_person",
+    "phone"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0110",
+   "url": "https://example.org/meadow-coverage-enrollment",
+   "synonyms": "insurance seguro medicaid enrollment",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-dupage"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "ar"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "110 Example Ave",
+     "city": "Addison",
+     "county_code": "IL-dupage",
+     "hours": null,
+     "latitude": 41.9314,
+     "longitude": -88.00862
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-foxriver-family-clinic",
+   "slug": "foxriver-family-clinic",
+   "organization": "foxriver",
+   "name": "Family clinic visits",
+   "description": "Primary care visits for adults and families, with payment based on income.",
+   "description_es": null,
+   "categories": [
+    "health"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "sliding_scale",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0111",
+   "url": "https://example.org/foxriver-family-clinic",
+   "synonyms": "clínica doctor médico",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [],
+   "languages": [
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "111 Example Ave",
+     "city": "Elgin",
+     "county_code": "IL-kane",
+     "hours": null,
+     "latitude": 42.03749,
+     "longitude": -88.2304
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-stonebridge-health-access",
+   "slug": "stonebridge-health-access",
+   "organization": "stonebridge",
+   "name": "Health access counseling",
+   "description": "Counselors explain options for low-cost care and prescriptions.",
+   "description_es": null,
+   "categories": [
+    "health"
+   ],
+   "delivery_modes": [],
+   "fee_status": "unknown",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0112",
+   "url": "https://example.org/stonebridge-health-access",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "needs_recheck",
+   "source_retrieved_at": "2025-10-01T15:00:00Z",
+   "source_checked_at": null,
+   "areas": [
+    "IL-will"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-beacon-coverage-helpline",
+   "slug": "beacon-coverage-helpline",
+   "organization": "beacon",
+   "name": "Coverage helpline",
+   "description": "A statewide phone helpline that answers questions about health coverage options.",
+   "description_es": null,
+   "categories": [
+    "health"
+   ],
+   "delivery_modes": [
+    "phone"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0113",
+   "url": "https://example.org/beacon-coverage-helpline",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-keystone-job-readiness",
+   "slug": "keystone-job-readiness",
+   "organization": "keystone",
+   "name": "Job readiness workshops",
+   "description": "Workshops on resumes, interviews and workplace rights, plus one-on-one job search coaching.",
+   "description_es": null,
+   "categories": [
+    "employment"
+   ],
+   "delivery_modes": [
+    "in_person",
+    "online"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0114",
+   "url": "https://example.org/keystone-job-readiness",
+   "synonyms": "empleo trabajo job resume",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-cook"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "pl"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "114 Example Ave",
+     "city": "Chicago",
+     "county_code": "IL-cook",
+     "hours": null,
+     "latitude": 41.85888,
+     "longitude": -87.66266
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-cedar-employment-coaching",
+   "slug": "cedar-employment-coaching",
+   "organization": "cedar",
+   "name": "Employment coaching",
+   "description": "Coaching and referrals to local employers for job seekers.",
+   "description_es": "Asesoría y referencias a empleadores locales para personas que buscan trabajo.",
+   "categories": [
+    "employment"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0115",
+   "url": "https://example.org/cedar-employment-coaching",
+   "synonyms": "empleo trabajo",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-kane"
+   ],
+   "languages": [
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "115 Example Ave",
+     "city": "Aurora",
+     "county_code": "IL-kane",
+     "hours": null,
+     "latitude": 41.76453,
+     "longitude": -88.29466
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-summit-career-services",
+   "slug": "summit-career-services",
+   "organization": "summit",
+   "name": "Career services",
+   "description": "Career assessments and training program referrals.",
+   "description_es": null,
+   "categories": [
+    "employment"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "fees_vary",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0116",
+   "url": "https://example.org/summit-career-services",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-dupage"
+   ],
+   "languages": [
+    "en"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "116 Example Ave",
+     "city": "Naperville",
+     "county_code": "IL-dupage",
+     "hours": null,
+     "latitude": 41.76767,
+     "longitude": -88.14143
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-ironworks-workforce",
+   "slug": "ironworks-workforce",
+   "organization": "ironworks",
+   "name": "Workforce training referrals",
+   "description": "Referrals to short-term job training programs.",
+   "description_es": null,
+   "categories": [
+    "employment"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0117",
+   "url": "https://example.org/ironworks-workforce",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-will"
+   ],
+   "languages": [],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "117 Example Ave",
+     "city": "Joliet",
+     "county_code": "IL-will",
+     "hours": null,
+     "latitude": 41.54665,
+     "longitude": -88.03393
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-openpath-resume-lab",
+   "slug": "openpath-resume-lab",
+   "organization": "openpath",
+   "name": "Online resume lab",
+   "description": "Self-paced online lessons and volunteer feedback on resumes.",
+   "description_es": null,
+   "categories": [
+    "employment"
+   ],
+   "delivery_modes": [
+    "online"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0118",
+   "url": "https://example.org/openpath-resume-lab",
+   "synonyms": "currículum resume",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "US"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-lantern-english-classes",
+   "slug": "lantern-english-classes",
+   "organization": "lantern",
+   "name": "English classes for adults",
+   "description": "Beginner to advanced English classes with evening options.",
+   "description_es": "Clases de inglés para adultos, de nivel principiante a avanzado, con horarios por la tarde.",
+   "categories": [
+    "language_learning"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0119",
+   "url": "https://example.org/lantern-english-classes",
+   "synonyms": "ESL inglés clases English",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-cook"
+   ],
+   "languages": [
+    "es",
+    "zh"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "119 Example Ave",
+     "city": "Chicago",
+     "county_code": "IL-cook",
+     "hours": null,
+     "latitude": 41.85888,
+     "longitude": -87.66666
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-brightwater-esl",
+   "slug": "brightwater-esl",
+   "organization": "brightwater",
+   "name": "ESL and literacy tutoring",
+   "description": "One-on-one tutoring in English reading and conversation.",
+   "description_es": null,
+   "categories": [
+    "language_learning"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0120",
+   "url": "https://example.org/brightwater-esl",
+   "synonyms": "ESL inglés tutor",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-kane"
+   ],
+   "languages": [
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "120 Example Ave",
+     "city": "Aurora",
+     "county_code": "IL-kane",
+     "hours": null,
+     "latitude": 41.76453,
+     "longitude": -88.28666
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-oakgrove-conversation-circles",
+   "slug": "oakgrove-conversation-circles",
+   "organization": "oakgrove",
+   "name": "English conversation circles",
+   "description": "Weekly informal conversation practice groups.",
+   "description_es": null,
+   "categories": [
+    "language_learning"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0121",
+   "url": "https://example.org/oakgrove-conversation-circles",
+   "synonyms": "ESL inglés conversación",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-dupage"
+   ],
+   "languages": [],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "121 Example Ave",
+     "city": "Wheaton",
+     "county_code": "IL-dupage",
+     "hours": null,
+     "latitude": 41.87572,
+     "longitude": -88.11244
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-skyline-online-english",
+   "slug": "skyline-online-english",
+   "organization": "skyline",
+   "name": "Online English courses",
+   "description": "Structured online English courses with live instructors.",
+   "description_es": null,
+   "categories": [
+    "language_learning"
+   ],
+   "delivery_modes": [
+    "online"
+   ],
+   "fee_status": "paid",
+   "fee_details": "Course fee required, according to the source.",
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0122",
+   "url": "https://example.org/skyline-online-english",
+   "synonyms": null,
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "US"
+   ],
+   "languages": [
+    "en"
+   ],
+   "locations": [],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-juniper-adult-english",
+   "slug": "juniper-adult-english",
+   "organization": "juniper",
+   "name": "Adult English and civics classes",
+   "description": "English classes that also prepare students for the civics part of the citizenship interview.",
+   "description_es": null,
+   "categories": [
+    "language_learning"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "sliding_scale",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0123",
+   "url": "https://example.org/juniper-adult-english",
+   "synonyms": "ESL inglés civics cívica",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-will"
+   ],
+   "languages": [
+    "es",
+    "ar"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "123 Example Ave",
+     "city": "Bolingbrook",
+     "county_code": "IL-will",
+     "hours": null,
+     "latitude": 41.7096,
+     "longitude": -88.06701
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  },
+  {
+   "external_id": "demo-riverbend-know-your-rights",
+   "slug": "riverbend-know-your-rights",
+   "organization": "riverbend",
+   "name": "Know your rights sessions",
+   "description": "Community sessions explaining rights during encounters with immigration officers.",
+   "description_es": "Sesiones comunitarias sobre sus derechos ante agentes de inmigración.",
+   "categories": [
+    "legal"
+   ],
+   "delivery_modes": [
+    "in_person"
+   ],
+   "fee_status": "free",
+   "fee_details": null,
+   "eligibility": null,
+   "what_to_bring": null,
+   "phone": "(312) 555-0124",
+   "url": "https://example.org/riverbend-know-your-rights",
+   "synonyms": "derechos rights",
+   "publication_state": "published",
+   "review_state": "source_checked",
+   "source_retrieved_at": "2026-09-02T15:00:00Z",
+   "source_checked_at": "2026-09-02T15:00:00Z",
+   "areas": [
+    "IL-cook"
+   ],
+   "languages": [
+    "es"
+   ],
+   "locations": [
+    {
+     "label": "Main office",
+     "address": "124 Example Ave",
+     "city": "Cicero",
+     "county_code": "IL-cook",
+     "hours": null,
+     "latitude": 41.84958,
+     "longitude": -87.75985
+    }
+   ],
+   "sources": [
+    {
+     "source": "demo",
+     "excerpt": "Synthetic excerpt for demo purposes.",
+     "supports": "description, coverage, languages"
+    }
+   ]
+  }
+ ]
+}

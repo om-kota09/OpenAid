@@ -1,0 +1,342 @@
+{
+  "set": "directory_everyday_v1",
+  "rows": [
+    {
+      "id": "e01",
+      "split": "dev",
+      "q": "I need a lawyer for my immigration case",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e02",
+      "split": "dev",
+      "q": "free english classes near me",
+      "results": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "elgin-community-college-esl",
+        "erie-house-english-classes",
+        "joliet-junior-college-esl",
+        "city-colleges-chicago-esl",
+        "college-of-dupage-english-classes"
+      ]
+    },
+    {
+      "id": "e03",
+      "split": "dev",
+      "q": "I don't have health insurance and need a doctor",
+      "results": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "access-dupage",
+        "cook-county-health-carelink",
+        "greater-family-health",
+        "erie-family-health-centers",
+        "vna-health-care-primary-care"
+      ]
+    },
+    {
+      "id": "e04",
+      "split": "dev",
+      "q": "help finding a job",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e05",
+      "split": "dev",
+      "q": "my family member was detained by ICE",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e06",
+      "split": "dev",
+      "q": "apply for medicaid",
+      "results": 2,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "vna-health-care-benefits-assistance",
+        "centro-de-informacion-public-benefits-help"
+      ]
+    },
+    {
+      "id": "e07",
+      "split": "dev",
+      "q": "citizenship test class",
+      "results": 2,
+      "recall": 0.5,
+      "precision": 0.5,
+      "top": [
+        "joliet-junior-college-citizenship-classes",
+        "city-colleges-chicago-esl"
+      ]
+    },
+    {
+      "id": "e08",
+      "split": "dev",
+      "q": "renew my DACA",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "e09",
+      "split": "dev",
+      "q": "someone to practice reading with me",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e10",
+      "split": "dev",
+      "q": "I was a doctor in my country and want to work in my field",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e11",
+      "split": "dev",
+      "q": "cheap clinic",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "e12",
+      "split": "dev",
+      "q": "asylum help",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "top": [
+        "nijc-immigration-court-helpdesk",
+        "upwardly-global-career-coaching",
+        "icirr-family-support-network-hotline"
+      ]
+    },
+    {
+      "id": "e13",
+      "split": "dev",
+      "q": "abogado gratis",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "prairie-state-legal-services-west-suburban",
+        "prairie-state-legal-services-joliet",
+        "legal-aid-chicago-civil-legal-help"
+      ]
+    },
+    {
+      "id": "e14",
+      "split": "dev",
+      "q": "clases de ingles gratis",
+      "results": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "elgin-community-college-esl",
+        "college-of-dupage-english-classes",
+        "city-colleges-chicago-esl",
+        "joliet-junior-college-esl",
+        "erie-house-english-classes"
+      ]
+    },
+    {
+      "id": "e15",
+      "split": "dev",
+      "q": "green card renewal",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "h01",
+      "split": "heldout",
+      "q": "I got a court date for deportation",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h02",
+      "split": "heldout",
+      "q": "learn english at night",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h03",
+      "split": "heldout",
+      "q": "help paying for hospital bills",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h04",
+      "split": "heldout",
+      "q": "resume help",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "upwardly-global-career-coaching",
+        "worknet-dupage-career-services",
+        "erie-house-workforce-career-support"
+      ]
+    },
+    {
+      "id": "h05",
+      "split": "heldout",
+      "q": "free legal advice",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h06",
+      "split": "heldout",
+      "q": "dentist without insurance",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h07",
+      "split": "heldout",
+      "q": "work permit application",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h08",
+      "split": "heldout",
+      "q": "my kids need health insurance",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "vna-health-care-benefits-assistance"
+      ]
+    },
+    {
+      "id": "h09",
+      "split": "heldout",
+      "q": "training for a better job",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h10",
+      "split": "heldout",
+      "q": "help becoming a US citizen",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h11",
+      "split": "heldout",
+      "q": "domestic violence immigration visa",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h12",
+      "split": "heldout",
+      "q": "medico sin seguro",
+      "results": 7,
+      "recall": 1.0,
+      "precision": 0.8,
+      "top": [
+        "access-dupage",
+        "greater-family-health",
+        "cook-county-health-carelink",
+        "erie-family-health-centers",
+        "vna-health-care-primary-care"
+      ]
+    },
+    {
+      "id": "h13",
+      "split": "heldout",
+      "q": "trabajo",
+      "results": 4,
+      "recall": 1.0,
+      "precision": 0.75,
+      "top": [
+        "worknet-dupage-career-services",
+        "erie-house-workforce-career-support",
+        "upwardly-global-career-coaching",
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "h14",
+      "split": "heldout",
+      "q": "tutor for adults who can't read",
+      "results": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "literacy-dupage-english-tutoring"
+      ]
+    },
+    {
+      "id": "h15",
+      "split": "heldout",
+      "q": "where can I get my immigration questions answered for free",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    }
+  ],
+  "dev": {
+    "queries": 15,
+    "zero_result_rate": 0.4,
+    "recall_at_10": 0.5,
+    "precision_at_5": 0.87
+  },
+  "heldout": {
+    "queries": 15,
+    "zero_result_rate": 0.667,
+    "recall_at_10": 0.3,
+    "precision_at_5": 0.91
+  }
+}

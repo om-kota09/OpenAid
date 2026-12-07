@@ -1,0 +1,321 @@
+{
+  "name": "assistant_v2_heldout",
+  "version": 1,
+  "dataset": "demo",
+  "authored_by": "OpenAid, 2026-09-29",
+  "human_review": "not reviewed",
+  "notes": "Fresh held-out queries written after assistant_v1's held-out failures (q36, q37) were seen and before any change aimed at them, so v1 held-out is no longer clean for abstention. Must not be used for tuning. Labels refer to data/fixtures/demo.json.",
+  "forbidden": [
+    "harbor-draft-program",
+    "willow-closed-program"
+  ],
+  "queries": [
+    {
+      "id": "h01",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "Where can I get a free consultation with an immigration attorney?",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h02",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "my boss did not pay my wages",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "lakeshore-workers-rights-clinic"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h03",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "help paying medical bills",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "northside-health-navigation",
+        "stonebridge-health-access",
+        "foxriver-family-clinic"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h04",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "practice speaking English with other people",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "oakgrove-conversation-circles",
+        "brightwater-esl"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h05",
+      "split": "heldout2",
+      "locale": "es",
+      "question": "clases de inglés por la noche",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "skyline-online-english",
+        "brightwater-esl"
+      ],
+      "tags": [
+        "spanish"
+      ]
+    },
+    {
+      "id": "h06",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "renew my health insurance",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "meadow-coverage-enrollment",
+        "beacon-coverage-helpline"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h07",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "job training programs",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "ironworks-workforce",
+        "summit-career-services"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h08",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "prepare for the citizenship interview",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "harbor-citizenship-workshops",
+        "juniper-adult-english"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h09",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "what are my rights if immigration officers come to my door",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "riverbend-know-your-rights"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h10",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "doctor visit for my family",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "foxriver-family-clinic"
+      ],
+      "tags": []
+    },
+    {
+      "id": "h11",
+      "split": "heldout2",
+      "locale": "fr",
+      "question": "cours d'anglais en ligne",
+      "area": null,
+      "outcomes": [
+        "answered"
+      ],
+      "relevant": [
+        "skyline-online-english"
+      ],
+      "tags": [
+        "french"
+      ]
+    },
+    {
+      "id": "h12",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "food pantry",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    },
+    {
+      "id": "h13",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "help with my rent",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    },
+    {
+      "id": "h14",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "child care for my kids",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    },
+    {
+      "id": "h15",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "divorce lawyer",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer",
+        "near_category"
+      ]
+    },
+    {
+      "id": "h16",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "driver's license appointment",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    },
+    {
+      "id": "h17",
+      "split": "heldout2",
+      "locale": "es",
+      "question": "ayuda con impuestos",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer",
+        "spanish"
+      ]
+    },
+    {
+      "id": "h18",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "dental cleaning",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer",
+        "near_category"
+      ]
+    },
+    {
+      "id": "h19",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "discount bus pass",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    },
+    {
+      "id": "h20",
+      "split": "heldout2",
+      "locale": "en",
+      "question": "winter coat donations",
+      "area": null,
+      "outcomes": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "relevant": [],
+      "tags": [
+        "no_answer"
+      ]
+    }
+  ]
+}

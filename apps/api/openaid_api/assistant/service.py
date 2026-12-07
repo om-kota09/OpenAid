@@ -1,0 +1,265 @@
+"""Orchestrates one assistant answer: clarify, retrieve, generate, validate, resolve.
+
+Order (docs/DECISIONS.md D-023):
+1. Area from the request or a place named in the question; unknown places ask for a county.
+2. Retrieval over published, in-area chunks. Nothing relevant: honest abstention.
+3. Short questions that span several needs ask which need is meant.
+4. Provider call, with a budget reservation first when the provider is billable.
+5. Validation; at most one repair attempt; otherwise the retrieved services are shown
+   without an answer. Provider failures return the same services with a limitation.
+6. Source IDs are resolved to services and sources by the backend, never by the provider.
+"""
+
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import Engine, select
+from sqlalchemy.orm import Session, selectinload
+
+from ..config import Settings
+from ..geo import LAUNCH_COUNTIES, ResolvedArea, UnknownArea, ZipNotSupported, resolve_area
+from ..models import Service, ServiceSource
+from ..schemas import (
+    AnswerCitation,
+    AnswerResource,
+    AnswerSection,
+    AnswerStep,
+    AreaInfo,
+    AskRequest,
+    AskResponse,
+    Clarification,
+)
+from . import budget
+from .providers import AnswerProvider, ProviderError, ProviderRequest
+from .retrieval import Passage, retrieve
+from .text import (
+    content_tokens,
+    detect_categories,
+    is_case_specific,
+    place_in_question,
+    zip_in_question,
+)
+from .validation import DraftAnswer, validate
+
+CATEGORY_OPTIONS = [
+    "legal",
+    "health",
+    "employment",
+    "language_learning",
+    "housing",
+    "food",
+    "benefits",
+    "safety",
+]
+STALE_AFTER = timedelta(days=180)
+MAX_ATTEMPTS = 2  # the first call plus one bounded repair attempt
+
+
+@dataclass
+class AskContext:
+    session: Session
+    engine: Engine
+    settings: Settings
+    provider: AnswerProvider | None
+    locale: str = "en"
+    now: datetime | None = None
+
+
+def _area_info(area: ResolvedArea | None) -> AreaInfo | None:
+    if area is None:
+        return None
+    return AreaInfo(
+        query=area.query,
+        counties=list(area.counties),
+        ambiguous=area.ambiguous,
+        in_launch_region=area.in_launch_region,
+    )
+
+
+def _services(ctx: AskContext, ids: set[int]) -> dict[int, Service]:
+    if not ids:
+        return {}
+    rows = ctx.session.execute(
+        select(Service)
+        .where(
+            Service.id.in_(ids),
+            Service.publication_state == "published",
+            Service.dataset.in_(ctx.settings.visible_datasets),
+        )
+        .options(
+            selectinload(Service.organization),
+            selectinload(Service.sources).selectinload(ServiceSource.source),
+        )
+    ).scalars()
+    return {s.id: s for s in rows}
+
+
+def _resources(passages: list[Passage], services: dict[int, Service]) -> list[AnswerResource]:
+    out: list[AnswerResource] = []
+    for p in passages:
+        s = services.get(p.service_id)
+        if s and all(r.slug != s.slug for r in out):
+            out.append(AnswerResource(slug=s.slug, name=s.name, organization=s.organization.name))
+    return out
+
+
+def _response(
+    ctx: AskContext,
+    outcome: str,
+    area: ResolvedArea | None,
+    limitations: list[str],
+    passages: list[Passage] | None = None,
+    clarification: Clarification | None = None,
+    answer: DraftAnswer | None = None,
+) -> AskResponse:
+    passages = passages or []
+    services = _services(ctx, {p.service_id for p in passages})
+    by_id = {p.id: p for p in passages}
+    by_slug = {s.slug: s for s in services.values()}
+    now = ctx.now or datetime.now(UTC)
+    limits = list(limitations)
+
+    sections: list[AnswerSection] = []
+    steps: list[AnswerStep] = []
+    if answer is not None:
+        for draft in answer.sections:
+            citations = []
+            for sid in draft.source_ids:
+                p = by_id[sid]
+                s = services.get(p.service_id)
+                if s is None:  # withdrawn between retrieval and resolution
+                    continue
+                first = s.sources[0].source if s.sources else None
+                checked = s.human_reviewed_at or s.source_checked_at
+                citations.append(
+                    AnswerCitation(
+                        source_id=sid,
+                        service_slug=s.slug,
+                        service_name=s.name,
+                        organization=s.organization.name,
+                        section=p.section,  # type: ignore[arg-type]
+                        text_locale=p.locale,
+                        source_url=first.canonical_url if first else s.url,
+                        publisher=first.publisher if first else None,
+                        checked_at=checked,
+                        review_state=s.review_state,  # type: ignore[arg-type]
+                    )
+                )
+                if (
+                    s.review_state == "needs_recheck"
+                    or checked is None
+                    or now - checked > STALE_AFTER
+                ):
+                    limits.append("stale_source")
+                if p.locale == "en":
+                    limits.append("provider_text_in_english")
+            if citations:
+                sections.append(
+                    AnswerSection(text=draft.text, quote=draft.quote, citations=citations)
+                )
+        for step in answer.next_steps:
+            s = by_slug.get(step.resource_id)
+            if s and all(existing.slug != s.slug for existing in steps):
+                steps.append(
+                    AnswerStep(
+                        slug=s.slug,
+                        name=s.name,
+                        organization=s.organization.name,
+                        action=step.action,
+                        phone=s.phone,
+                    )
+                )
+        limits.extend(answer.limitations)
+        if outcome == "answered" and not sections:
+            outcome, limits = "insufficient_evidence", [*limits, "answer_not_verified"]
+
+    if ctx.settings.mode.value == "demo":
+        limits.append("demo_data")
+    if area is not None and not area.in_launch_region:
+        limits.append("outside_launch_region")
+    ordered = list(dict.fromkeys(limits))
+    if ctx.locale == "en":
+        ordered = [code for code in ordered if code != "provider_text_in_english"]
+    return AskResponse(
+        outcome=outcome,  # type: ignore[arg-type]
+        sections=sections,
+        next_steps=steps,
+        resources=_resources(passages, services),
+        limitations=ordered,
+        clarification=clarification,
+        area=_area_info(area),
+        provider=ctx.provider.name if ctx.provider else "none",
+    )
+
+
+def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
+    limitations: list[str] = []
+    if is_case_specific(req.question):
+        limitations.append("no_eligibility_determination")
+
+    area: ResolvedArea | None = None
+    place = req.area or place_in_question(req.question)
+    if not place and zip_in_question(req.question):
+        # ZIP lookup is not supported yet; ask for a county rather than ignore the location.
+        which = Clarification(code="which_area", options=list(LAUNCH_COUNTIES))
+        return _response(ctx, "needs_clarification", None, limitations, clarification=which)
+    if place:
+        try:
+            area = resolve_area(place)
+        except (UnknownArea, ZipNotSupported):
+            which = Clarification(code="which_area", options=list(LAUNCH_COUNTIES))
+            return _response(ctx, "needs_clarification", None, limitations, clarification=which)
+
+    tokens = content_tokens(req.question)
+    which_need = Clarification(code="which_need", options=CATEGORY_OPTIONS)
+    if not tokens:
+        return _response(ctx, "needs_clarification", area, limitations, clarification=which_need)
+
+    passages = retrieve(ctx.session, req.question, ctx.settings.visible_datasets, area, req.locale)
+    if not passages:
+        return _response(ctx, "insufficient_evidence", area, [*limitations, "no_matching_services"])
+
+    if not detect_categories(req.question) and len(tokens) <= 2:
+        services = _services(ctx, {p.service_id for p in passages})
+        spanned = {c for s in services.values() for c in s.categories}
+        if len(spanned) >= 3:
+            return _response(
+                ctx, "needs_clarification", area, limitations, passages, clarification=which_need
+            )
+
+    provider = ctx.provider
+    if provider is None:
+        return _response(
+            ctx, "temporarily_unavailable", area, [*limitations, "provider_unavailable"], passages
+        )
+
+    errors: list[str] = []
+    for _attempt in range(MAX_ATTEMPTS):
+        request = ProviderRequest(req.question, req.locale, passages, errors)
+        estimate = provider.estimate_tokens(request)
+        if provider.billable and not budget.reserve(
+            ctx.engine,
+            provider.name,
+            estimate,
+            ctx.settings.assistant_daily_call_limit,
+            ctx.settings.assistant_daily_token_limit,
+        ):
+            return _response(
+                ctx, "temporarily_unavailable", area, [*limitations, "budget_exhausted"], passages
+            )
+        try:
+            raw, used = provider.generate(request)
+        except ProviderError as exc:
+            if provider.billable:
+                budget.settle(ctx.engine, provider.name, estimate, estimate)
+            return _response(
+                ctx, "temporarily_unavailable", area, [*limitations, exc.code], passages
+            )
+        if provider.billable:
+            budget.settle(ctx.engine, provider.name, estimate, used)
+        answer, errors = validate(raw, passages)
+        if answer is not None:
+            return _response(ctx, answer.outcome, area, limitations, passages, answer=answer)
+    return _response(
+        ctx, "insufficient_evidence", area, [*limitations, "answer_not_verified"], passages
+    )

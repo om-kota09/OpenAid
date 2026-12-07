@@ -1,0 +1,70 @@
+# OpenAid
+
+OpenAid is a directory and question-answering app for immigrants and newcomers in the Chicago area (Cook, DuPage, Kane and Will counties). Someone can search for help with a specific need, such as legal aid, health care, jobs, English classes, housing, food, public benefits or safety, and see whether a provider actually serves their area, which languages its staff speak, what it costs, and where each fact came from.
+
+The interface is in English, Spanish, French and Arabic (right-to-left). It is pre-release and not deployed publicly. It runs on a synthetic demo dataset by default; a hand-curated dataset of 100 real services from 54 organizations is in `data/real/`, where each record cites the provider pages it was written from, with verbatim excerpts.
+
+## How it works
+
+**Search.** Listings live in PostgreSQL and are searched with its full-text search, using English and Spanish stemming plus a language-neutral pass. Hard filters come first (category, service area, provider language, in-person/remote, cost), then results are ranked by text relevance with bonuses for county-specific coverage, a language match and a listing checked in the last 180 days. Every card explains why it was shown, using the same fields that ranked it.
+
+A few things make search work for the people it's meant for:
+
+- **Unknown is not "no".** If a listing doesn't say what it costs or who it serves, it is labelled unknown instead of shown as free or as covering everyone. Unknowns are hidden unless the person asks to include them.
+- **Offices don't imply coverage.** An office in Kane County that only serves Cook County residents is not a Kane result. Distance (from a ZIP code or a town's Census point, computed in SQL) can reorder results but never adds one.
+- **Cross-language vocabulary.** A small hand-written table maps French, Arabic and Spanish words ("avocat", "محامي", "abogado") to the English terms listings use, so non-English searches find English records.
+- **Forgiving input.** Typos are corrected against words that actually appear in published listings (and the correction is shown). Everyday sentences fall back to partial matches, labelled as such, instead of an empty page. ZIP codes resolve to counties through a table built from the Census ZCTA-county relationship file.
+
+Search behaviour was measured on fixed query sets kept separate from tuning; the numbers and what didn't work (including a multilingual embedding model that couldn't tell unanswerable questions apart from real ones) are in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+**Ask.** `/ask` answers a plain-language question from published listings only. Retrieval is lexical over per-section chunks of each listing, tagged with the listing's version so an edited or withdrawn listing is never quoted. The answer provider sits behind a strict validator: every cited source must come from the retrieved set, every quote must appear verbatim in its passage, and links or markup are rejected. If validation fails twice, the matched services are shown instead of an answer. Questions like "do I qualify?" get services and a note that OpenAid can't decide eligibility. The only provider included is a deterministic extractive one, so no model API is called.
+
+**Plans.** Visitors can build a checklist from a listing's own requirements without an account (stored in the browser tab only). Members sign in with an emailed link and get a saved plan with private notes, export and deletion. Each saved item remembers the listing version and warns when the listing changed.
+
+**Editing and data.** Staff sign in to an editor with optimistic locking (a stale save gets a 409 and the current version), revision history and an audit trail. Imports are idempotent and never overwrite a human-reviewed record. `scripts/check_sources.py` re-checks every stored excerpt and phone number against the live provider pages.
+
+**Also in the repo, off by default:** a document explainer that pulls dates and requests out of an uploaded letter inside a resource-limited sandbox (with Tesseract OCR for images), and an SMS/WhatsApp webhook through Twilio that answers "food pantry 60505" with three listings.
+
+**Privacy choices.** Search words are sent by POST and never appear in URLs or logs. Rate limits use a salted hash of the client address. Nothing asks about immigration status.
+
+## Stack
+
+- API: Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16, PyJWT (JWKS validation; Supabase Auth as the default identity provider)
+- Web: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4
+- Contracts: the OpenAPI document in `packages/api-client` generates the TypeScript types, and CI fails if either drifts
+- Tests: pytest against a real PostgreSQL, Vitest, Playwright with axe accessibility checks, run in GitHub Actions
+
+```
+apps/api              FastAPI service, migrations, tests
+apps/web              Next.js app and Playwright journeys
+packages/api-client   OpenAPI document and generated TypeScript types
+data/                 demo fixture, real dataset and its source registry, evaluation sets
+docs/                 design decisions, operations, verification notes
+scripts/              setup, run, check, data tools
+```
+
+## Running it
+
+Needs Python 3.11 to 3.13, Node 22 and PostgreSQL 16.
+
+```bash
+createdb openaid && createdb openaid_test
+scripts/setup.sh      # virtualenv, npm ci, migrations, demo data
+scripts/start.sh      # production build at http://localhost:3000, API docs at http://localhost:8000/docs
+scripts/dev.sh        # same, with live reload
+```
+
+To browse the real dataset instead of the demo one, see "Data import" in [docs/OPERATIONS.md](docs/OPERATIONS.md). On Windows, run the scripts from Git Bash.
+
+## Tests
+
+```bash
+scripts/check.sh                    # ruff, mypy, pytest, contract check, eslint, prettier, tsc, Vitest, next build
+(cd apps/web && npx playwright test)  # browser journeys and accessibility checks
+```
+
+## Status and limits
+
+The Spanish, French and Arabic text is an unreviewed draft. The real dataset has not been reviewed by a person, and providers' terms of use haven't been checked, so it isn't ready to point real people at yet. Known gaps are listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+Security reports: see [SECURITY.md](SECURITY.md). No license has been chosen yet, so all rights are reserved.

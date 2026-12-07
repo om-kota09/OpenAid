@@ -1,0 +1,50 @@
+[project]
+name = "openaid-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pypdf==5.1.0",
+  "fastapi==0.115.14",
+  "uvicorn[standard]==0.32.1",
+  "sqlalchemy==2.0.54",
+  "alembic==1.14.1",
+  "psycopg[binary]==3.2.13",
+  "pydantic==2.10.6",
+  "pydantic-settings==2.7.1",
+  "pyjwt[crypto]==2.10.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "httpx==0.28.1", "ruff==0.8.6", "mypy==1.13.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["openaid_api*"]
+
+[tool.setuptools.package-data]
+# The Census ZIP table (D-038) ships inside the package.
+openaid_api = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"migrations/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

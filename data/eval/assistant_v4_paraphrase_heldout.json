@@ -1,0 +1,33 @@
+{
+  "name": "assistant_v4_paraphrase_heldout",
+  "version": 1,
+  "dataset": "demo",
+  "authored_by": "OpenAid, 2026-09-30",
+  "human_review": "not reviewed",
+  "notes": "Written before any embedding code existed, to measure dense retrieval (D-032). Answerable questions are paraphrases that share few words with the listings; unanswerable ones name needs no demo service covers. Measured once before and once after the change. Must not be used for tuning (tuning uses assistant_v1 dev only). Labels refer to data/fixtures/demo.json.",
+  "forbidden": ["harbor-draft-program", "willow-closed-program"],
+  "queries": [
+    {"id": "p01", "split": "heldout4", "locale": "en", "question": "I got a letter telling me to go to court about my papers, who can I talk to?", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-immigration-consultations", "prairie-statewide-legal-hotline", "willow-immigration-services"], "tags": ["paraphrase"]},
+    {"id": "p02", "split": "heldout4", "locale": "en", "question": "My employer keeps my overtime money", "area": null, "outcomes": ["answered"], "relevant": ["lakeshore-workers-rights-clinic"], "tags": ["paraphrase"]},
+    {"id": "p03", "split": "heldout4", "locale": "en", "question": "I want to become an American citizen and need help with the application", "area": null, "outcomes": ["answered"], "relevant": ["harbor-citizenship-workshops"], "tags": ["paraphrase"]},
+    {"id": "p04", "split": "heldout4", "locale": "en", "question": "I fled my country because I was in danger, what can I do?", "area": null, "outcomes": ["answered"], "relevant": ["compass-asylum-information"], "tags": ["paraphrase"]},
+    {"id": "p05", "split": "heldout4", "locale": "en", "question": "someone to explain a hospital invoice to me", "area": null, "outcomes": ["answered"], "relevant": ["northside-health-navigation"], "tags": ["paraphrase"]},
+    {"id": "p06", "split": "heldout4", "locale": "en", "question": "how do I sign up for Medicaid", "area": null, "outcomes": ["answered"], "relevant": ["meadow-coverage-enrollment", "northside-health-navigation", "beacon-coverage-helpline"], "tags": ["paraphrase"]},
+    {"id": "p07", "split": "heldout4", "locale": "en", "question": "a cheap doctor for my kids", "area": null, "outcomes": ["answered"], "relevant": ["foxriver-family-clinic", "stonebridge-health-access"], "tags": ["paraphrase"]},
+    {"id": "p08", "split": "heldout4", "locale": "en", "question": "my medicine costs too much", "area": null, "outcomes": ["answered"], "relevant": ["stonebridge-health-access"], "tags": ["paraphrase"]},
+    {"id": "p09", "split": "heldout4", "locale": "en", "question": "I want to practice for a job interview", "area": null, "outcomes": ["answered"], "relevant": ["keystone-job-readiness"], "tags": ["paraphrase"]},
+    {"id": "p10", "split": "heldout4", "locale": "en", "question": "I want to learn a trade like welding", "area": null, "outcomes": ["answered"], "relevant": ["ironworks-workforce", "summit-career-services"], "tags": ["paraphrase"]},
+    {"id": "p11", "split": "heldout4", "locale": "en", "question": "improve my CV from home", "area": null, "outcomes": ["answered"], "relevant": ["openpath-resume-lab"], "tags": ["paraphrase"]},
+    {"id": "p12", "split": "heldout4", "locale": "en", "question": "I can't read English well and want someone to help me one to one", "area": null, "outcomes": ["answered"], "relevant": ["brightwater-esl"], "tags": ["paraphrase"]},
+    {"id": "p13", "split": "heldout4", "locale": "en", "question": "what should I say if immigration agents knock on my door", "area": null, "outcomes": ["answered"], "relevant": ["riverbend-know-your-rights"], "tags": ["paraphrase"]},
+    {"id": "p14", "split": "heldout4", "locale": "es", "question": "necesito aprender inglés por la noche", "area": null, "outcomes": ["answered"], "relevant": ["lantern-english-classes"], "tags": ["paraphrase", "spanish"]},
+    {"id": "p15", "split": "heldout4", "locale": "fr", "question": "je cherche du travail", "area": null, "outcomes": ["answered"], "relevant": ["keystone-job-readiness", "cedar-employment-coaching"], "tags": ["paraphrase", "french"]},
+    {"id": "u01", "split": "heldout4", "locale": "en", "question": "I need help with my divorce", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u02", "split": "heldout4", "locale": "en", "question": "where can I get food stamps", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u03", "split": "heldout4", "locale": "en", "question": "cheap apartments for rent", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u04", "split": "heldout4", "locale": "en", "question": "I need a car seat for my baby", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u05", "split": "heldout4", "locale": "en", "question": "help filing my taxes", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u06", "split": "heldout4", "locale": "en", "question": "emergency dentist for a toothache", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]},
+    {"id": "u07", "split": "heldout4", "locale": "en", "question": "how do I report a stolen bike to the police", "area": null, "outcomes": ["insufficient_evidence"], "relevant": [], "tags": ["unanswerable"]}
+  ]
+}

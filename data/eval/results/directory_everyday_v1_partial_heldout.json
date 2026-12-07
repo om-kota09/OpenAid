@@ -1,0 +1,192 @@
+{
+  "set": "directory_everyday_v1",
+  "rows": [
+    {
+      "id": "h01",
+      "split": "heldout",
+      "q": "I got a court date for deportation",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "nijc-immigration-court-helpdesk"
+      ]
+    },
+    {
+      "id": "h02",
+      "split": "heldout",
+      "q": "learn english at night",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h03",
+      "split": "heldout",
+      "q": "help paying for hospital bills",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "cook-county-health-carelink"
+      ]
+    },
+    {
+      "id": "h04",
+      "split": "heldout",
+      "q": "resume help",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "upwardly-global-career-coaching",
+        "worknet-dupage-career-services",
+        "erie-house-workforce-career-support"
+      ]
+    },
+    {
+      "id": "h05",
+      "split": "heldout",
+      "q": "free legal advice",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "legal-aid-chicago-civil-legal-help",
+        "prairie-state-legal-services-joliet",
+        "prairie-state-legal-services-west-suburban"
+      ]
+    },
+    {
+      "id": "h06",
+      "split": "heldout",
+      "q": "dentist without insurance",
+      "results": 2,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "top": [
+        "greater-family-health",
+        "erie-family-health-centers"
+      ]
+    },
+    {
+      "id": "h07",
+      "split": "heldout",
+      "q": "work permit application",
+      "results": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "h08",
+      "split": "heldout",
+      "q": "my kids need health insurance",
+      "results": 1,
+      "recall": 0.5,
+      "precision": 1.0,
+      "top": [
+        "vna-health-care-benefits-assistance"
+      ]
+    },
+    {
+      "id": "h09",
+      "split": "heldout",
+      "q": "training for a better job",
+      "results": 3,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "top": [
+        "erie-house-workforce-career-support",
+        "worknet-dupage-career-services",
+        "upwardly-global-career-coaching"
+      ]
+    },
+    {
+      "id": "h10",
+      "split": "heldout",
+      "q": "help becoming a US citizen",
+      "results": 0,
+      "recall": 0.0,
+      "precision": null,
+      "top": []
+    },
+    {
+      "id": "h11",
+      "split": "heldout",
+      "q": "domestic violence immigration visa",
+      "results": 4,
+      "recall": 1.0,
+      "precision": 0.5,
+      "top": [
+        "prairie-state-legal-services-west-suburban",
+        "prairie-state-legal-services-joliet",
+        "nijc-immigration-legal-services",
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "h12",
+      "split": "heldout",
+      "q": "medico sin seguro",
+      "results": 7,
+      "recall": 1.0,
+      "precision": 0.8,
+      "top": [
+        "access-dupage",
+        "greater-family-health",
+        "cook-county-health-carelink",
+        "erie-family-health-centers",
+        "vna-health-care-primary-care"
+      ]
+    },
+    {
+      "id": "h13",
+      "split": "heldout",
+      "q": "trabajo",
+      "results": 4,
+      "recall": 1.0,
+      "precision": 0.75,
+      "top": [
+        "worknet-dupage-career-services",
+        "erie-house-workforce-career-support",
+        "upwardly-global-career-coaching",
+        "centro-de-informacion-immigration-services"
+      ]
+    },
+    {
+      "id": "h14",
+      "split": "heldout",
+      "q": "tutor for adults who can't read",
+      "results": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "top": [
+        "literacy-dupage-english-tutoring"
+      ]
+    },
+    {
+      "id": "h15",
+      "split": "heldout",
+      "q": "where can I get my immigration questions answered for free",
+      "results": 4,
+      "recall": 0.3333333333333333,
+      "precision": 0.25,
+      "top": [
+        "centro-de-informacion-immigration-services",
+        "upwardly-global-career-coaching",
+        "cook-county-health-carelink",
+        "access-dupage"
+      ]
+    }
+  ],
+  "heldout": {
+    "queries": 15,
+    "zero_result_rate": 0.133,
+    "recall_at_10": 0.7,
+    "precision_at_5": 0.844
+  }
+}

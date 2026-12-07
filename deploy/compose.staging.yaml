@@ -1,0 +1,66 @@
+# Private staging preview with synthetic demo data only.
+#   cp deploy/staging.env.example deploy/staging.env   # then fill in every value
+#   docker compose -f deploy/compose.staging.yaml --env-file deploy/staging.env up -d --build
+# Only the web app is published. The API and database stay on the internal network.
+name: openaid-staging
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: openaid
+      POSTGRES_USER: openaid
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/staging.env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openaid -d openaid"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # One-off: apply migrations, then load the synthetic fixture (idempotent).
+  migrate:
+    build: { context: .., dockerfile: apps/api/Dockerfile }
+    image: openaid-api:staging
+    environment: &api-env
+      OPENAID_MODE: demo
+      OPENAID_VISIBLE_DATASETS: demo
+      OPENAID_DATABASE_URL: postgresql+psycopg://openaid:${POSTGRES_PASSWORD}@db:5432/openaid
+      OPENAID_CORS_ORIGINS: ${STAGING_ORIGIN:?set STAGING_ORIGIN in deploy/staging.env}
+      OPENAID_RATE_LIMIT_SALT: ${OPENAID_RATE_LIMIT_SALT:?set OPENAID_RATE_LIMIT_SALT in deploy/staging.env}
+      # The web container's /api proxy is the one hop in front of the API (see apps/web/src/lib/forwarded.ts).
+      OPENAID_TRUSTED_PROXY_HOPS: "1"
+      OPENAID_AUTH_JWKS_URL: ${OPENAID_AUTH_JWKS_URL:-}
+      OPENAID_AUTH_ISSUER: ${OPENAID_AUTH_ISSUER:-}
+    command: ["sh", "-c", "alembic upgrade head && python -m openaid_api.cli import /app/fixtures/demo.json"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: { context: .., dockerfile: apps/api/Dockerfile }
+    image: openaid-api:staging
+    environment: *api-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args: { API_ORIGIN: "http://api:8000" }
+    image: openaid-web:staging
+    environment:
+      STAGING_BASIC_AUTH: ${STAGING_BASIC_AUTH:?set STAGING_BASIC_AUTH in deploy/staging.env}
+      WEB_TRUSTED_PROXY_HOPS: ${WEB_TRUSTED_PROXY_HOPS:-0}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  db-data:
