@@ -4,6 +4,18 @@ OpenAid is a directory and question-answering app for immigrants and newcomers i
 
 The interface is in English, Spanish, French and Arabic (right-to-left). It is pre-release and not deployed publicly. It runs on a synthetic demo dataset by default; a hand-curated dataset of 100 real services from 54 organizations is in `data/real/`, where each record cites the provider pages it was written from, with verbatim excerpts.
 
+![Search results for "immigration" near ZIP 60608, with coverage reasons and distance to the nearest office](docs/screenshots/search-results.png)
+
+| A listing and where its facts come from | Ask: answers quoted from listings, with sources |
+|---|---|
+| ![Listing page](docs/screenshots/listing.png) | ![Ask page](docs/screenshots/ask.png) |
+
+In Arabic the layout runs right to left, and "محامي" (lawyer) finds English listings through the vocabulary table:
+
+![Arabic search results](docs/screenshots/arabic-results.png)
+
+Screenshots are from a local run with the real dataset; `apps/web/scripts/screenshots.mjs` retakes them.
+
 ## How it works
 
 **Search.** Listings live in PostgreSQL and are searched with its full-text search, using English and Spanish stemming plus a language-neutral pass. Hard filters come first (category, service area, provider language, in-person/remote, cost), then results are ranked by text relevance with bonuses for county-specific coverage, a language match and a listing checked in the last 180 days. Every card explains why it was shown, using the same fields that ranked it.
