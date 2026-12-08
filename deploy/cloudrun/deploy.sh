@@ -11,7 +11,7 @@ PROJECT=$(gcloud config get-value project 2>/dev/null)
 REGION=${REGION:-us-central1}
 SERVICE=${SERVICE:-openaid-staging}
 REPO=${REPO:-openaid}
-# Staging shows the synthetic demo data (D-020). Real data needs a public-launch decision.
+# demo: synthetic data behind the password gate (D-020). production: the public site, real data only.
 MODE=${MODE:-demo}
 # Sign-in (optional): the Supabase project ref and its publishable key. Without them, accounts
 # are reported unavailable and the directory, plans and Ask still work.
@@ -34,8 +34,14 @@ gcloud artifacts repositories set-cleanup-policies "$REPO" --location "$REGION" 
 
 # The runtime service account may read only the secrets this service uses.
 SA="$(gcloud projects describe "$PROJECT" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
-secrets="OPENAID_DATABASE_URL=openaid-database-url:latest,STAGING_BASIC_AUTH=openaid-basic-auth:latest,OPENAID_RATE_LIMIT_SALT=openaid-rate-limit-salt:latest"
-for s in openaid-database-url openaid-basic-auth openaid-rate-limit-salt; do
+secrets="OPENAID_DATABASE_URL=openaid-database-url:latest,OPENAID_RATE_LIMIT_SALT=openaid-rate-limit-salt:latest"
+used="openaid-database-url openaid-rate-limit-salt"
+# A preview sits behind the basic-auth gate; the public site (production) does not.
+if [ "$MODE" != production ]; then
+  secrets="$secrets,STAGING_BASIC_AUTH=openaid-basic-auth:latest"
+  used="$used openaid-basic-auth"
+fi
+for s in $used; do
   gcloud secrets add-iam-policy-binding "$s" --member "serviceAccount:$SA" \
     --role roles/secretmanager.secretAccessor >/dev/null
 done
@@ -57,10 +63,14 @@ gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml --substitutions "_
 
 # One hop of proxies in front of each process: Google's front end before the web app, and the
 # web app before the API (D-022).
+# Production refuses to start without an explicit https CORS origin. On the very first deploy the
+# service address is not known yet, so start from SITE_URL or the existing address and fix it below.
+current=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)' 2>/dev/null || true)
+origin="${SITE_URL:-${current:-https://pending.invalid}}"
 gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --allow-unauthenticated \
   --port 8080 --memory 1Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 2 --timeout 120 \
   --set-secrets "$secrets" \
-  --set-env-vars "OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,$assistant$auth"
+  --set-env-vars "OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,OPENAID_CORS_ORIGINS=$origin,$assistant$auth"
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
 gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
 echo "$URL"
