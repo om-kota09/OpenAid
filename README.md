@@ -4,7 +4,7 @@ OpenAid is a directory and question-answering app for immigrants and newcomers i
 
 The interface is in English, Spanish, French and Arabic (right-to-left). It is live at https://openaid-meec5w4bua-uc.a.run.app, serving a hand-curated dataset of 100 real services from 54 organizations (`data/real/`), where each record cites the provider pages it was written from, with verbatim excerpts. Run locally, it uses a synthetic demo dataset by default. Signing in is optional: members can save their plan with an emailed link, and staff use the same sign-in for the editor.
 
-![Search results for "immigration" near ZIP 60608, with coverage reasons and distance to the nearest office](docs/screenshots/search-results.png)
+![Search results near ZIP 60608, with topic chips, filters and a result card showing coverage and how help is given](docs/screenshots/search-results.png)
 
 | A listing and where its facts come from | Ask: answers quoted from listings, with sources |
 |---|---|
