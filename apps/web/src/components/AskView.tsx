@@ -16,7 +16,7 @@ type Limitation = keyof ReturnType<typeof getDictionary>["ask"]["limitations"];
  * to the URL or browser storage. All links come from backend-resolved citations; answer
  * text is rendered as plain text.
  */
-export function AskView({ locale }: { locale: Locale }) {
+export function AskView({ locale, external = null }: { locale: Locale; external?: string | null }) {
   const t = getDictionary(locale);
   const a = t.ask;
   const id = useId();
@@ -62,6 +62,7 @@ export function AskView({ locale }: { locale: Locale }) {
           </label>
           <p id={`${id}-hint`} className="text-sm text-ink-muted">
             {a.hint}
+            {external && <> {a.external.replace("{service}", external)}</>}
           </p>
           <textarea
             id={`${id}-q`}

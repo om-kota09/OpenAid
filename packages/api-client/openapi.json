@@ -541,6 +541,17 @@
             "title": "Assistant",
             "type": "boolean"
           },
+          "assistant_external": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assistant External"
+          },
           "auth": {
             "anyOf": [
               {

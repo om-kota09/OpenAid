@@ -34,11 +34,13 @@ def _percentile(values: list[float], pct: float) -> float:
     return ordered[index]
 
 
-def run(ctx_factory, path: Path) -> dict[str, Any]:
+def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
     spec = json.loads(path.read_text(encoding="utf-8"))
     forbidden = set(spec.get("forbidden", []))
     rows = []
-    for q in spec["queries"]:
+    for i, q in enumerate(spec["queries"]):
+        if i and pause:
+            time.sleep(pause)  # stay under a provider's per-minute limit
         ctx: AskContext = ctx_factory(q["locale"])
         started = time.perf_counter()
         r = ask(ctx, AskRequest(question=q["question"], locale=q["locale"], area=q["area"]))

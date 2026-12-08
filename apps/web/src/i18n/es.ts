@@ -317,6 +317,8 @@ export const es: Dictionary = {
     label: "Su pregunta",
     placeholder: "Por ejemplo: ¿Dónde hay clases de inglés gratis?",
     hint: "No incluya nombres, números de caso ni otros datos personales. Su pregunta no se guarda.",
+    external:
+      "Su pregunta y los servicios encontrados se envían a {service}, un servicio de IA externo, para redactar la respuesta.",
     area: "Condado (opcional)",
     anyArea: "Cualquier condado",
     submit: "Preguntar",

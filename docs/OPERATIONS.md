@@ -128,6 +128,32 @@ createdb openaid_restored && scripts/restore.sh backups/openaid-YYYY-MM-DD.dump 
 - `GET /health/live`: process is up.
 - `GET /health/ready`: database reachable (503 otherwise). Optional integrations will not affect readiness.
 
+## Staging on Cloud Run (D-034)
+
+One-time secrets (type the values yourself; they are read from stdin, never from the command line):
+
+```powershell
+$env:CLOUDSDK_CORE_PROJECT = "<your GCP project id>"
+function New-OpenAidSecret($name, $prompt) {
+  # Written without a trailing newline (piping Read-Host into gcloud would add one), then deleted.
+  $file = Join-Path $env:TEMP "openaid-secret.txt"
+  [IO.File]::WriteAllText($file, (Read-Host $prompt))
+  gcloud secrets create $name --replication-policy=automatic --data-file=$file
+  Remove-Item $file
+}
+# Supabase > Connect > Session pooler, password filled in, scheme postgresql+psycopg://
+New-OpenAidSecret openaid-database-url "Database URL"
+New-OpenAidSecret openaid-basic-auth "Staging login as user:password"
+New-OpenAidSecret openaid-rate-limit-salt "Random string for hashing client addresses"
+New-OpenAidSecret openaid-assistant-key "Groq API key"
+```
+
+Deploy (from Git Bash): `CLOUDSDK_CORE_PROJECT=<project id> ASSISTANT_MODEL=<groq model id> SUPABASE_REF=<ref> SUPABASE_PUBLIC_KEY=<publishable key> bash deploy/cloudrun/deploy.sh`. The Supabase values are optional (sign-in). Without `ASSISTANT_MODEL`, Ask uses the local quoting provider.
+
+## Live answers with Groq (D-033)
+
+Set `OPENAID_ASSISTANT_PROVIDER=openai_compatible`, `OPENAID_ASSISTANT_MODEL=<model id>` and `OPENAID_ASSISTANT_API_KEY` (in `apps/api/.env` locally, or the Secret Manager secret above). The Ask page then tells people their question is sent to Groq.
+
 ## Staging preview (synthetic data only)
 
 ```bash

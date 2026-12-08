@@ -40,6 +40,12 @@ def main(argv: list[str] | None = None) -> int:
     ev = sub.add_parser("eval-assistant", help="run the assistant evaluation set (no live calls)")
     ev.add_argument("path", type=Path)
     ev.add_argument("--out", type=Path, help="write full results as JSON here")
+    ev.add_argument(
+        "--pause",
+        type=float,
+        default=0.0,
+        help="seconds between questions (rate-limited providers)",
+    )
     worker = sub.add_parser("document-worker", help="process queued document jobs")
     worker.add_argument("--once", action="store_true", help="drain the queue, then exit")
     sub.add_parser("document-sweep", help="expire documents and remove orphaned files")
@@ -87,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
                     session, get_engine(), get_settings(), get_answer_provider(), locale=locale
                 ),
                 args.path,
+                pause=args.pause,
             )
             session.rollback()
         if args.out:

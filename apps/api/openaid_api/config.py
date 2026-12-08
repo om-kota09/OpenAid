@@ -10,7 +10,7 @@ from enum import StrEnum
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 DEV_AUTH_ISSUER = "openaid-dev-auth"
@@ -57,8 +57,17 @@ class Settings(BaseSettings):
     dev_auth_password: str | None = None
     correction_rate_per_hour: int = 5
     # Assistant. "extractive" is the deterministic local provider; "none" turns answers off
-    # (search keeps working). Live model providers are not implemented (docs/DECISIONS.md D-023).
-    assistant_provider: Literal["extractive", "none"] = "extractive"
+    # (search keeps working). "openai_compatible" calls a chat-completions API such as Groq
+    # (D-033); its output goes through the same validation as every provider.
+    assistant_provider: Literal["extractive", "openai_compatible", "none"] = "extractive"
+    assistant_api_base: str = "https://api.groq.com/openai/v1"
+    assistant_model: str | None = None
+    assistant_api_key: SecretStr | None = None
+    # Named to users on the Ask page, because their question is sent there.
+    assistant_provider_label: str = "Groq"
+    assistant_timeout_seconds: float = 15.0
+    # Sent to reasoning models that accept it (Groq gpt-oss: low, medium, high).
+    assistant_reasoning_effort: Literal["low", "medium", "high"] | None = None
     assistant_rate_per_minute: int = 10
     # Daily caps for billable providers, enforced before each call.
     assistant_daily_call_limit: int = 500
@@ -155,6 +164,12 @@ class Settings(BaseSettings):
         if self.mode is Mode.production and self.public_site_url:
             if not self.public_site_url.startswith("https://"):
                 raise ConfigError("production public_site_url must use https")
+        if self.assistant_provider == "openai_compatible":
+            if not self.assistant_model or not self.assistant_api_key:
+                raise ConfigError("openai_compatible needs OPENAID_ASSISTANT_MODEL and _API_KEY")
+            local = self.assistant_api_base.startswith(("http://localhost", "http://127.0.0.1"))
+            if not (self.assistant_api_base.startswith("https://") or local):
+                raise ConfigError("assistant_api_base must use https (or be a local server)")
         if not 1 <= self.documents_retention_hours <= 24:
             raise ConfigError("documents_retention_hours must be between 1 and 24")
         if self.mode is Mode.demo and "real" in self.visible_datasets:

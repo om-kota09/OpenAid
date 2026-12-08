@@ -3,9 +3,9 @@
 A provider receives the question and an allowlist of retrieved passages and returns raw JSON
 text. Nothing it returns is trusted: `validation.py` checks every field before use.
 
-Only deterministic local providers exist today. A live model provider needs an explicit
-live-integration switch and an approved budget; it would plug in
-here with `billable = True` so every call goes through the budget reservation.
+The deterministic local provider needs nothing. The OpenAI-compatible provider (D-033) is
+switched on explicitly in settings and is `billable`, so every call goes through the daily
+budget reservation.
 """
 
 import json
@@ -13,6 +13,8 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol
+
+import httpx
 
 from .retrieval import Passage
 
@@ -100,6 +102,125 @@ class ExtractiveProvider:
             "clarifying_question": None,
         }
         return json.dumps(body), 0
+
+
+LANGUAGE_NAMES = {"en": "English", "es": "Spanish", "fr": "French", "ar": "Arabic"}
+# Free tiers budget tokens per minute (Groq: 8,000), counting the prompt and the requested
+# output, so passages are trimmed and the output allowance is kept small.
+PASSAGE_CHARS = 700
+MAX_OUTPUT_TOKENS = 700
+
+SYSTEM_PROMPT = "\n".join(
+    [
+        "You help people find services in OpenAid, a directory for immigrants and newcomers.",
+        "You may use ONLY the numbered passages you are given. Reply with one JSON object",
+        "and nothing else, in exactly this shape:",
+        '{"outcome": "answered" | "needs_clarification" | "insufficient_evidence",',
+        ' "sections": [{"text": "...", "quote": "...", "source_ids": ["c1"]}],',
+        ' "next_steps": [{"resource_id": "<service slug>",',
+        '                 "action": "contact" | "visit" | "call" | "read"}],',
+        ' "limitations": [],',
+        ' "clarifying_question": null}',
+        "Rules:",
+        '- "quote" is copied exactly, word for word, from ONE passage you cite.',
+        "  Never change or translate it.",
+        '- "text" is one or two plain sentences in {language} saying what the quote means',
+        "  for the question. Add no facts that are not in the quote.",
+        "  Never give legal or medical advice.",
+        "- At most 4 sections, one per relevant service.",
+        "- Use only the given source IDs and service slugs.",
+        "- No links, no markdown, no HTML.",
+        '- If no passage answers the question, use "insufficient_evidence" with no sections.',
+        "- If the person asks whether they qualify, say what the passages say and add",
+        '  "no_eligibility_determination" to "limitations". Never decide eligibility.',
+        "- If you answer in a language other than English and the quotes are English, add",
+        '  "provider_text_in_english" to "limitations".',
+    ]
+)
+
+
+class OpenAICompatibleProvider:
+    """Calls a chat-completions API (Groq by default, D-033).
+
+    Only the question and the retrieved passages are sent. The reply is untrusted text:
+    validation checks the schema, the source IDs and that every quote is in its passage.
+    `billable` is True so the daily call and token caps apply, which keeps a free tier's
+    rate limits from being exceeded.
+    """
+
+    billable = True
+
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        api_key: str,
+        timeout: float,
+        label: str,
+        reasoning_effort: str | None = None,
+    ):
+        # Reasoning models (such as gpt-oss) spend output tokens thinking; "low" keeps that
+        # inside the output allowance.
+        self.reasoning_effort = reasoning_effort
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self._api_key = api_key
+        self.timeout = timeout
+        self.name = f"{label.lower()}:{model}"
+
+    def _messages(self, request: ProviderRequest) -> list[dict]:
+        language = LANGUAGE_NAMES.get(request.locale, "English")
+        lines = [f"Question: {request.question}", "", "Passages:"]
+        for p in request.passages:
+            lines.append(
+                f"[{p.id}] service={p.service_slug} ({p.service_name}), "
+                f"section={p.section}: {p.text[:PASSAGE_CHARS]}"
+            )
+        if request.repair_errors:
+            lines += ["", "Your previous reply was rejected for these reasons:"]
+            lines += [f"- {e}" for e in request.repair_errors]
+            lines.append("Reply again with corrected JSON.")
+        return [
+            {"role": "system", "content": SYSTEM_PROMPT.replace("{language}", language)},
+            {"role": "user", "content": "\n".join(lines)},
+        ]
+
+    def estimate_tokens(self, request: ProviderRequest) -> int:
+        chars = sum(len(m["content"]) for m in self._messages(request))
+        return chars // 3 + MAX_OUTPUT_TOKENS
+
+    def generate(self, request: ProviderRequest) -> tuple[str, int]:
+        try:
+            r = httpx.post(
+                f"{self.base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {self._api_key}"},
+                json={
+                    **(
+                        {"reasoning_effort": self.reasoning_effort} if self.reasoning_effort else {}
+                    ),
+                    "model": self.model,
+                    "messages": self._messages(request),
+                    "temperature": 0,
+                    "max_tokens": MAX_OUTPUT_TOKENS,
+                    "response_format": {"type": "json_object"},
+                },
+                timeout=self.timeout,
+            )
+        except httpx.TimeoutException:
+            raise ProviderTimeout() from None
+        except httpx.HTTPError:
+            raise ProviderError() from None
+        if r.status_code == 429:
+            raise ProviderRateLimited()
+        if r.status_code >= 400:
+            raise ProviderError()
+        try:
+            data = r.json()
+            text = data["choices"][0]["message"]["content"] or ""
+            used = int(data.get("usage", {}).get("total_tokens") or 0)
+        except (ValueError, KeyError, IndexError, TypeError):
+            raise ProviderError() from None
+        return text, used or self.estimate_tokens(request)
 
 
 class ScriptedProvider:

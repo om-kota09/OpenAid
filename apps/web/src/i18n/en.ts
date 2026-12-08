@@ -306,6 +306,8 @@ export const en = {
     label: "Your question",
     placeholder: "For example: Where can I find free English classes?",
     hint: "Don't include names, case numbers or other personal details. Your question is not saved.",
+    external:
+      "Your question and the matching listings are sent to {service}, an outside AI service, to write the answer.",
     area: "County (optional)",
     anyArea: "Any county",
     submit: "Ask",

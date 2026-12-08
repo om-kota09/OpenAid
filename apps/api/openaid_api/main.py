@@ -14,7 +14,7 @@ from . import ratelimit
 from . import search as search_service
 from .admin import Conflict, NotFound
 from .admin import router as admin_router
-from .assistant.providers import AnswerProvider, ExtractiveProvider
+from .assistant.providers import AnswerProvider, ExtractiveProvider, OpenAICompatibleProvider
 from .assistant.service import AskContext, ask
 from .auth import AuthError
 from .config import get_settings
@@ -169,6 +169,10 @@ def create_app() -> FastAPI:
             directory=True,
             accounts=settings.auth_configured,
             assistant=get_answer_provider() is not None,
+            # Named on the Ask page: questions are sent to this outside service.
+            assistant_external=settings.assistant_provider_label
+            if settings.assistant_provider == "openai_compatible"
+            else None,
             documents=settings.documents_enabled,
             datasets=settings.visible_datasets,
             auth=AuthInfo(url=settings.browser_auth_url, public_key=settings.auth_public_key)
@@ -369,9 +373,19 @@ def create_app() -> FastAPI:
 
 
 def get_answer_provider() -> AnswerProvider | None:
-    """Overridable dependency. Only the deterministic local provider exists (D-023)."""
-    if get_settings().assistant_provider == "extractive":
+    """Overridable dependency: the configured provider, or None when answers are off."""
+    settings = get_settings()
+    if settings.assistant_provider == "extractive":
         return ExtractiveProvider()
+    if settings.assistant_provider == "openai_compatible" and settings.assistant_api_key:
+        return OpenAICompatibleProvider(
+            settings.assistant_api_base,
+            str(settings.assistant_model),
+            settings.assistant_api_key.get_secret_value(),
+            settings.assistant_timeout_seconds,
+            settings.assistant_provider_label,
+            settings.assistant_reasoning_effort,
+        )
     return None
 
 

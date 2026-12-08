@@ -324,6 +324,8 @@ export const fr: Dictionary = {
     label: "Votre question",
     placeholder: "Par exemple : Où trouver des cours d'anglais gratuits ?",
     hint: "N'indiquez pas de noms, de numéros de dossier ni d'autres informations personnelles. Votre question n'est pas enregistrée.",
+    external:
+      "Votre question et les fiches trouvées sont envoyées à {service}, un service d'IA externe, pour rédiger la réponse.",
     area: "Comté (facultatif)",
     anyArea: "Tous les comtés",
     submit: "Demander",

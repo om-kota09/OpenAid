@@ -698,6 +698,8 @@ export interface components {
             accounts: boolean;
             /** Assistant */
             assistant: boolean;
+            /** Assistant External */
+            assistant_external?: string | null;
             auth?: components["schemas"]["AuthInfo"] | null;
             /** Datasets */
             datasets: string[];

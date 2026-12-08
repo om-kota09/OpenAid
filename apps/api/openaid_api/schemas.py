@@ -184,6 +184,7 @@ class Capabilities(BaseModel):
     documents: bool
     datasets: list[str]
     auth: AuthInfo | None = None
+    assistant_external: str | None = None
 
 
 class Health(BaseModel):
