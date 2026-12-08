@@ -25,6 +25,9 @@ COPY apps/api/requirements.lock ./
 RUN pip install -r requirements.lock
 COPY apps/api/ ./
 RUN pip install --no-deps . && rm -rf build
+# uvicorn imports the app from /app/api, which the runtime user cannot write to, so without this
+# every cold start would compile the API's Python again.
+RUN python -m compileall -q /app/api/openaid_api /app/api/migrations
 COPY data/fixtures/demo.json /app/data/demo.json
 COPY data/real/chicagoland.json /app/data/real.json
 WORKDIR /app/web

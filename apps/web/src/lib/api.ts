@@ -48,6 +48,9 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+const CAPS_TTL_MS = 60_000;
+let capsCache: { at: number; value: Promise<Capabilities> } | null = null;
+
 export const api = {
   // POST keeps free-text search out of URLs and access logs.
   search: (body: SearchRequest, signal?: AbortSignal) =>
@@ -56,7 +59,18 @@ export const api = {
   // POST keeps the question out of URLs and access logs; it is never stored.
   ask: (body: AskRequest, signal?: AbortSignal) =>
     request<AskResponse>("/v1/assistant/ask", { method: "POST", body: JSON.stringify(body), signal }),
-  capabilities: () => request<Capabilities>("/v1/capabilities"),
+  // Every page's layout asks for these, and they only change on a redeploy: reuse one answer for
+  // a minute instead of adding an API round trip to each page view. Failures are not kept.
+  capabilities: (): Promise<Capabilities> => {
+    const now = Date.now();
+    if (capsCache && now - capsCache.at < CAPS_TTL_MS) return capsCache.value;
+    const value = request<Capabilities>("/v1/capabilities");
+    capsCache = { at: now, value };
+    value.catch(() => {
+      if (capsCache?.value === value) capsCache = null;
+    });
+    return value;
+  },
   reportCorrection: (slug: string, body: { field: string; message: string }) =>
     request<{ id: number; status: string }>(`/v1/resources/${encodeURIComponent(slug)}/corrections`, {
       method: "POST",
