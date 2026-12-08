@@ -72,7 +72,7 @@ export function ResultCardView({
             {mapNumber}
           </span>
         )}
-        <div className="grid min-w-0 gap-0.5">
+        <div className="grid min-w-0 flex-1 gap-0.5">
           <h3 id={headingId} lang="en" dir="auto" className="text-lg leading-snug font-semibold text-ink">
             <Link
               href={`/${locale}/resources/${card.slug}`}
