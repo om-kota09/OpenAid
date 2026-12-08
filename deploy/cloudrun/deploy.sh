@@ -67,10 +67,22 @@ gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml --substitutions "_
 # service address is not known yet, so start from SITE_URL or the existing address and fix it below.
 current=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)' 2>/dev/null || true)
 origin="${SITE_URL:-${current:-https://pending.invalid}}"
+env="OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,OPENAID_CORS_ORIGINS=$origin,$assistant$auth"
+
+# Migrate and load the dataset once per deploy, as a job, before the new revision takes traffic.
+# Instances then start only the API and the web app, which keeps a cold start short.
+JOB="$SERVICE-setup"
+verb=create
+gcloud run jobs describe "$JOB" --region "$REGION" >/dev/null 2>&1 && verb=update
+# Git Bash on Windows would otherwise rewrite /app/start.sh into a Windows path.
+MSYS2_ARG_CONV_EXCL="--command=" gcloud run jobs "$verb" "$JOB" --image "$IMAGE" --region "$REGION" \
+  --command=/app/start.sh --args setup --memory 1Gi --cpu 1 --max-retries 0 --task-timeout 600 \
+  --set-secrets "$secrets" --set-env-vars "$env" >/dev/null
+gcloud run jobs execute "$JOB" --region "$REGION" --wait
+
 gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --allow-unauthenticated \
   --port 8080 --memory 1Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 2 --timeout 120 \
-  --set-secrets "$secrets" \
-  --set-env-vars "OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,OPENAID_CORS_ORIGINS=$origin,$assistant$auth"
+  --set-secrets "$secrets" --set-env-vars "$env"
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
 gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
 echo "$URL"

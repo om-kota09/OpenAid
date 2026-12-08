@@ -150,6 +150,8 @@ New-OpenAidSecret openaid-assistant-key "Groq API key"
 
 Deploy (from Git Bash): `CLOUDSDK_CORE_PROJECT=<project id> ASSISTANT_MODEL=<groq model id> SUPABASE_REF=<ref> SUPABASE_PUBLIC_KEY=<publishable key> bash deploy/cloudrun/deploy.sh`. The Supabase values are optional (sign-in). Without `ASSISTANT_MODEL`, Ask uses the local quoting provider.
 
+Each deploy runs the migrations and loads the dataset once, in a Cloud Run job named `<service>-setup` (`start.sh setup`), before the new revision takes traffic. Instances then start only the API and the web app, so the first visit after the service has scaled to zero waits a few seconds rather than for a full migrate and import. Re-run the job on its own with `gcloud run jobs execute <service>-setup --region us-central1 --wait`.
+
 After a deploy, check it with `STAGING_URL=<url> EXPECT_MODE=production scripts/staging_smoke.sh` (add `STAGING_BASIC_AUTH=user:password` while the preview is gated). It checks health, pages in several languages, search, security headers, robots.txt and the rate limit.
 
 ## Live answers with Groq (D-033)
