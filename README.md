@@ -2,7 +2,7 @@
 
 OpenAid is a directory and question-answering app for immigrants and newcomers in the Chicago area (Cook, DuPage, Kane and Will counties). Someone can search for help with a specific need, such as legal aid, health care, jobs, English classes, housing, food, public benefits or safety, and see whether a provider actually serves their area, which languages its staff speak, what it costs, and where each fact came from.
 
-The interface is in English, Spanish, French and Arabic (right-to-left). It is pre-release and not deployed publicly. It runs on a synthetic demo dataset by default; a hand-curated dataset of 100 real services from 54 organizations is in `data/real/`, where each record cites the provider pages it was written from, with verbatim excerpts.
+The interface is in English, Spanish, French and Arabic (right-to-left). It is live at https://openaid-meec5w4bua-uc.a.run.app, serving a hand-curated dataset of 100 real services from 54 organizations (`data/real/`), where each record cites the provider pages it was written from, with verbatim excerpts. Run locally, it uses a synthetic demo dataset by default. Staff and member sign-in are built but switched off on the public site.
 
 ![Search results for "immigration" near ZIP 60608, with coverage reasons and distance to the nearest office](docs/screenshots/search-results.png)
 
