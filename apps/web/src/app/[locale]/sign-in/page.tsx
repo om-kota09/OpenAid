@@ -12,7 +12,7 @@ export default async function SignInPage({ params }: { params: Promise<{ locale:
   if (!isLocale(locale)) notFound();
   return (
     <div lang="en" dir="ltr" className="mx-auto max-w-md px-4 py-10">
-      <h1 className="text-2xl font-bold">Staff sign in</h1>
+      <h1 className="page-title">Staff sign in</h1>
       <div className="mt-6">
         <SignInForm locale={locale} />
       </div>

@@ -34,7 +34,7 @@ export function CorrectionsQueue({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Correction reports</h1>
+      <h1 className="page-title">Correction reports</h1>
       <p className="mt-1 text-ink-muted">
         Reports from the public, oldest first. Fix the record first, then mark the report resolved.
       </p>
@@ -53,7 +53,7 @@ export function CorrectionsQueue({ locale }: { locale: Locale }) {
       {rows && rows.length > 0 && (
         <ul className="mt-4 grid gap-3">
           {rows.map((c) => (
-            <li key={c.id} className="rounded-[var(--radius-card)] border border-line bg-surface p-4">
+            <li key={c.id} className="card p-4">
               <p className="text-sm text-ink-muted">
                 #{c.id} · {new Date(c.created_at).toLocaleString("en-US")} · about <strong>{c.field}</strong>
               </p>
@@ -75,7 +75,7 @@ export function CorrectionsQueue({ locale }: { locale: Locale }) {
                 <button
                   type="button"
                   onClick={() => void settle(c, "dismissed")}
-                  className="min-h-11 rounded-md border border-line px-4 font-medium"
+                  className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
                 >
                   Dismiss
                 </button>

@@ -51,8 +51,9 @@ export function AuthCallback({ locale }: { locale: Locale }) {
   }
 
   const box = "mx-auto grid max-w-xl gap-4 px-4 py-10";
-  const primary = "min-h-11 rounded-md bg-primary px-5 font-semibold text-white disabled:opacity-60";
-  const secondary = "min-h-11 rounded-md border border-line px-4 font-medium";
+  const primary =
+    "min-h-11 rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong disabled:opacity-60";
+  const secondary = "min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas";
 
   if (state.kind === "working") return <p className={box}>{a.signingIn}</p>;
   if (state.kind === "failed")
@@ -78,7 +79,7 @@ export function AuthCallback({ locale }: { locale: Locale }) {
 
   return (
     <div className={box}>
-      <h1 className="text-2xl font-bold">{a.mergeTitle(state.guest.items.length)}</h1>
+      <h1 className="page-title">{a.mergeTitle(state.guest.items.length)}</h1>
       <p>{a.mergeBody}</p>
       {state.kind === "mergeFailed" && (
         <p role="alert" className="rounded-md bg-danger-soft p-3 text-danger">

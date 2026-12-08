@@ -29,7 +29,7 @@ export function FeeBadge({ fee, t }: { fee: ResultCard["fee_status"]; t: Diction
     fee === "free"
       ? "bg-primary-soft text-primary-strong border-[#b7ddd8]"
       : fee === "unknown"
-        ? "bg-surface text-ink-muted border-dashed border-[#8a969e]"
+        ? "bg-surface text-ink-muted border-dashed border-field"
         : "bg-canvas text-ink border-line";
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-sm font-medium ${tone}`}>

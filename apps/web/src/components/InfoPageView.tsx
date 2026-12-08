@@ -12,7 +12,7 @@ export function InfoPageView({ locale, kind }: { locale: Locale; kind: InfoKind 
   return (
     <article className="mx-auto grid max-w-3xl gap-8 px-4 py-10">
       <header className="grid gap-3">
-        <h1 className="text-3xl font-bold tracking-tight">{page.title}</h1>
+        <h1 className="page-title">{page.title}</h1>
         <p className="text-lg">{page.intro}</p>
         <p className="text-sm text-ink-muted">
           {info.updated}: <time dateTime={INFO_UPDATED}>{formatDate(`${INFO_UPDATED}T12:00:00Z`, locale)}</time>

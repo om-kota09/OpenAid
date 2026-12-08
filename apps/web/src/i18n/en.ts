@@ -35,6 +35,13 @@ export const en = {
     categoriesHeading: "Or browse by topic",
     guidedPrompt: "Not sure where to start?",
     guidedCta: "Answer 5 short questions",
+    eyebrow: "Cook, DuPage, Kane and Will counties, Illinois",
+    ways: {
+      heading: "Ways to find help",
+      search: "Type what you need and where. Filter by language, cost and distance.",
+      plan: "Answer 5 short questions and get a list of services that fit.",
+      ask: "Ask in your own words. Answers quote the listings and link to them.",
+    },
     coverageHeading: "Where this information comes from",
     coverageBody:
       "OpenAid currently covers Cook, DuPage, Kane and Will counties in Illinois, plus statewide and national services that serve them.",

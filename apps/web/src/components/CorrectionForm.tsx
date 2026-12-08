@@ -50,7 +50,7 @@ export function CorrectionForm({ slug, locale }: { slug: string; locale: Locale 
           id={`${id}-field`}
           value={field}
           onChange={(e) => setField(e.target.value as (typeof FIELDS)[number])}
-          className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+          className="min-h-11 rounded-md border border-field bg-surface px-3"
         >
           {FIELDS.map((f) => (
             <option key={f} value={f}>
@@ -72,7 +72,7 @@ export function CorrectionForm({ slug, locale }: { slug: string; locale: Locale 
           onChange={(e) => setMessage(e.target.value)}
           aria-invalid={status === "invalid"}
           aria-describedby={`${id}-hint${status === "invalid" ? ` ${id}-err` : ""}`}
-          className="rounded-md border border-[#8a969e] bg-surface px-3 py-2"
+          className="rounded-md border border-field bg-surface px-3 py-2"
         />
         <p id={`${id}-hint`} className="text-sm text-ink-muted">
           {t.detail.reportMessageHint}

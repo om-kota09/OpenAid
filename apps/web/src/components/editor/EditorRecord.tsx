@@ -202,8 +202,8 @@ export function EditorRecord({ id, locale }: { id: number; locale: Locale }) {
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft({ ...draft, [k]: v });
   const toggle = (k: "categories" | "delivery_modes", v: string) =>
     set(k, draft[k].includes(v) ? draft[k].filter((x) => x !== v) : [...draft[k], v]);
-  const input = "min-h-11 rounded-md border border-[#8a969e] bg-surface px-3";
-  const area = "rounded-md border border-[#8a969e] bg-surface px-3 py-2";
+  const input = "min-h-11 rounded-md border border-field bg-surface px-3";
+  const area = "rounded-md border border-field bg-surface px-3 py-2";
 
   const textField = (k: keyof Draft, label: string, hint?: string, rows = 0) => (
     <div className="grid gap-1">
@@ -247,7 +247,7 @@ export function EditorRecord({ id, locale }: { id: number; locale: Locale }) {
       <Link href={`/${locale}/editor`} className="text-sm underline">
         ← Records
       </Link>
-      <h1 className="mt-2 text-2xl font-bold">{record.name}</h1>
+      <h1 className="mt-2 page-title">{record.name}</h1>
       <p className="text-ink-muted">
         {record.organization} · {record.dataset} · version {record.version}
       </p>
@@ -292,7 +292,7 @@ export function EditorRecord({ id, locale }: { id: number; locale: Locale }) {
       )}
 
       <form
-        className="mt-6 grid gap-5 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6"
+        className="mt-6 grid gap-5 card p-4 sm:p-6"
         onSubmit={(e) => {
           e.preventDefault();
           if (!changed.length) return;
@@ -391,7 +391,7 @@ export function EditorRecord({ id, locale }: { id: number; locale: Locale }) {
           <button
             type="submit"
             disabled={busy || !changed.length}
-            className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white hover:bg-primary-strong disabled:opacity-60"
+            className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong disabled:opacity-60"
           >
             Save changes
           </button>
@@ -401,7 +401,7 @@ export function EditorRecord({ id, locale }: { id: number; locale: Locale }) {
         </div>
       </form>
 
-      <section className="mt-6 grid gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6">
+      <section className="mt-6 grid gap-4 card p-4 sm:p-6">
         <h2 className="text-lg font-semibold">Review and publication</h2>
         <p className="text-sm text-ink-muted">
           Mark reviewed only after checking every field against the provider&apos;s source. Save or discard edits first.

@@ -90,7 +90,7 @@ function GuestPlanView({ locale, canSignIn }: { locale: Locale; canSignIn: boole
   return (
     <div className="mx-auto grid max-w-3xl gap-6 px-4 py-8">
       <header className="grid gap-2">
-        <h1 className="text-2xl font-bold sm:text-3xl">{p.title}</h1>
+        <h1 className="page-title">{p.title}</h1>
         <p className="text-ink-muted">{p.intro}</p>
       </header>
 
@@ -116,11 +116,11 @@ function GuestPlanView({ locale, canSignIn }: { locale: Locale; canSignIn: boole
       )}
 
       {plan.items.length === 0 ? (
-        <div className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-5">
+        <div className="grid gap-3 card p-5">
           <p>{p.empty}</p>
           <Link
             href={`/${locale}/resources`}
-            className="flex min-h-11 items-center justify-self-start rounded-md bg-primary px-5 font-semibold text-white"
+            className="flex min-h-11 items-center justify-self-start press rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {p.findHelp}
           </Link>
@@ -128,14 +128,22 @@ function GuestPlanView({ locale, canSignIn }: { locale: Locale; canSignIn: boole
       ) : (
         <>
           <div className="no-print flex flex-wrap items-center justify-between gap-3">
-            <p className="font-medium" aria-live="polite">
-              {p.progress(done, total)}
-            </p>
+            <div className="grid min-w-48 flex-1 gap-2">
+              <p className="font-medium" aria-live="polite">
+                {p.progress(done, total)}
+              </p>
+              <div aria-hidden="true" className="h-2 max-w-xs overflow-hidden rounded-full bg-line">
+                <div
+                  className="h-full origin-left rounded-full bg-primary transition-transform duration-300 ease-[var(--ease-out)] rtl:origin-right"
+                  style={{ transform: `scaleX(${total ? done / total : 0})` }}
+                />
+              </div>
+            </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="min-h-11 rounded-md border border-line bg-surface px-4 font-medium"
+                className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
               >
                 {p.print}
               </button>
@@ -189,7 +197,7 @@ function GuestPlanView({ locale, canSignIn }: { locale: Locale; canSignIn: boole
               setConfirming(false);
               clearButtonRef.current?.focus();
             }}
-            className="min-h-11 rounded-md border border-line px-4 font-medium"
+            className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
           >
             {p.cancel}
           </button>
@@ -233,10 +241,7 @@ function PlanCard({
   const p = t.plan;
   const headingId = `plan-${item.slug}`;
   return (
-    <article
-      aria-labelledby={headingId}
-      className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5"
-    >
+    <article aria-labelledby={headingId} className="grid gap-3 card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="grid gap-0.5">
           <h2 id={headingId} lang="en" dir="auto" className="text-lg font-semibold">
@@ -281,7 +286,7 @@ function PlanCard({
         <ul className="grid gap-2">
           {item.steps.map((s) => (
             <li key={s.id}>
-              <label className="flex min-h-11 items-start gap-3">
+              <label className="-mx-2 flex min-h-11 cursor-pointer items-start gap-3 rounded-md px-2 py-1.5 hover:bg-canvas">
                 <input
                   type="checkbox"
                   checked={s.done}

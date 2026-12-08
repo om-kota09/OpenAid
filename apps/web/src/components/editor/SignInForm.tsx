@@ -57,7 +57,7 @@ export function SignInForm({ locale }: { locale: Locale }) {
           autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+          className="min-h-11 rounded-md border border-field bg-surface px-3"
         />
       </div>
       <div className="grid gap-1">
@@ -70,7 +70,7 @@ export function SignInForm({ locale }: { locale: Locale }) {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+          className="min-h-11 rounded-md border border-field bg-surface px-3"
         />
       </div>
       {(status === "credentials" || status === "unavailable" || status === "missing") && (
@@ -81,7 +81,7 @@ export function SignInForm({ locale }: { locale: Locale }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white hover:bg-primary-strong disabled:opacity-60"
+        className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong disabled:opacity-60"
       >
         {status === "sending" ? "Signing in…" : "Sign in"}
       </button>

@@ -86,7 +86,7 @@ export function Navigator({ locale }: { locale: Locale }) {
 
       {step !== "review" ? (
         <form
-          className="grid gap-5 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6"
+          className="grid gap-5 card p-4 sm:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             go(1);
@@ -108,7 +108,7 @@ export function Navigator({ locale }: { locale: Locale }) {
 
           {step === "area" ? (
             <div className="grid gap-2">
-              <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold focus:outline-none">
+              <h1 ref={headingRef} tabIndex={-1} className="page-title focus:outline-none">
                 <label htmlFor={`${id}-area`}>{question.area}</label>
               </h1>
               <p id={`${id}-area-hint`} className="text-ink-muted">
@@ -121,7 +121,7 @@ export function Navigator({ locale }: { locale: Locale }) {
                 autoComplete="address-level2"
                 aria-describedby={`${id}-area-hint`}
                 onChange={(e) => set("area", e.target.value)}
-                className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+                className="min-h-11 rounded-md border border-field bg-surface px-3"
               />
               <div className="flex flex-wrap gap-2">
                 {LAUNCH_COUNTIES.map((c) => (
@@ -144,7 +144,7 @@ export function Navigator({ locale }: { locale: Locale }) {
           ) : (
             <fieldset className="grid gap-2">
               <legend className="mb-2">
-                <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold focus:outline-none">
+                <h1 ref={headingRef} tabIndex={-1} className="page-title focus:outline-none">
                   {question[step]}
                 </h1>
               </legend>
@@ -235,7 +235,7 @@ export function Navigator({ locale }: { locale: Locale }) {
               </button>
               <button
                 type="submit"
-                className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white hover:bg-primary-strong"
+                className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong"
               >
                 {n.next}
               </button>
@@ -244,8 +244,8 @@ export function Navigator({ locale }: { locale: Locale }) {
           <p className="text-sm text-ink-muted">{n.answersPrivate}</p>
         </form>
       ) : (
-        <section className="grid gap-5 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6">
-          <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold focus:outline-none">
+        <section className="grid gap-5 card p-4 sm:p-6">
+          <h1 ref={headingRef} tabIndex={-1} className="page-title focus:outline-none">
             {n.reviewTitle}
           </h1>
           <dl className="grid gap-4">
@@ -270,14 +270,14 @@ export function Navigator({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={() => setStep("cost")}
-              className="min-h-11 rounded-md border border-line bg-surface px-4 font-medium"
+              className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
             >
               {n.back}
             </button>
             <button
               type="button"
               onClick={showResults}
-              className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white hover:bg-primary-strong"
+              className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong"
             >
               {n.showResults}
             </button>

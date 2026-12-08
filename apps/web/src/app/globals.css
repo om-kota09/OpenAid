@@ -2,25 +2,40 @@
 
 /* Design tokens: docs/DESIGN.md. Contrast ratios are checked there, not assumed. */
 @theme {
-  --color-canvas: #f7f8fa;
+  --color-canvas: #f6f7f5;
   --color-surface: #ffffff;
   --color-ink: #172b3a;
   --color-ink-muted: #52616b;
-  --color-line: #d9dee3;
+  --color-line: #dfe3e1;
+  --color-line-strong: #c9d0cd;
+  --color-field: #8a969e;
   --color-primary: #0f766e;
   --color-primary-strong: #0b5f59;
-  --color-primary-soft: #e6f4f2;
+  --color-primary-soft: #e8f3f1;
+  --color-primary-tint: #f2f8f7;
   --color-focus: #1d4ed8;
   --color-caution: #8a5a00;
   --color-caution-soft: #fdf3dc;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
-  --radius-card: 12px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 10px;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgb(23 43 58 / 0.04), 0 1px 1px rgb(23 43 58 / 0.03);
+  --shadow-raised: 0 1px 2px rgb(23 43 58 / 0.05), 0 8px 24px -12px rgb(23 43 58 / 0.18);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans:
+    var(--font-public), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic reads better in its own face first; Latin names inside it still use Public Sans. */
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-public), system-ui, sans-serif;
 }
 
 body {
@@ -31,9 +46,140 @@ body {
   line-height: 1.6;
 }
 
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+html[lang="ar"] :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+@layer base {
+  /* Text fields share one look: visible 3:1 border, a calm hover, a teal ring when typing. */
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+  select,
+  textarea {
+    background-color: var(--color-surface);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]):hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--color-ink-muted);
+  }
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(15 118 110 / 0.15);
+  }
+  ::placeholder {
+    color: #6b7780;
+    opacity: 1;
+  }
+
+  /* Every pressable thing answers the pointer: colour on hover, a small press on click. */
+  button,
+  a {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+  button:not(:disabled):active,
+  a.press:active {
+    transform: scale(0.97);
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A card that is itself a link lifts a little on hover (pointer devices only). */
+  .card-link {
+    transition:
+      transform 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      border-color 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-line-strong);
+      box-shadow: var(--shadow-raised);
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary-strong);
+  }
+  html[lang="ar"] .eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .page-title {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  /* The language menu opens from its button. */
+  .lang-menu {
+    transform-origin: top right;
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+  [dir="rtl"] .lang-menu {
+    transform-origin: top left;
+  }
+
+  /* The home hero enters once on load. */
+  .enter {
+    animation: enter 500ms var(--ease-out) both;
+  }
+  .enter-2 {
+    animation-delay: 60ms;
+  }
+  .enter-3 {
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -53,5 +199,8 @@ body {
   }
   body {
     background: #fff;
+  }
+  .card {
+    box-shadow: none;
   }
 }

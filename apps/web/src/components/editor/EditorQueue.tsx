@@ -38,7 +38,7 @@ export function EditorQueue({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Records</h1>
+      <h1 className="page-title">Records</h1>
       <p className="mt-1 text-ink-muted">
         Records with open correction reports come first, then those needing a recheck.
       </p>
@@ -50,7 +50,7 @@ export function EditorQueue({ locale }: { locale: Locale }) {
           id={`${id}-filter`}
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+          className="min-h-11 rounded-md border border-field bg-surface px-3"
         >
           {FILTERS.map(([value, label]) => (
             <option key={value} value={value}>
@@ -70,7 +70,7 @@ export function EditorQueue({ locale }: { locale: Locale }) {
           <p className="mt-4 text-sm text-ink-muted" role="status">
             {rows.length} {rows.length === 1 ? "record" : "records"}
           </p>
-          <ul className="mt-2 divide-y divide-line rounded-[var(--radius-card)] border border-line bg-surface">
+          <ul className="mt-2 divide-y divide-line card">
             {rows.map((s) => (
               <li key={s.id} className="grid gap-1 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div className="min-w-0">

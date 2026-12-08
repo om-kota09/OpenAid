@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { AddToPlan } from "@/components/AddToPlan";
 import { CorrectionForm } from "@/components/CorrectionForm";
 import { FeeBadge } from "@/components/labels";
+import { ArrowIcon, CategoryIcon } from "@/components/Icons";
 import { OfficeMap } from "@/components/OfficeMap";
 import { countyLabel, formatDate, formatList, getDictionary, isLocale, languageName, type Locale } from "@/i18n";
 import type { Dictionary } from "@/i18n/en";
@@ -49,17 +50,14 @@ export default async function ResourcePage({ params }: { params: Params }) {
 
   const showSpanish = locale === "es" && r.description_es;
   const contact = (where: string) => (
-    <section
-      aria-labelledby={`contact-${where}`}
-      className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5"
-    >
+    <section aria-labelledby={`contact-${where}`} className="card grid gap-3 p-5 shadow-[var(--shadow-raised)]">
       <h2 id={`contact-${where}`} className="text-lg font-semibold">
         {t.detail.contact}
       </h2>
       {r.phone && (
         <a
           href={`tel:${r.phone.replace(/[^\d+]/g, "")}`}
-          className="flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 rounded-md bg-primary px-4 font-semibold text-white hover:bg-primary-strong"
+          className="press flex min-h-12 flex-wrap items-center justify-center gap-x-1.5 rounded-md bg-primary px-4 font-semibold text-white shadow-sm hover:bg-primary-strong"
         >
           {t.detail.call("")} <bdi dir="ltr">{r.phone}</bdi>
         </a>
@@ -69,7 +67,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
           href={r.url}
           rel="noopener noreferrer"
           target="_blank"
-          className="flex min-h-11 items-center justify-center rounded-md border border-primary px-4 font-medium text-primary-strong hover:bg-primary-soft"
+          className="press flex min-h-11 items-center justify-center rounded-md border border-primary bg-surface px-4 font-medium text-primary-strong hover:bg-primary-soft"
         >
           {t.detail.website}
         </a>
@@ -88,39 +86,41 @@ export default async function ResourcePage({ params }: { params: Params }) {
   );
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8">
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8">
       <Link
         href={`/${locale}/resources`}
-        className="no-print flex min-h-11 items-center justify-self-start font-medium text-primary-strong underline underline-offset-4"
+        className="group no-print -ms-1 flex min-h-11 items-center gap-1.5 justify-self-start rounded-md px-1 font-medium text-primary-strong hover:underline hover:underline-offset-4"
       >
-        <span aria-hidden="true" className="me-1 inline-block rtl:rotate-180">
-          ←
-        </span>
+        <ArrowIcon className="size-4 -scale-x-100 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:scale-x-100 rtl:group-hover:translate-x-0.5" />
         {t.detail.back}
       </Link>
 
-      <header className="grid gap-2">
-        <p lang="en" dir="auto" className="text-ink-muted">
+      <header className="grid max-w-3xl gap-3">
+        <p lang="en" dir="auto" className="eyebrow normal-case tracking-normal">
           {r.organization}
         </p>
-        <h1 lang="en" dir="auto" className="text-2xl font-bold leading-tight sm:text-3xl">
+        <h1 lang="en" dir="auto" className="page-title">
           {r.name}
         </h1>
         <div className="flex flex-wrap items-center gap-2">
           <FeeBadge fee={r.fee_status} t={t} />
           {r.categories.map((c) => (
-            <span key={c} className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-sm">
+            <span
+              key={c}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-sm"
+            >
+              <CategoryIcon category={c} className="size-4 text-primary-strong" />
               {t.categories[c]}
             </span>
           ))}
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
         <div className="grid gap-6">
           <div className="lg:hidden">{contact("top")}</div>
 
-          <section className="grid gap-2">
+          <section className="grid max-w-3xl gap-2">
             {showSpanish ? (
               <>
                 <p className="text-lg">{r.description_es}</p>
@@ -134,7 +134,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
           </section>
 
           <Section id="serve" title={t.detail.whoTheyServe}>
-            <dl className="grid gap-3">
+            <dl className="grid divide-y divide-line">
               <Field label={t.detail.serviceArea}>
                 {r.coverage ? (
                   formatList(
@@ -240,7 +240,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
             <p>{provenance(r, t, locale)}</p>
             <ul className="grid gap-3">
               {r.sources.map((s, i) => (
-                <li key={i} className="grid gap-2 rounded-md border border-line p-3">
+                <li key={i} className="grid gap-2 rounded-md border border-line bg-canvas/60 p-4">
                   <p className="font-medium">{s.publisher}</p>
                   {s.retrieved_at && (
                     <p className="text-sm text-ink-muted">
@@ -250,7 +250,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
                   {s.excerpt && (
                     <figure className="grid gap-1">
                       <figcaption className="text-sm font-medium">{t.detail.excerpt}</figcaption>
-                      <blockquote lang="en" dir="auto" className="border-s-4 border-line ps-3 italic">
+                      <blockquote lang="en" dir="auto" className="border-s-4 border-primary/40 ps-3 italic">
                         {s.excerpt}
                       </blockquote>
                     </figure>
@@ -268,15 +268,17 @@ export default async function ResourcePage({ params }: { params: Params }) {
             </ul>
           </Section>
 
-          <details className="no-print rounded-[var(--radius-card)] border border-line bg-surface p-4">
-            <summary className="min-h-11 cursor-pointer content-center font-medium">{t.detail.reportProblem}</summary>
+          <details className="no-print card group/d p-5">
+            <summary className="min-h-11 cursor-pointer content-center font-medium text-primary-strong">
+              {t.detail.reportProblem}
+            </summary>
             <div className="mt-3">
               <CorrectionForm slug={r.slug} locale={locale} />
             </div>
           </details>
         </div>
 
-        <aside className="sticky top-4 hidden lg:block">{contact("side")}</aside>
+        <aside className="sticky top-24 hidden lg:block">{contact("side")}</aside>
       </div>
     </div>
   );
@@ -284,7 +286,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="grid gap-3">
+    <section aria-labelledby={id} className="card grid gap-4 p-5 sm:p-6">
       <h2 id={id} className="text-xl font-semibold">
         {title}
       </h2>
@@ -295,8 +297,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-0.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
-      <dt className="font-medium">{label}</dt>
+    <div className="grid gap-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-4">
+      <dt className="font-medium text-ink-muted">{label}</dt>
       <dd>{children}</dd>
     </div>
   );

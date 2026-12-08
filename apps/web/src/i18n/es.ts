@@ -36,6 +36,13 @@ export const es: Dictionary = {
     categoriesHeading: "O explore por tema",
     guidedPrompt: "¿No sabe por dónde empezar?",
     guidedCta: "Responda 5 preguntas cortas",
+    eyebrow: "Condados de Cook, DuPage, Kane y Will, Illinois",
+    ways: {
+      heading: "Formas de encontrar ayuda",
+      search: "Escriba lo que necesita y dónde. Filtre por idioma, costo y distancia.",
+      plan: "Responda 5 preguntas cortas y reciba una lista de servicios que le sirvan.",
+      ask: "Pregunte con sus propias palabras. Las respuestas citan los servicios y enlazan a ellos.",
+    },
     coverageHeading: "De dónde viene esta información",
     coverageBody:
       "Por ahora OpenAid cubre los condados de Cook, DuPage, Kane y Will en Illinois, además de servicios estatales y nacionales que los atienden.",

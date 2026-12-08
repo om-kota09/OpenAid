@@ -4,7 +4,24 @@ import { countyLabel, formatList, formatMiles, languageName, type Locale } from 
 import type { Dictionary } from "@/i18n/en";
 import type { ResultCard } from "@/lib/api";
 
+import { CheckIcon, ClockIcon, DoorIcon, LanguageIcon, PinIcon, RouteIcon } from "./Icons";
 import { FeeBadge, checkedLabel, reasonText } from "./labels";
+
+function Fact({ term, icon, children }: { term: string; icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="sr-only">{term}</dt>
+      <dd className="flex min-w-0 items-start gap-2">
+        <span className="mt-[0.3rem] text-ink-muted">{icon}</span>
+        <span className="min-w-0">{children}</span>
+      </dd>
+    </div>
+  );
+}
+
+function Unknown({ children }: { children: React.ReactNode }) {
+  return <span className="italic text-ink-muted">{children}</span>;
+}
 
 export function ResultCardView({
   card,
@@ -20,92 +37,102 @@ export function ResultCardView({
 }) {
   const headingId = `r-${card.id}`;
   return (
-    <article
-      aria-labelledby={headingId}
-      className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5"
-    >
-      <div className="grid gap-0.5">
-        {mapNumber !== undefined && (
-          <span
-            aria-hidden="true"
-            className="flex size-6 items-center justify-center rounded-full bg-primary-strong text-xs font-bold text-white"
-          >
-            {mapNumber}
-          </span>
-        )}
-        <h3 id={headingId} lang="en" dir="auto" className="text-lg font-semibold leading-snug">
-          <Link
-            href={`/${locale}/resources/${card.slug}`}
-            className="text-primary-strong underline-offset-4 hover:underline"
-          >
-            {card.name}
-          </Link>
-        </h3>
-        <p lang="en" dir="auto" className="text-ink-muted">
-          {card.organization}
-        </p>
+    <article aria-labelledby={headingId} className="card grid gap-4 p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          {mapNumber !== undefined && (
+            <span
+              aria-hidden="true"
+              className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-strong text-sm font-bold text-white"
+            >
+              {mapNumber}
+            </span>
+          )}
+          <div className="grid min-w-0 gap-0.5">
+            <h3 id={headingId} lang="en" dir="auto" className="text-lg leading-snug font-semibold">
+              <Link
+                href={`/${locale}/resources/${card.slug}`}
+                className="text-primary-strong underline decoration-primary/0 underline-offset-4 hover:decoration-primary-strong"
+              >
+                {card.name}
+              </Link>
+            </h3>
+            <p lang="en" dir="auto" className="text-ink-muted">
+              {card.organization}
+            </p>
+          </div>
+        </div>
+        <FeeBadge fee={card.fee_status} t={t} />
       </div>
+
       <dl className="grid gap-x-6 gap-y-2 text-[0.95rem] sm:grid-cols-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <dt className="sr-only">{t.results.fee}</dt>
-          <dd>
-            <FeeBadge fee={card.fee_status} t={t} />
-          </dd>
-        </div>
-        <div>
-          <dt className="sr-only">{t.results.language}</dt>
-          <dd>
-            {card.languages ? (
-              formatList(
-                card.languages.map((l) => languageName(l, locale)),
-                locale,
-              )
-            ) : (
-              <span className="italic text-ink-muted">{t.results.languagesUnknown}</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt className="sr-only">{t.results.area}</dt>
-          <dd>
-            {card.coverage ? (
-              formatList(
-                card.coverage.map((c) => countyLabel(c, locale)),
-                locale,
-              )
-            ) : (
-              <span className="italic text-ink-muted">{t.results.coverageUnknown}</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt className="sr-only">{t.results.mode}</dt>
-          <dd>
-            {card.delivery_modes ? (
-              card.delivery_modes.map((m) => t.modes[m]).join(" · ")
-            ) : (
-              <span className="italic text-ink-muted">{t.detail.modesUnknown}</span>
-            )}
-          </dd>
-        </div>
+        <Fact term={t.results.language} icon={<LanguageIcon />}>
+          {card.languages ? (
+            formatList(
+              card.languages.map((l) => languageName(l, locale)),
+              locale,
+            )
+          ) : (
+            <Unknown>{t.results.languagesUnknown}</Unknown>
+          )}
+        </Fact>
+        <Fact term={t.results.area} icon={<PinIcon />}>
+          {card.coverage ? (
+            formatList(
+              card.coverage.map((c) => countyLabel(c, locale)),
+              locale,
+            )
+          ) : (
+            <Unknown>{t.results.coverageUnknown}</Unknown>
+          )}
+        </Fact>
+        <Fact term={t.results.mode} icon={<DoorIcon />}>
+          {card.delivery_modes ? (
+            card.delivery_modes.map((m) => t.modes[m]).join(" · ")
+          ) : (
+            <Unknown>{t.detail.modesUnknown}</Unknown>
+          )}
+        </Fact>
       </dl>
       {card.distance_miles != null && (
-        <p className="text-[0.95rem]">{t.results.distance(formatMiles(card.distance_miles, locale))}</p>
+        <p className="-mt-1 flex items-center gap-2 text-[0.95rem]">
+          <RouteIcon className="size-4 text-ink-muted" />
+          {t.results.distance(formatMiles(card.distance_miles, locale))}
+        </p>
       )}
+
       {card.reasons.length > 0 && (
-        <div className="rounded-md bg-canvas px-3 py-2">
+        <div className="grid gap-2 border-t border-line pt-4">
           <p className="text-sm font-semibold">{t.results.whyShown}</p>
-          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {card.reasons.map((r, i) => (
-              <li key={i} className={r.code.endsWith("_unknown") ? "text-caution" : "text-ink"}>
-                <span aria-hidden="true">{r.code.endsWith("_unknown") ? "? " : "✓ "}</span>
-                {reasonText(r, t, locale)}
-              </li>
-            ))}
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {card.reasons.map((r, i) => {
+              const unknown = r.code.endsWith("_unknown");
+              return (
+                <li
+                  key={i}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
+                    unknown ? "border-[#e8d3a3] bg-caution-soft text-caution" : "border-line bg-canvas text-ink"
+                  }`}
+                >
+                  {unknown ? (
+                    <span aria-hidden="true" className="font-bold">
+                      ?
+                    </span>
+                  ) : (
+                    <CheckIcon className="size-3.5 text-primary-strong" />
+                  )}
+                  {reasonText(r, t, locale)}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
-      <p className="text-sm text-ink-muted">{checkedLabel(card, t, locale)}</p>
+
+      <p className="flex items-center gap-1.5 text-sm text-ink-muted">
+        <ClockIcon className="size-4" />
+        {checkedLabel(card, t, locale)}
+      </p>
     </article>
   );
 }

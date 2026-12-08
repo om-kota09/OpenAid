@@ -59,7 +59,7 @@ export function MemberPlanView({ locale, call }: { locale: Locale; call: Call })
   return (
     <div className="mx-auto grid max-w-3xl gap-6 px-4 py-8">
       <header className="grid gap-2">
-        <h1 className="text-2xl font-bold sm:text-3xl">{p.title}</h1>
+        <h1 className="page-title">{p.title}</h1>
         <p className="text-ink-muted">{p.intro}</p>
         <p className="no-print text-sm text-ink-muted">
           {p.savedToAccount} ·{" "}
@@ -76,11 +76,11 @@ export function MemberPlanView({ locale, call }: { locale: Locale; call: Call })
       )}
 
       {plan.items.length === 0 ? (
-        <div className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-5">
+        <div className="grid gap-3 card p-5">
           <p>{p.empty}</p>
           <Link
             href={`/${locale}/resources`}
-            className="flex min-h-11 items-center justify-self-start rounded-md bg-primary px-5 font-semibold text-white"
+            className="flex min-h-11 items-center justify-self-start press rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {p.findHelp}
           </Link>
@@ -94,7 +94,7 @@ export function MemberPlanView({ locale, call }: { locale: Locale; call: Call })
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-11 rounded-md border border-line bg-surface px-4 font-medium"
+              className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
             >
               {p.print}
             </button>
@@ -145,10 +145,7 @@ function MemberCard({
   useEffect(() => setNote(item.note ?? ""), [item.note]);
 
   return (
-    <article
-      aria-labelledby={headingId}
-      className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5"
-    >
+    <article aria-labelledby={headingId} className="grid gap-3 card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="grid gap-0.5">
           <h2 id={headingId} lang="en" dir="auto" className="text-lg font-semibold">
@@ -246,7 +243,7 @@ function MemberCard({
             value={newStep}
             maxLength={500}
             onChange={(e) => setNewStep(e.target.value)}
-            className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+            className="min-h-11 rounded-md border border-field bg-surface px-3"
           />
         </div>
         <button
@@ -277,13 +274,16 @@ function MemberCard({
             setNoteSaved(false);
           }}
           aria-describedby={`${id}-note-hint`}
-          className="rounded-md border border-[#8a969e] bg-surface px-3 py-2"
+          className="rounded-md border border-field bg-surface px-3 py-2"
         />
         <p id={`${id}-note-hint`} className="text-sm text-ink-muted">
           {p.noteHint}
         </p>
         <div className="no-print flex items-center gap-3">
-          <button type="submit" className="min-h-11 rounded-md border border-line px-4 font-medium">
+          <button
+            type="submit"
+            className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
+          >
             {p.saveNote}
           </button>
           {noteSaved && (

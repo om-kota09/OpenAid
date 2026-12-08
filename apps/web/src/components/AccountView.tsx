@@ -19,12 +19,12 @@ export function AccountView({ locale }: { locale: Locale }) {
   if (state.kind === "loading") return <p className="mx-auto max-w-xl px-4 py-10">{t.common.loading}</p>;
 
   const box = "mx-auto grid max-w-xl gap-6 px-4 py-10";
-  const panel = "grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6";
+  const panel = "grid gap-3 card p-4 sm:p-6";
 
   if (state.kind === "unavailable") {
     return (
       <div className={box}>
-        <h1 className="text-2xl font-bold sm:text-3xl">{a.title}</h1>
+        <h1 className="page-title">{a.title}</h1>
         <p>{a.unavailable}</p>
       </div>
     );
@@ -34,7 +34,7 @@ export function AccountView({ locale }: { locale: Locale }) {
     return (
       <div className={box}>
         <header className="grid gap-2">
-          <h1 className="text-2xl font-bold sm:text-3xl">{a.title}</h1>
+          <h1 className="page-title">{a.title}</h1>
           <p className="text-ink-muted">{a.intro}</p>
         </header>
         <form
@@ -68,7 +68,7 @@ export function AccountView({ locale }: { locale: Locale }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 aria-invalid={status === "sendFailed"}
-                className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+                className="min-h-11 rounded-md border border-field bg-surface px-3"
               />
               {status === "sendFailed" && (
                 <p role="alert" className="text-danger">
@@ -78,7 +78,7 @@ export function AccountView({ locale }: { locale: Locale }) {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="min-h-11 justify-self-start rounded-md bg-primary px-5 font-semibold text-white disabled:opacity-60"
+                className="min-h-11 justify-self-start rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong disabled:opacity-60"
               >
                 {status === "sending" ? a.sending : a.send}
               </button>
@@ -93,7 +93,7 @@ export function AccountView({ locale }: { locale: Locale }) {
   return (
     <div className={box}>
       <header className="grid gap-2">
-        <h1 className="text-2xl font-bold sm:text-3xl">{a.title}</h1>
+        <h1 className="page-title">{a.title}</h1>
         <p>{a.signedInAs(state.email)}</p>
       </header>
 
@@ -166,7 +166,7 @@ export function AccountView({ locale }: { locale: Locale }) {
           await signOut(state.cfg);
           await refresh();
         }}
-        className="min-h-11 justify-self-start rounded-md border border-line px-4 font-medium"
+        className="min-h-11 justify-self-start rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
       >
         {a.signOut}
       </button>

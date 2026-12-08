@@ -20,6 +20,7 @@ import {
 import { useLatestRequest } from "@/lib/useLatestRequest";
 
 import { OfficeMap, type OfficePoint } from "./OfficeMap";
+import { SearchIcon } from "./Icons";
 import { ResultCardView } from "./ResultCardView";
 
 const PAGE_SIZE = 10;
@@ -123,7 +124,7 @@ export function Results({ locale }: { locale: Locale }) {
 
   // Rendered in the desktop sidebar and the phone drawer; ids take a prefix so they stay unique.
   const filterPanel = (where: "side" | "drawer") => (
-    <div className="grid gap-6">
+    <div className="grid gap-6 divide-y divide-line [&>*:not(:first-child)]:pt-6">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -141,11 +142,11 @@ export function Results({ locale }: { locale: Locale }) {
           value={draftArea}
           maxLength={80}
           onChange={(e) => setDraftArea(e.target.value)}
-          className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+          className="min-h-11 rounded-md border border-field bg-surface px-3"
         />
         <button
           type="submit"
-          className="min-h-11 rounded-md border border-primary px-3 font-medium text-primary-strong hover:bg-primary-soft"
+          className="min-h-11 rounded-md border border-primary bg-surface px-3 font-medium text-primary-strong hover:bg-primary-soft"
         >
           {t.results.areaApply}
         </button>
@@ -205,15 +206,16 @@ export function Results({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8">
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:py-10">
       <div className="grid gap-4">
-        <h1 ref={headingRef} className="text-2xl font-bold sm:text-3xl">
+        <h1 ref={headingRef} className="page-title">
           {t.results.title}
         </h1>
-        <form role="search" onSubmit={submitQuery} className="flex flex-wrap gap-2">
+        <form role="search" onSubmit={submitQuery} className="relative flex flex-wrap gap-2">
           <label htmlFor={qId} className="sr-only">
             {t.results.searchLabel}
           </label>
+          <SearchIcon className="pointer-events-none absolute start-3 top-6 size-5 -translate-y-1/2 text-ink-muted" />
           <input
             id={qId}
             type="search"
@@ -222,31 +224,34 @@ export function Results({ locale }: { locale: Locale }) {
             autoComplete="off"
             onChange={(e) => setDraftQ(e.target.value)}
             placeholder={t.home.needPlaceholder}
-            className="min-h-11 min-w-0 flex-1 rounded-md border border-[#8a969e] bg-surface px-3"
+            className="min-h-12 min-w-0 flex-1 rounded-md border border-field bg-surface ps-10 pe-3 shadow-[var(--shadow-card)]"
           />
           <button
             type="submit"
-            className="min-h-11 rounded-md bg-primary px-5 font-semibold text-white hover:bg-primary-strong"
+            className="min-h-12 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {t.home.submit}
           </button>
         </form>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[17rem_1fr]">
-        <aside aria-label={t.results.filters} className="hidden lg:block">
+      <div className="grid gap-8 lg:grid-cols-[17.5rem_1fr]">
+        <aside
+          aria-label={t.results.filters}
+          className="card hidden self-start p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+        >
           <h2 className="mb-4 text-lg font-semibold">{t.results.filters}</h2>
           {filterPanel("side")}
         </aside>
 
         <section aria-labelledby="results-heading" className="grid content-start gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="results-heading" className="text-lg font-semibold" aria-live="polite" aria-atomic="true">
+            <h2 id="results-heading" className="text-xl font-semibold" aria-live="polite" aria-atomic="true">
               {data ? t.results.count(data.total) : t.results.loading}
             </h2>
             <button
               type="button"
-              className="min-h-11 rounded-md border border-line bg-surface px-4 font-medium lg:hidden"
+              className="flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas lg:hidden"
               aria-expanded={drawerOpen}
               aria-controls={`${drawerId}-drawer`}
               onClick={() => setDrawerOpen((o) => !o)}
@@ -257,10 +262,7 @@ export function Results({ locale }: { locale: Locale }) {
           </div>
 
           {drawerOpen && (
-            <div
-              id={`${drawerId}-drawer`}
-              className="rounded-[var(--radius-card)] border border-line bg-surface p-4 lg:hidden"
-            >
+            <div id={`${drawerId}-drawer`} className="card p-4 lg:hidden">
               {filterPanel("drawer")}
             </div>
           )}
@@ -342,7 +344,7 @@ export function Results({ locale }: { locale: Locale }) {
                 <select
                   value={filters.sort ?? "relevance"}
                   onChange={(e) => update({ sort: e.target.value === "nearest" ? "nearest" : "relevance" })}
-                  className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+                  className="min-h-11 rounded-md border border-field bg-surface px-3"
                 >
                   <option value="relevance">{t.results.sortRelevance}</option>
                   <option value="nearest">{t.results.sortNearest}</option>
@@ -365,9 +367,9 @@ export function Results({ locale }: { locale: Locale }) {
             />
           )}
 
-          <div aria-busy={loading} className={loading && data ? "opacity-60 transition-opacity" : undefined}>
+          <div aria-busy={loading} className={`transition-opacity duration-200 ${loading && data ? "opacity-60" : ""}`}>
             {data && data.total === 0 && !areaError && (
-              <div className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-5">
+              <div className="grid gap-3 card p-5">
                 <h3 className="text-lg font-semibold">{t.results.emptyTitle}</h3>
                 <p>{t.results.emptyBody}</p>
                 {data.relaxations.length > 0 && (
@@ -415,7 +417,7 @@ export function Results({ locale }: { locale: Locale }) {
                   update({ page: (filters.page ?? 1) - 1 }, true);
                   headingRef.current?.scrollIntoView();
                 }}
-                className="min-h-11 rounded-md border border-line bg-surface px-4 disabled:opacity-40"
+                className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas disabled:opacity-40"
               >
                 {t.results.prev}
               </button>
@@ -427,7 +429,7 @@ export function Results({ locale }: { locale: Locale }) {
                   update({ page: (filters.page ?? 1) + 1 }, true);
                   headingRef.current?.scrollIntoView();
                 }}
-                className="min-h-11 rounded-md border border-line bg-surface px-4 disabled:opacity-40"
+                className="min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas disabled:opacity-40"
               >
                 {t.results.next}
               </button>
@@ -451,25 +453,30 @@ function CheckGroup({
   onToggle: (value: string) => void;
 }) {
   return (
-    <fieldset className="grid gap-1">
-      <legend className="mb-1 font-semibold">{legend}</legend>
-      {options.map(([value, label]) => (
-        <label key={value} className="flex min-h-11 items-center gap-3">
-          <input
-            type="checkbox"
-            className="size-5 shrink-0 accent-primary"
-            checked={selected.includes(value)}
-            onChange={() => onToggle(value)}
-          />
-          <span>{label}</span>
-        </label>
-      ))}
-    </fieldset>
+    <div>
+      <fieldset className="grid gap-0.5">
+        <legend className="mb-1.5 font-semibold">{legend}</legend>
+        {options.map(([value, label]) => (
+          <label
+            key={value}
+            className="-mx-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 hover:bg-canvas"
+          >
+            <input
+              type="checkbox"
+              className="size-5 shrink-0 accent-primary"
+              checked={selected.includes(value)}
+              onChange={() => onToggle(value)}
+            />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
   );
 }
 
 function Notice({ children, tone = "caution" }: { children: React.ReactNode; tone?: "caution" | "error" }) {
-  const cls = tone === "error" ? "border-danger bg-danger-soft" : "border-[#e8d3a3] bg-caution-soft";
+  const cls = tone === "error" ? "border-danger/40 bg-danger-soft" : "border-[#e8d3a3] bg-caution-soft";
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`rounded-[var(--radius-card)] border p-4 ${cls}`}>
       {children}

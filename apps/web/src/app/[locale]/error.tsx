@@ -20,13 +20,13 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
 
   return (
     <div role="alert" className="mx-auto grid max-w-3xl gap-4 px-4 py-14">
-      <h1 className="text-2xl font-bold">{t.title}</h1>
+      <h1 className="page-title">{t.title}</h1>
       <p>{t.body}</p>
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           onClick={reset}
-          className="min-h-11 rounded-md bg-primary px-5 font-semibold text-white hover:bg-primary-strong"
+          className="min-h-11 rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong"
         >
           {t.retry}
         </button>

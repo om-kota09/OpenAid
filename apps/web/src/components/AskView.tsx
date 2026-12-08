@@ -8,6 +8,8 @@ import { ApiError, api, type AskResponse, type Category } from "@/lib/api";
 import { CATEGORIES, LAUNCH_COUNTIES, filtersToParams } from "@/lib/filters";
 import { useLatestRequest } from "@/lib/useLatestRequest";
 
+import { ArrowIcon } from "./Icons";
+
 type Section = AskResponse["sections"][number];
 type Limitation = keyof ReturnType<typeof getDictionary>["ask"]["limitations"];
 
@@ -43,14 +45,14 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
   const rateLimited = state.status === "error" && state.error instanceof ApiError && state.error.status === 429;
 
   return (
-    <div className="mx-auto grid max-w-3xl gap-6 px-4 py-8">
-      <div className="grid gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">{a.title}</h1>
-        <p className="text-ink-muted">{a.intro}</p>
+    <div className="mx-auto grid max-w-3xl gap-8 px-4 py-8 sm:py-12">
+      <div className="grid gap-3">
+        <h1 className="page-title">{a.title}</h1>
+        <p className="text-lg text-ink-muted">{a.intro}</p>
       </div>
 
       <form
-        className="grid gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6"
+        className="card grid gap-5 p-4 shadow-[var(--shadow-raised)] sm:p-6"
         onSubmit={(e) => {
           e.preventDefault();
           submit();
@@ -69,12 +71,12 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             maxLength={300}
-            rows={3}
+            rows={4}
             placeholder={a.placeholder}
             aria-describedby={`${id}-hint${tooShort ? ` ${id}-err` : ""}`}
             aria-invalid={tooShort || undefined}
             dir="auto"
-            className="rounded-md border border-[#8a969e] bg-surface px-3 py-2"
+            className="resize-y rounded-md border border-field bg-surface px-3 py-2.5 text-[1.05rem]"
           />
           {tooShort && (
             <p id={`${id}-err`} className="text-sm font-medium text-danger">
@@ -91,7 +93,7 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
               id={`${id}-area`}
               value={area}
               onChange={(e) => setArea(e.target.value)}
-              className="min-h-11 rounded-md border border-[#8a969e] bg-surface px-3"
+              className="min-h-11 rounded-md border border-field bg-surface px-3"
             >
               <option value="">{a.anyArea}</option>
               {LAUNCH_COUNTIES.map((c) => (
@@ -103,16 +105,17 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
           </div>
           <button
             type="submit"
-            className="min-h-11 rounded-md bg-primary px-6 font-semibold text-white hover:bg-primary-strong"
+            className="flex min-h-12 items-center gap-2 rounded-md bg-primary px-7 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {a.submit}
+            <ArrowIcon />
           </button>
         </div>
       </form>
 
       {state.status === "idle" && (
         <section aria-labelledby={`${id}-sugg`} className="grid gap-2">
-          <h2 id={`${id}-sugg`} className="font-semibold">
+          <h2 id={`${id}-sugg`} className="text-sm font-semibold text-ink-muted">
             {a.suggestionsHeading}
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -125,7 +128,7 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
                     submit(s);
                   }}
                   dir="auto"
-                  className="min-h-11 rounded-full border border-line bg-surface px-4 text-start hover:bg-primary-soft"
+                  className="min-h-11 rounded-full border border-line bg-surface px-4 py-2 text-start shadow-[var(--shadow-card)] hover:border-primary/40 hover:bg-primary-tint hover:text-primary-strong"
                 >
                   {s}
                 </button>
@@ -142,7 +145,20 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
         aria-busy={state.status === "loading"}
         className="grid gap-5 focus:outline-none"
       >
-        {state.status === "loading" && <p className="text-ink-muted">{a.asking}</p>}
+        {state.status === "loading" && (
+          <p className="flex items-center gap-3 text-ink-muted">
+            <span aria-hidden="true" className="flex gap-1">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="size-1.5 animate-pulse rounded-full bg-primary"
+                  style={{ animationDelay: `${i * 150}ms` }}
+                />
+              ))}
+            </span>
+            {a.asking}
+          </p>
+        )}
         {state.status === "error" && (
           <p role="alert" className="rounded-md border border-danger bg-danger-soft px-4 py-3 text-danger">
             {rateLimited ? a.rateLimited : a.error}
@@ -194,10 +210,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
       )}
 
       {data.outcome === "needs_clarification" && data.clarification && (
-        <section
-          aria-labelledby="ask-clarify"
-          className="grid gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4"
-        >
+        <section aria-labelledby="ask-clarify" className="grid gap-3 card p-4">
           <h2 id="ask-clarify" className="text-lg font-semibold">
             {data.clarification.code === "which_area" ? a.clarifyArea : a.clarifyNeed}
           </h2>
@@ -231,10 +244,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
       )}
 
       {(data.outcome === "insufficient_evidence" || data.outcome === "temporarily_unavailable") && (
-        <section
-          aria-labelledby="ask-none"
-          className="grid gap-1 rounded-[var(--radius-card)] border border-line bg-surface p-4"
-        >
+        <section aria-labelledby="ask-none" className="grid gap-1 card p-4">
           <h2 id="ask-none" className="text-lg font-semibold">
             {data.outcome === "temporarily_unavailable"
               ? a.unavailableTitle
@@ -253,7 +263,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
       )}
 
       {data.next_steps.length > 0 && (
-        <section aria-labelledby="ask-steps" className="grid gap-2">
+        <section aria-labelledby="ask-steps" className="card grid gap-3 p-5">
           <h2 id="ask-steps" className="text-lg font-semibold">
             {a.stepsHeading}
           </h2>
@@ -281,7 +291,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
       )}
 
       {data.outcome !== "answered" && data.resources.length > 0 && (
-        <section aria-labelledby="ask-resources" className="grid gap-2">
+        <section aria-labelledby="ask-resources" className="card grid gap-3 p-5">
           <h2 id="ask-resources" className="text-lg font-semibold">
             {a.resourcesHeading}
           </h2>
@@ -309,7 +319,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
       )}
 
       {notes.length > 0 && (
-        <ul className="grid gap-1 rounded-md bg-caution-soft px-4 py-3 text-sm text-ink">
+        <ul className="grid gap-1 rounded-[var(--radius-card)] border border-[#e8d3a3] bg-caution-soft px-4 py-3 text-sm text-ink">
           {notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
@@ -324,16 +334,19 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
   const a = t.ask;
   const first = section.citations[0];
   return (
-    <figure className="grid gap-2 rounded-[var(--radius-card)] border border-line bg-surface p-4">
+    <figure className="card grid gap-3 p-5">
       <blockquote
         lang={first?.text_locale ?? "en"}
         dir="auto"
-        className="border-s-4 border-primary ps-3 text-[1.05rem]"
+        className="border-s-4 border-primary ps-4 text-[1.05rem] leading-relaxed"
       >
         {section.quote}
       </blockquote>
       {section.citations.map((c) => (
-        <figcaption key={c.source_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
+        <figcaption
+          key={c.source_id}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-sm text-ink-muted"
+        >
           <span>
             <bdi lang="en" dir="auto">
               {a.from(c.service_name, c.organization)}

@@ -12,7 +12,7 @@ export default function NotFound() {
         { t: es, lang: "es" },
       ].map(({ t, lang }) => (
         <section key={lang} lang={lang} className="grid gap-2">
-          <h1 className="text-2xl font-bold">{t.notFound.title}</h1>
+          <h1 className="page-title">{t.notFound.title}</h1>
           <p>{t.notFound.body}</p>
           <Link
             href={`/${lang}/resources`}

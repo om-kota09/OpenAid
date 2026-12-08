@@ -94,7 +94,7 @@ export function StaffGate({ locale, children }: { locale: Locale; children: Reac
   if (state.kind === "unavailable")
     return (
       <div className={box}>
-        <h1 className="text-2xl font-bold">Staff tools</h1>
+        <h1 className="page-title">Staff tools</h1>
         <p className="mt-3">Sign-in is not set up on this server, so staff tools are unavailable.</p>
       </div>
     );
@@ -107,11 +107,11 @@ export function StaffGate({ locale, children }: { locale: Locale; children: Reac
   if (state.kind === "signedOut")
     return (
       <div className={box}>
-        <h1 className="text-2xl font-bold">Staff tools</h1>
+        <h1 className="page-title">Staff tools</h1>
         <p className="mt-3">Please sign in to continue.</p>
         <Link
           href={signInHref}
-          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white"
+          className="mt-4 inline-flex min-h-11 items-center press rounded-md bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong"
         >
           Sign in
         </Link>
@@ -120,7 +120,7 @@ export function StaffGate({ locale, children }: { locale: Locale; children: Reac
   if (state.kind === "forbidden")
     return (
       <div className={box}>
-        <h1 className="text-2xl font-bold">No editor access</h1>
+        <h1 className="page-title">No editor access</h1>
         <p className="mt-3">
           You are signed in, but this account does not have the editor role. An administrator grants it on the server.
         </p>
@@ -130,7 +130,7 @@ export function StaffGate({ locale, children }: { locale: Locale; children: Reac
             await signOut(null);
             setState({ kind: "signedOut" });
           }}
-          className="mt-4 min-h-11 rounded-md border border-line px-4 font-medium"
+          className="mt-4 min-h-11 rounded-md border border-line-strong bg-surface px-4 font-medium hover:bg-canvas"
         >
           Sign out
         </button>
