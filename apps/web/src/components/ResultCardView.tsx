@@ -39,7 +39,8 @@ export function ResultCardView({
   return (
     <article aria-labelledby={headingId} className="card grid gap-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-0 flex-1 items-start gap-3">
+        {/* Keeps at least 15rem for the name; on narrow cards the fee badge wraps below it. */}
+        <div className="flex min-w-0 flex-[1_1_15rem] items-start gap-3">
           {mapNumber !== undefined && (
             <span
               aria-hidden="true"
