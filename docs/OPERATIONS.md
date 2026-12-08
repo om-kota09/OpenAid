@@ -121,7 +121,7 @@ scripts/backup.sh openaid backups/openaid-$(date +%F).dump     # pg_dump custom 
 createdb openaid_restored && scripts/restore.sh backups/openaid-YYYY-MM-DD.dump openaid_restored
 ```
 
-`restore.sh` refuses a database that already contains OpenAid tables, so it cannot overwrite live data. Rehearsed on the local demo database (see docs/VERIFICATION.md). No production backups exist because there is no production.
+`restore.sh` refuses a database that already contains OpenAid tables, so it cannot overwrite live data. Rehearsed on the local demo database (see docs/VERIFICATION.md). Nothing takes production backups on a schedule yet; take one by hand before a release that adds a migration.
 
 ## Health
 
@@ -150,7 +150,7 @@ New-OpenAidSecret openaid-assistant-key "Groq API key"
 
 Deploy (from Git Bash): `CLOUDSDK_CORE_PROJECT=<project id> ASSISTANT_MODEL=<groq model id> SUPABASE_REF=<ref> SUPABASE_PUBLIC_KEY=<publishable key> bash deploy/cloudrun/deploy.sh`. The Supabase values are optional (sign-in). Without `ASSISTANT_MODEL`, Ask uses the local quoting provider.
 
-Each deploy runs the migrations and loads the dataset once, in a Cloud Run job named `<service>-setup` (`start.sh setup`), before the new revision takes traffic. Instances then start only the API and the web app, so the first visit after the service has scaled to zero waits a few seconds rather than for a full migrate and import. Re-run the job on its own with `gcloud run jobs execute <service>-setup --region us-central1 --wait`.
+Each deploy runs the migrations and loads the dataset once, in a Cloud Run job named `<service>-setup` (`start.sh setup`), before the new revision takes traffic. Instances then start only the API and the web app, so the first visit after the service has scaled to zero waits about 17 seconds instead of about 40 (measured on Cloud Run, 2026-12-08). Most of what is left is Python loading the API. Re-run the job on its own with `gcloud run jobs execute <service>-setup --region us-central1 --wait`.
 
 After a deploy, check it with `STAGING_URL=<url> EXPECT_MODE=production scripts/staging_smoke.sh` (add `STAGING_BASIC_AUTH=user:password` while the preview is gated). It checks health, pages in several languages, search, security headers, robots.txt and the rate limit.
 
@@ -177,4 +177,4 @@ CI job `containers` builds this stack and runs the smoke test on every push.
 
 ## Not yet in place
 
-Scheduled backups, a scheduled document sweep and a network-less document worker container, the document web UI, editor web UI, a hosted staging preview (needs a hosting account), production deployment.
+Scheduled backups of the production database (run `scripts/backup.sh` against it by hand before a release that adds a migration), a scheduled document sweep and a network-less document worker container, and the document web UI. Documents stay off on Cloud Run (D-025).
