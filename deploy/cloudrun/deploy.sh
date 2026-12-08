@@ -62,5 +62,5 @@ gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --allow-unauthe
   --set-secrets "$secrets" \
   --set-env-vars "OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,$assistant$auth"
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
-gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL" >/dev/null
+gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
 echo "$URL"

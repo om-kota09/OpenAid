@@ -19,7 +19,7 @@ Open http://localhost:3000. The API docs are at http://localhost:8000/docs.
 
 On Windows, run the scripts from Git Bash; they find the venv under `.venv/Scripts`. Set `PYTHON` if the default `python3` is newer than 3.13 (pinned wheels are not built for it yet), and `API_PORT=8001 scripts/dev.sh` (or `scripts/start.sh`) if port 8000 is taken. The document sandbox needs POSIX rlimits, so extraction refuses with `sandbox_unavailable` on Windows and those tests are skipped there.
 
-Configuration: see `.env.example`. The API reads `OPENAID_*` variables (or `apps/api/.env`). The web app reads `API_ORIGIN` on the server only.
+Configuration: see `.env.example`. The API reads `OPENAID_*` variables (or `apps/api/.env`). The web app reads `API_ORIGIN` on the server only. On a public deployment the web app also needs `SITE_URL` (its https address): without it, `robots.txt` asks search engines not to index the site and the sitemap is empty. `deploy/cloudrun/deploy.sh` sets it in production mode.
 
 ## Modes
 
@@ -149,6 +149,8 @@ New-OpenAidSecret openaid-assistant-key "Groq API key"
 ```
 
 Deploy (from Git Bash): `CLOUDSDK_CORE_PROJECT=<project id> ASSISTANT_MODEL=<groq model id> SUPABASE_REF=<ref> SUPABASE_PUBLIC_KEY=<publishable key> bash deploy/cloudrun/deploy.sh`. The Supabase values are optional (sign-in). Without `ASSISTANT_MODEL`, Ask uses the local quoting provider.
+
+After a deploy, check it with `STAGING_URL=<url> EXPECT_MODE=production scripts/staging_smoke.sh` (add `STAGING_BASIC_AUTH=user:password` while the preview is gated). It checks health, pages in several languages, search, security headers, robots.txt and the rate limit.
 
 ## Live answers with Groq (D-033)
 

@@ -8,6 +8,7 @@ export type InfoPage = { title: string; intro: string; sections: InfoSection[] }
 export type InfoContent = {
   links: { about: string; privacy: string; terms: string; source: string; label: string };
   updated: string;
+  error: { title: string; body: string; retry: string; home: string };
   about: InfoPage;
   privacy: InfoPage;
   terms: InfoPage;
@@ -19,6 +20,12 @@ export const SOURCE_URL = "https://github.com/om-kota09/OpenAid";
 const en: InfoContent = {
   links: { about: "About", privacy: "Privacy", terms: "Terms of use", source: "Source code", label: "About OpenAid" },
   updated: "Last updated",
+  error: {
+    title: "Something went wrong",
+    body: "This page could not load. Your search words and plan are still in this tab. Please try again.",
+    retry: "Try again",
+    home: "Go to the home page",
+  },
   about: {
     title: "About OpenAid",
     intro:
@@ -153,6 +160,12 @@ const es: InfoContent = {
     label: "Acerca de OpenAid",
   },
   updated: "Última actualización",
+  error: {
+    title: "Algo salió mal",
+    body: "No se pudo cargar esta página. Sus palabras de búsqueda y su plan siguen en esta pestaña. Intente de nuevo.",
+    retry: "Intentar de nuevo",
+    home: "Ir a la página principal",
+  },
   about: {
     title: "Acerca de OpenAid",
     intro:
@@ -289,6 +302,12 @@ const fr: InfoContent = {
     label: "À propos d'OpenAid",
   },
   updated: "Dernière mise à jour",
+  error: {
+    title: "Un problème est survenu",
+    body: "Cette page n'a pas pu se charger. Vos mots de recherche et votre plan sont toujours dans cet onglet. Veuillez réessayer.",
+    retry: "Réessayer",
+    home: "Aller à la page d'accueil",
+  },
   about: {
     title: "À propos d'OpenAid",
     intro:
@@ -425,6 +444,12 @@ const ar: InfoContent = {
     label: "عن OpenAid",
   },
   updated: "آخر تحديث",
+  error: {
+    title: "حدث خطأ",
+    body: "تعذّر تحميل هذه الصفحة. كلمات بحثك وخطتك ما زالت في هذه النافذة. حاول مرة أخرى.",
+    retry: "حاول مرة أخرى",
+    home: "الذهاب إلى الصفحة الرئيسية",
+  },
   about: {
     title: "عن OpenAid",
     intro:
