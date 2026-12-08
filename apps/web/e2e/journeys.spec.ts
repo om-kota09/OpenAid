@@ -42,8 +42,8 @@ test("north star: Spanish speaker in Aurora finds legal aid and its source", asy
   await notice.getByRole("button", { name: "Condado de Kane" }).click();
   await expect(page).toHaveURL(/area=IL-kane/);
 
+  await page.getByRole("group", { name: "Tema" }).getByLabel("Ayuda legal").check();
   const filters = await openFilters(page);
-  await filters.getByLabel("Ayuda legal").check();
   await filters.getByLabel("Español").check();
   await expect(page).toHaveURL(/category=legal/);
   await expect(page).toHaveURL(/lang=es/);
@@ -92,10 +92,10 @@ test("A05: a slow older search cannot overwrite newer results", async ({ page })
   });
   await page.goto("/en/resources");
   await expect(page.getByRole("article").first()).toBeVisible();
-  const panel = await openFilters(page);
-  await panel.getByLabel("Health care navigation").check(); // slow request starts
-  await panel.getByLabel("Health care navigation").uncheck();
-  await panel.getByLabel("English classes").check(); // newest request is fast
+  const topics = page.getByRole("group", { name: "Topic" });
+  await topics.getByLabel("Health care navigation").check(); // slow request starts
+  await topics.getByLabel("Health care navigation").uncheck();
+  await topics.getByLabel("English classes").check(); // newest request is fast
   await page.waitForTimeout(2500); // let the slow response arrive
   await expect(page).toHaveURL(/category=language_learning$/);
   const titles = await page.getByRole("article").locator("h3").allTextContents();

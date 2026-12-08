@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import "../globals.css";
+import { AccountLink } from "@/components/AccountLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { SiteNav } from "@/components/SiteNav";
@@ -61,7 +62,6 @@ export default async function LocaleLayout({
     [`/${locale}/get-help`, t.common.nav.getPlan],
     [`/${locale}/ask`, t.common.nav.ask],
     [`/${locale}/plan`, t.common.nav.myPlan],
-    ...(accounts ? ([[`/${locale}/account`, t.common.nav.account]] as [string, string][]) : []),
   ];
 
   return (
@@ -99,7 +99,8 @@ export default async function LocaleLayout({
             <div className="col-span-2 row-start-2 border-t border-line pt-1 md:col-span-1 md:row-start-1 md:col-start-2 md:border-0 md:pt-0">
               <SiteNav label={t.common.nav.label} links={navLinks} />
             </div>
-            <div className="col-start-2 row-start-1 md:col-start-3">
+            <div className="col-start-2 row-start-1 flex items-center gap-1.5 md:col-start-3">
+              {accounts && <AccountLink locale={locale} label={t.common.nav.account} />}
               <LanguageSwitcher locale={locale} label={t.common.language} />
             </div>
           </div>
@@ -124,7 +125,7 @@ export default async function LocaleLayout({
             </div>
             <nav
               aria-label={info.links.label}
-              className="grid content-start gap-x-6 sm:grid-cols-2 md:justify-self-end"
+              className="flex flex-wrap content-start gap-x-6 md:justify-end"
             >
               {(["about", "privacy", "terms"] as const).map((k) => (
                 <Link

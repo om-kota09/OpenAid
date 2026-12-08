@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { getDictionary, type Locale } from "@/i18n";
 
+import { PinIcon } from "./Icons";
+
 export type OfficePoint = { lat: number; lon: number; label: string | null; n?: number };
 
 const TILE = 256;
@@ -82,18 +84,21 @@ export function OfficeMap({
 
   return (
     <div className="no-print grid gap-2">
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => {
-          setOpen(!open);
-          onToggle?.(!open);
-        }}
-        className="min-h-11 justify-self-start rounded-md border border-primary px-4 font-medium text-primary-strong hover:bg-primary-soft"
-      >
-        {open ? t.map.hide : t.map.show}
-      </button>
-      {!open && <p className="text-sm text-ink-muted">{t.map.privacy}</p>}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => {
+            setOpen(!open);
+            onToggle?.(!open);
+          }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 font-medium text-ink hover:border-ink-muted hover:bg-canvas"
+        >
+          <PinIcon className="size-4 text-primary-strong" />
+          {open ? t.map.hide : t.map.show}
+        </button>
+        {!open && <p className="text-sm text-ink-muted">{t.map.privacy}</p>}
+      </div>
       {open && (
         <figure className="grid gap-2">
           <div

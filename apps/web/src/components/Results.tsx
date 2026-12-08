@@ -20,7 +20,7 @@ import {
 import { useLatestRequest } from "@/lib/useLatestRequest";
 
 import { OfficeMap, type OfficePoint } from "./OfficeMap";
-import { SearchIcon } from "./Icons";
+import { CheckIcon, SearchIcon } from "./Icons";
 import { ResultCardView } from "./ResultCardView";
 
 const PAGE_SIZE = 10;
@@ -146,17 +146,11 @@ export function Results({ locale }: { locale: Locale }) {
         />
         <button
           type="submit"
-          className="min-h-11 rounded-md border border-primary bg-surface px-3 font-medium text-primary-strong hover:bg-primary-soft"
+          className="min-h-11 rounded-md bg-ink px-3 font-semibold text-white hover:bg-primary-strong"
         >
           {t.results.areaApply}
         </button>
       </form>
-      <CheckGroup
-        legend={t.results.category}
-        options={CATEGORIES.map((c) => [c, t.categories[c]])}
-        selected={filters.categories ?? []}
-        onToggle={(v) => toggle("categories", v)}
-      />
       <CheckGroup
         legend={t.results.language}
         options={PROVIDER_LANGUAGES.map((l) => [l, languageName(l, locale)])}
@@ -207,15 +201,19 @@ export function Results({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:py-10">
-      <div className="grid gap-4">
+      <div className="grid min-w-0 gap-5">
         <h1 ref={headingRef} className="page-title">
           {t.results.title}
         </h1>
-        <form role="search" onSubmit={submitQuery} className="relative flex flex-wrap gap-2">
+        <form
+          role="search"
+          onSubmit={submitQuery}
+          className="flex items-center gap-2 rounded-[18px] border border-line bg-surface p-1.5 shadow-[var(--shadow-raised)] focus-within:ring-2 focus-within:ring-primary"
+        >
           <label htmlFor={qId} className="sr-only">
             {t.results.searchLabel}
           </label>
-          <SearchIcon className="pointer-events-none absolute start-3 top-6 size-5 -translate-y-1/2 text-ink-muted" />
+          <SearchIcon className="pointer-events-none ms-3 size-5 text-ink-muted" />
           <input
             id={qId}
             type="search"
@@ -224,29 +222,37 @@ export function Results({ locale }: { locale: Locale }) {
             autoComplete="off"
             onChange={(e) => setDraftQ(e.target.value)}
             placeholder={t.home.needPlaceholder}
-            className="min-h-12 min-w-0 flex-1 rounded-md border border-field bg-surface ps-10 pe-3 shadow-[var(--shadow-card)]"
+            className="!min-h-11 min-w-0 flex-1 !border-0 !bg-transparent px-1 !shadow-none outline-none"
           />
           <button
             type="submit"
-            className="min-h-12 rounded-md bg-primary px-6 font-semibold text-white shadow-sm hover:bg-primary-strong"
+            className="min-h-11 rounded-[12px] bg-primary px-5 font-semibold text-white shadow-sm hover:bg-primary-strong sm:px-6"
           >
             {t.home.submit}
           </button>
         </form>
+        <TopicChips
+          legend={t.results.category}
+          allLabel={t.results.allTopics}
+          options={CATEGORIES.map((c) => [c, t.categories[c]])}
+          selected={filters.categories ?? []}
+          onToggle={(v) => toggle("categories", v)}
+          onClear={() => update({ categories: [] })}
+        />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[17.5rem_1fr]">
         <aside
           aria-label={t.results.filters}
-          className="card hidden self-start p-5 lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+          className="hidden self-start lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pe-2"
         >
-          <h2 className="mb-4 text-lg font-semibold">{t.results.filters}</h2>
+          <h2 className="mb-4 text-sm font-semibold tracking-wide text-ink-muted uppercase">{t.results.filters}</h2>
           {filterPanel("side")}
         </aside>
 
         <section aria-labelledby="results-heading" className="grid content-start gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="results-heading" className="text-xl font-semibold" aria-live="polite" aria-atomic="true">
+            <h2 id="results-heading" className="text-lg font-semibold" aria-live="polite" aria-atomic="true">
               {data ? t.results.count(data.total) : t.results.loading}
             </h2>
             <button
@@ -476,9 +482,12 @@ function CheckGroup({
 }
 
 function Notice({ children, tone = "caution" }: { children: React.ReactNode; tone?: "caution" | "error" }) {
-  const cls = tone === "error" ? "border-danger/40 bg-danger-soft" : "border-[#e8d3a3] bg-caution-soft";
+  const cls = tone === "error" ? "border-danger bg-danger-soft" : "border-caution bg-caution-soft";
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`rounded-[var(--radius-card)] border p-4 ${cls}`}>
+    <div
+      role={tone === "error" ? "alert" : "status"}
+      className={`rounded-[var(--radius-md)] border-s-4 px-4 py-3 ${cls}`}
+    >
       {children}
     </div>
   );
@@ -509,5 +518,58 @@ function CountyButtons({
         </button>
       ))}
     </div>
+  );
+}
+
+/**
+ * Topics as one row of chips above the list. Each chip is a real checkbox laid over its label,
+ * so keyboard, screen readers and "check" all behave like the filter checkboxes.
+ */
+function TopicChips({
+  legend,
+  allLabel,
+  options,
+  selected,
+  onToggle,
+  onClear,
+}: {
+  legend: string;
+  allLabel: string;
+  options: [string, string][];
+  selected: string[];
+  onToggle: (value: string) => void;
+  onClear: () => void;
+}) {
+  const chip =
+    "relative inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150";
+  const off = "border-line-strong bg-surface text-ink hover:border-ink-muted";
+  const on = "border-primary-strong bg-primary-strong text-white";
+  return (
+    <fieldset className="min-w-0">
+      <legend className="sr-only">{legend}</legend>
+      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+        <button type="button" aria-pressed={selected.length === 0} onClick={onClear} className={`${chip} ${selected.length === 0 ? on : off}`}>
+          {allLabel}
+        </button>
+        {options.map(([value, label]) => {
+          const checked = selected.includes(value);
+          return (
+            <label
+              key={value}
+              className={`${chip} ${checked ? on : off} cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus`}
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={() => onToggle(value)}
+                className="absolute inset-0 size-full cursor-pointer appearance-none rounded-full opacity-0"
+              />
+              {checked && <CheckIcon className="size-4" />}
+              {label}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 }

@@ -130,6 +130,18 @@ p {
     }
   }
 
+  /* The home hero: a quiet teal wash that fades into the page, so the search box is the brightest thing on it. */
+  .hero-band {
+    background:
+      radial-gradient(60rem 28rem at 85% -10%, rgb(15 118 110 / 0.1), transparent 70%),
+      linear-gradient(180deg, var(--color-primary-tint), var(--color-canvas));
+  }
+  [dir="rtl"] .hero-band {
+    background:
+      radial-gradient(60rem 28rem at 15% -10%, rgb(15 118 110 / 0.1), transparent 70%),
+      linear-gradient(180deg, var(--color-primary-tint), var(--color-canvas));
+  }
+
   .eyebrow {
     font-size: 0.8125rem;
     font-weight: 600;

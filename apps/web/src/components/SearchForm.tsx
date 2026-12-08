@@ -8,6 +8,7 @@ import { filtersToParams, writeSessionQuery } from "@/lib/filters";
 
 import { PinIcon, SearchIcon } from "./Icons";
 
+/** The home page search: what and where in one bar, both optional. */
 export function SearchForm({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const router = useRouter();
@@ -15,6 +16,7 @@ export function SearchForm({ locale }: { locale: Locale }) {
   const [area, setArea] = useState("");
   const needId = useId();
   const areaId = useId();
+  const hintId = useId();
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -23,61 +25,64 @@ export function SearchForm({ locale }: { locale: Locale }) {
     router.push(`/${locale}/resources${params.size ? `?${params}` : ""}`);
   }
 
+  // Each half is a label wrapping its field, so the whole area is clickable and the label stays visible.
+  const field =
+    "group/field relative grid cursor-text gap-0.5 rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-canvas focus-within:bg-canvas focus-within:ring-2 focus-within:ring-primary";
+  const input =
+    "!min-h-0 w-full !border-0 !bg-transparent p-0 text-base text-ink !shadow-none outline-none placeholder:text-[#6b7780] focus:!ring-0";
+
   return (
-    <form
-      onSubmit={submit}
-      role="search"
-      className="card grid gap-4 p-4 shadow-[var(--shadow-raised)] sm:p-6 md:grid-cols-[1.6fr_1.1fr_auto] md:items-start"
-    >
-      <div className="grid gap-1">
-        <label htmlFor={needId} className="font-semibold">
-          {t.home.needLabel}
-        </label>
-        <div className="relative">
-          <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
-          <input
-            id={needId}
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            maxLength={200}
-            autoComplete="off"
-            placeholder={t.home.needPlaceholder}
-            aria-describedby={`${needId}-hint`}
-            className="min-h-12 w-full rounded-md border border-field bg-surface ps-10 pe-3"
-          />
-        </div>
-        <p id={`${needId}-hint`} className="text-sm text-ink-muted">
-          {t.home.needHint}
-        </p>
-      </div>
-      <div className="grid gap-1">
-        <label htmlFor={areaId} className="font-semibold">
-          {t.home.areaLabel}
-        </label>
-        <div className="relative">
-          <PinIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
-          <input
-            id={areaId}
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            maxLength={80}
-            autoComplete="address-level2"
-            placeholder={t.home.areaPlaceholder}
-            aria-describedby={`${areaId}-hint`}
-            className="min-h-12 w-full rounded-md border border-field bg-surface ps-10 pe-3"
-          />
-        </div>
-        <p id={`${areaId}-hint`} className="text-sm text-ink-muted">
-          {t.home.areaHint}
-        </p>
-      </div>
-      <button
-        type="submit"
-        className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-7 font-semibold text-white shadow-sm hover:bg-primary-strong md:mt-[1.85rem]"
+    <div className="grid gap-2.5">
+      <form
+        onSubmit={submit}
+        role="search"
+        className="grid gap-1 rounded-[22px] border border-line bg-surface p-2 shadow-[var(--shadow-raised)] md:grid-cols-[1.5fr_auto_1fr_auto] md:items-center"
       >
-        {t.home.submit}
-      </button>
-    </form>
+        <label htmlFor={needId} className={field}>
+          <span className="text-sm font-semibold text-ink">{t.home.needLabel}</span>
+          <span className="flex items-center gap-2">
+            <SearchIcon className="size-5 shrink-0 text-ink-muted" />
+            <input
+              id={needId}
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              maxLength={200}
+              autoComplete="off"
+              placeholder={t.home.needPlaceholder}
+              aria-describedby={hintId}
+              className={input}
+            />
+          </span>
+        </label>
+        <span aria-hidden="true" className="mx-4 h-px bg-line md:mx-0 md:h-10 md:w-px" />
+        <label htmlFor={areaId} className={field}>
+          <span className="text-sm font-semibold text-ink">{t.home.areaLabel}</span>
+          <span className="flex items-center gap-2">
+            <PinIcon className="size-5 shrink-0 text-ink-muted" />
+            <input
+              id={areaId}
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
+              maxLength={80}
+              autoComplete="address-level2"
+              placeholder={t.home.areaPlaceholder}
+              aria-describedby={hintId}
+              className={input}
+            />
+          </span>
+        </label>
+        <button
+          type="submit"
+          className="mt-1 flex min-h-13 items-center justify-center gap-2 rounded-[14px] bg-primary px-7 text-lg font-semibold text-white shadow-sm hover:bg-primary-strong md:mt-0 md:min-h-14"
+        >
+          <SearchIcon className="size-5" />
+          {t.home.submit}
+        </button>
+      </form>
+      <p id={hintId} className="px-2 text-sm text-ink-muted">
+        {t.home.searchHint}
+      </p>
+    </div>
   );
 }
