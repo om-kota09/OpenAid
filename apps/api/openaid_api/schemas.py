@@ -67,6 +67,11 @@ class ResultCard(BaseModel):
     slug: str
     name: str
     organization: str
+    # The provider's description, cut to its first sentence. summary_es only when the provider
+    # publishes Spanish text itself.
+    summary: str | None = None
+    summary_es: str | None = None
+    phone: str | None = None
     categories: list[Category]
     fee_status: FeeStatus
     languages: list[str] | None = Field(
@@ -135,7 +140,6 @@ class ResourceDetail(ResultCard):
     eligibility: str | None
     fee_details: str | None
     what_to_bring: list[str] | None
-    phone: str | None
     email: str | None
     url: str | None
     organization_website: str | None

@@ -72,13 +72,13 @@ export function itemFromResource(r: ResourceDetail, now = new Date()): PlanItem 
   const id = () => `${r.slug}-${n++}`;
   if (r.eligibility) steps.push({ id: id(), kind: "requirement", text: r.eligibility, done: false });
   for (const item of r.what_to_bring ?? []) steps.push({ id: id(), kind: "bring", text: item, done: false });
-  steps.push({ id: id(), kind: "contact", text: r.phone, done: false });
+  steps.push({ id: id(), kind: "contact", text: r.phone ?? null, done: false });
   steps.push({ id: id(), kind: "suggestion", text: null, done: false });
   return {
     slug: r.slug,
     name: r.name,
     organization: r.organization,
-    phone: r.phone,
+    phone: r.phone ?? null,
     version: r.version,
     checkedAt: r.checked_at,
     addedAt: now.toISOString(),

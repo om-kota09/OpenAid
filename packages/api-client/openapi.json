@@ -1924,6 +1924,28 @@
             "title": "Sources",
             "type": "array"
           },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "summary_es": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Es"
+          },
           "url": {
             "anyOf": [
               {
@@ -1973,7 +1995,6 @@
           "eligibility",
           "fee_details",
           "what_to_bring",
-          "phone",
           "email",
           "url",
           "organization_website",
@@ -2108,6 +2129,17 @@
             "title": "Organization",
             "type": "string"
           },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
           "points": {
             "items": {
               "$ref": "#/components/schemas/MapPoint"
@@ -2135,6 +2167,28 @@
           "slug": {
             "title": "Slug",
             "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "summary_es": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Es"
           }
         },
         "required": [

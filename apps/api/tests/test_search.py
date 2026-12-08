@@ -219,3 +219,19 @@ def test_a_chosen_area_wins_over_a_zip_in_the_words(client):
     res = search(client, q="legal 60505", area="IL-will", page_size=50)
     assert res["area"]["counties"] == ["IL-will"] and res["area"]["from_query"] is False
     assert "willow-immigration-services" in slugs(res)
+
+
+def test_cards_carry_a_short_summary_and_phone(client):
+    from openaid_api.main import SUMMARY_CHARS, _summary
+
+    res = search(client, page_size=50)
+    for card in res["items"]:
+        assert card["summary"], card["slug"]
+        assert len(card["summary"]) <= SUMMARY_CHARS + 1
+    assert any(card["phone"] for card in res["items"])
+
+    assert _summary(None) is None
+    assert _summary("Free classes.  Two  levels. Evenings.") == "Free classes."
+    long = "word " * 100
+    cut = _summary(long)
+    assert cut is not None and cut.endswith("…") and len(cut) <= SUMMARY_CHARS + 1

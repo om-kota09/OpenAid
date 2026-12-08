@@ -1117,7 +1117,7 @@ export interface components {
             /** Organization Website */
             organization_website: string | null;
             /** Phone */
-            phone: string | null;
+            phone?: string | null;
             /** Points */
             points?: components["schemas"]["MapPoint"][];
             /**
@@ -1140,6 +1140,10 @@ export interface components {
             source_retrieved_at: string | null;
             /** Sources */
             sources: components["schemas"]["SourceCitation"][];
+            /** Summary */
+            summary?: string | null;
+            /** Summary Es */
+            summary_es?: string | null;
             /** Url */
             url: string | null;
             /** Version */
@@ -1183,6 +1187,8 @@ export interface components {
             name: string;
             /** Organization */
             organization: string;
+            /** Phone */
+            phone?: string | null;
             /** Points */
             points?: components["schemas"]["MapPoint"][];
             /** Reasons */
@@ -1194,6 +1200,10 @@ export interface components {
             review_state: "unreviewed" | "source_checked" | "human_reviewed" | "needs_recheck";
             /** Slug */
             slug: string;
+            /** Summary */
+            summary?: string | null;
+            /** Summary Es */
+            summary_es?: string | null;
         };
         /** ReviewInfo */
         ReviewInfo: {

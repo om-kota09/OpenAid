@@ -299,7 +299,6 @@ def create_app() -> FastAPI:
             eligibility=s.eligibility,
             fee_details=s.fee_details,
             what_to_bring=s.what_to_bring,
-            phone=s.phone,
             email=s.email,
             url=s.url,
             organization_website=s.organization.website,
@@ -393,12 +392,32 @@ def _checked_at(s: Service) -> datetime | None:
     return s.human_reviewed_at or s.source_checked_at
 
 
+SUMMARY_CHARS = 180
+
+
+def _summary(text: str | None) -> str | None:
+    """The description cut to its first sentence, or to whole words, for a result card."""
+    if not text:
+        return None
+    text = " ".join(text.split())
+    end = text.find(". ")
+    if 0 < end < SUMMARY_CHARS:
+        return text[: end + 1]
+    if len(text) <= SUMMARY_CHARS:
+        return text
+    cut = text[:SUMMARY_CHARS].rsplit(" ", 1)[0].rstrip(",;:")
+    return f"{cut}…"
+
+
 def _card(s: Service, reasons: list, distance: float | None = None) -> ResultCard:
     return ResultCard(
         id=s.id,
         slug=s.slug,
         name=s.name,
         organization=s.organization.name,
+        summary=_summary(s.description),
+        summary_es=_summary(s.description_es),
+        phone=s.phone,
         categories=s.categories,  # type: ignore[arg-type]
         fee_status=s.fee_status,  # type: ignore[arg-type]
         languages=sorted(entry.language for entry in s.languages) or None,
