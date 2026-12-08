@@ -6,6 +6,7 @@ import "../globals.css";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { api } from "@/lib/api";
 import { getDictionary, isLocale, localeDir, previewLocales, type Locale } from "@/i18n";
+import { getInfo } from "@/i18n/info";
 
 // The demo banner depends on the API mode at request time, so pages render dynamically.
 export const dynamic = "force-dynamic";
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
   const t = getDictionary(locale);
+  const info = getInfo(locale);
   const { demo, accounts } = await siteFlags();
 
   return (
@@ -99,6 +101,13 @@ export default async function LocaleLayout({
         <footer className="border-t border-line bg-surface">
           <div className="mx-auto grid max-w-6xl gap-1 px-4 py-6 text-sm text-ink-muted">
             <p>{t.common.footer}</p>
+            <nav aria-label={info.links.label} className="flex flex-wrap gap-x-4">
+              {(["about", "privacy", "terms"] as const).map((k) => (
+                <Link key={k} href={`/${locale}/${k}`} className="inline-flex min-h-11 items-center underline">
+                  {info.links[k]}
+                </Link>
+              ))}
+            </nav>
             {!previewLocales.includes(locale) && t.common.translationNote && <p>{t.common.translationNote}</p>}
             {accounts && (
               <p lang="en">

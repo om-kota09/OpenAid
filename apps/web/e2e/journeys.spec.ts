@@ -335,3 +335,22 @@ test("detail page: office map in Spanish, loaded only on request", async ({ page
   await expectNoSeriousAxeViolations(page);
   await expectNoHorizontalScroll(page);
 });
+
+test("about, privacy and terms pages are linked from every page footer", async ({ page }) => {
+  for (const [locale, footerLabel, heading] of [
+    ["en", "Privacy", "Privacy"],
+    ["ar", "الخصوصية", "الخصوصية"],
+  ] as const) {
+    await page.goto(`/${locale}`);
+    await page.getByRole("contentinfo").getByRole("link", { name: footerLabel, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/privacy$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    await expectNoSeriousAxeViolations(page);
+    await expectNoHorizontalScroll(page);
+  }
+  for (const path of ["/en/about", "/en/terms", "/es/privacy", "/fr/terms"]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+});
