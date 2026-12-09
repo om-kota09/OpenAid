@@ -157,7 +157,7 @@ export function ResultCardView({
         {card.phone && (
           <a
             href={`tel:${card.phone.replace(/[^\d+]/g, "")}`}
-            className="press inline-flex min-h-11 items-center gap-x-1.5 rounded-md bg-primary px-4 font-semibold text-white shadow-sm hover:bg-primary-strong"
+            className="press inline-flex min-h-11 items-center gap-x-1.5 whitespace-nowrap rounded-md bg-primary px-4 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {t.detail.call("")} <bdi dir="ltr">{card.phone}</bdi>
           </a>

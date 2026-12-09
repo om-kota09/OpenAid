@@ -279,7 +279,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
                 {step.phone && (
                   <>
                     {" · "}
-                    <a href={`tel:${step.phone.replace(/[^\d+]/g, "")}`} className="underline underline-offset-4">
+                    <a href={`tel:${step.phone.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap underline underline-offset-4">
                       <bdi dir="auto">{a.stepCall(step.phone)}</bdi>
                     </a>
                   </>

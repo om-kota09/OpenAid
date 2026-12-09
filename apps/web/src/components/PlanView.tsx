@@ -340,7 +340,7 @@ export function StepText({
           {step.text && (
             <>
               {": "}
-              <a href={`tel:${step.text.replace(/[^\d+]/g, "")}`} className="text-primary-strong underline">
+              <a href={`tel:${step.text.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap text-primary-strong underline">
                 <bdi dir="ltr">{step.text}</bdi>
               </a>
             </>
