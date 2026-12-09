@@ -91,4 +91,20 @@ MSYS2_ARG_CONV_EXCL="--startup-probe=" gcloud run deploy "$SERVICE" --image "$IM
 gcloud run services update-traffic "$SERVICE" --region "$REGION" --to-latest >/dev/null
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
 gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
+# The public site: ask for the readiness check every 10 minutes, inside the roughly 15 idle minutes
+# after which Cloud Run stops an instance, so visitors rarely wait for a cold start. Cloud Scheduler
+# allows three free jobs per billing account. KEEP_WARM=0 removes the job.
+if [ "$MODE" = production ]; then
+  KJOB="$SERVICE-keepwarm"
+  if [ "${KEEP_WARM:-1}" = 1 ]; then
+    gcloud services enable cloudscheduler.googleapis.com
+    kverb=create
+    gcloud scheduler jobs describe "$KJOB" --location "$REGION" >/dev/null 2>&1 && kverb=update
+    gcloud scheduler jobs "$kverb" http "$KJOB" --location "$REGION" --schedule "*/10 * * * *" \
+      --time-zone UTC --http-method GET --uri "${SITE_URL:-$URL}/api/health/ready" \
+      --attempt-deadline 60s --max-retry-attempts 0 >/dev/null
+  else
+    gcloud scheduler jobs delete "$KJOB" --location "$REGION" --quiet >/dev/null 2>&1 || true
+  fi
+fi
 echo "$URL"
