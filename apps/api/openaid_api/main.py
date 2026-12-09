@@ -380,7 +380,8 @@ def get_answer_provider() -> AnswerProvider | None:
         return OpenAICompatibleProvider(
             settings.assistant_api_base,
             str(settings.assistant_model),
-            settings.assistant_api_key.get_secret_value(),
+            # A key pasted into Secret Manager often ends in a newline, which no HTTP header allows.
+            settings.assistant_api_key.get_secret_value().strip(),
             settings.assistant_timeout_seconds,
             settings.assistant_provider_label,
             settings.assistant_reasoning_effort,
