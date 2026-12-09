@@ -29,7 +29,7 @@ export function SearchForm({ locale }: { locale: Locale }) {
   const field =
     "group/field relative grid cursor-text gap-0.5 rounded-[14px] px-4 py-3 transition-colors duration-150 hover:bg-canvas focus-within:bg-canvas focus-within:ring-2 focus-within:ring-primary";
   const input =
-    "!min-h-0 w-full !border-0 !bg-transparent p-0 text-base text-ink !shadow-none outline-none placeholder:text-[#6b7780] focus:!ring-0";
+    "!min-h-0 w-full text-ellipsis !border-0 !bg-transparent p-0 text-base text-ink !shadow-none outline-none placeholder:text-[#6b7780] focus:!ring-0";
 
   return (
     <div className="grid gap-2.5">

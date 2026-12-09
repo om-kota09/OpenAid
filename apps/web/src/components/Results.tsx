@@ -222,7 +222,7 @@ export function Results({ locale }: { locale: Locale }) {
             autoComplete="off"
             onChange={(e) => setDraftQ(e.target.value)}
             placeholder={t.home.needPlaceholder}
-            className="!min-h-11 min-w-0 flex-1 !border-0 !bg-transparent px-1 !shadow-none outline-none"
+            className="!min-h-11 min-w-0 flex-1 text-ellipsis !border-0 !bg-transparent px-1 !shadow-none outline-none"
           />
           <button
             type="submit"
