@@ -134,6 +134,58 @@ def test_geography_filters_before_ranking(db):
     assert "lantern-english-classes" not in slugs  # Cook County only
 
 
+def _service(db: Session, slug: str, description: str, categories: list[str]) -> Service:
+    org = db.execute(select(Organization).limit(1)).scalar_one()
+    s = Service(
+        external_id=f"demo-{slug}",
+        slug=slug,
+        organization_id=org.id,
+        name=description.split(".")[0],
+        description=description,
+        categories=categories,
+        delivery_modes=["in_person"],
+        fee_status="free",
+        publication_state="published",
+        review_state="source_checked",
+        dataset="demo",
+        search_text=description,
+    )
+    db.add(s)
+    db.flush()
+    db.add(ServiceArea(service_id=s.id, area_type="county", code="IL-cook"))
+    db.flush()
+    reindex(db, [s.id])
+    return s
+
+
+def test_services_naming_the_topic_outrank_ones_that_only_share_its_category(db):
+    # An eviction service matches "free", "case" and the legal category that "immigration"
+    # maps to, but never mentions immigration; it must not outrank immigration legal help.
+    _service(
+        db,
+        "test-eviction-defense",
+        "Eviction defense. Free help for renters with an eviction case in housing court.",
+        ["housing", "legal"],
+    )
+    _service(
+        db,
+        "test-immigration-counsel",
+        "Immigration counsel. Consultations and representation for immigrants.",
+        ["legal"],
+    )
+    from openaid_api.geo import resolve_area
+
+    order = []
+    for p in retrieve(
+        db, "Where can I get free help with an immigration case?", DEMO, resolve_area("Cook County")
+    ):
+        if p.service_slug not in order:
+            order.append(p.service_slug)
+    assert "test-immigration-counsel" in order
+    if "test-eviction-defense" in order:
+        assert order.index("test-immigration-counsel") < order.index("test-eviction-defense")
+
+
 # --- answers -----------------------------------------------------------------------------
 
 

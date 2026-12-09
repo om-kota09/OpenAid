@@ -17,8 +17,8 @@
     "citations": 32,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 25.6,
-    "latency_ms_p95": 264.2
+    "latency_ms_p50": 31.8,
+    "latency_ms_p95": 82.4
   },
   "rows": [
     {
@@ -32,7 +32,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 196.19719998445362,
+      "latency_ms": 519.2997999838553,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -56,7 +56,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 25.559399975463748,
+      "latency_ms": 58.7276000296697,
       "retrieved": [
         "lakeshore-workers-rights-clinic"
       ],
@@ -75,7 +75,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 18.90540000749752,
+      "latency_ms": 69.57459996920079,
       "retrieved": [
         "northside-health-navigation",
         "foxriver-family-clinic",
@@ -98,7 +98,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 21.07149997027591,
+      "latency_ms": 80.02150000538677,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -121,7 +121,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 41.07709997333586,
+      "latency_ms": 58.82310000015423,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -145,7 +145,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 15.22050000494346,
+      "latency_ms": 34.73959997063503,
       "retrieved": [
         "meadow-coverage-enrollment",
         "northside-health-navigation",
@@ -168,7 +168,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 16.762500046752393,
+      "latency_ms": 31.782599980942905,
       "retrieved": [
         "ironworks-workforce",
         "summit-career-services",
@@ -191,7 +191,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 25.565599964465946,
+      "latency_ms": 31.76140005234629,
       "retrieved": [
         "harbor-citizenship-workshops",
         "juniper-adult-english"
@@ -211,7 +211,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 53.64870000630617,
+      "latency_ms": 82.42890000110492,
       "retrieved": [
         "riverbend-know-your-rights",
         "lakeshore-workers-rights-clinic"
@@ -231,7 +231,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 47.90890001459047,
+      "latency_ms": 47.12280002422631,
       "retrieved": [
         "foxriver-family-clinic",
         "northside-health-navigation",
@@ -254,7 +254,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 46.71980004059151,
+      "latency_ms": 52.213899965863675,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -278,7 +278,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 17.51700002932921,
+      "latency_ms": 18.929599958937615,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -296,7 +296,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 562.5380999990739,
+      "latency_ms": 21.29980002064258,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -314,7 +314,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 264.15529998485,
+      "latency_ms": 23.78539997152984,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -332,7 +332,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 64.59929997799918,
+      "latency_ms": 22.912700020242482,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "riverbend-immigration-consultations",
@@ -355,7 +355,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 22.476500016637146,
+      "latency_ms": 16.261100012343377,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -373,7 +373,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 21.146100014448166,
+      "latency_ms": 15.565999958198518,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -391,7 +391,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 18.250599969178438,
+      "latency_ms": 20.170100033283234,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -409,7 +409,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 24.510500021278858,
+      "latency_ms": 20.868699997663498,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -427,7 +427,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 21.383399958722293,
+      "latency_ms": 20.44160000514239,
       "retrieved": [],
       "limitations": [
         "no_matching_services",

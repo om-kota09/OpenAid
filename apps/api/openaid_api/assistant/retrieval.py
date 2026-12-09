@@ -191,5 +191,19 @@ def retrieve(
         for sid in in_category:
             coverage[sid].add(-1)
     relevant = [sid for sid in per_service if len(coverage[sid]) >= needed]
-    relevant.sort(key=lambda sid: (-len(coverage[sid]), -best[sid], sid))
+    # Words that name a kind of help ("immigration", "lawyer", "eviction") come first: a
+    # service whose own text mentions more of them outranks one that only shares their broad
+    # category, and among those, one in the category the question names comes first.
+    # Otherwise "free help with an immigration case" put eviction services, which match
+    # "free", "case" and the legal category, above immigration legal services.
+    topic = {i for i, word in enumerate(typed_words) if detect_categories(word)}
+    relevant.sort(
+        key=lambda sid: (
+            -len(coverage[sid] & topic),
+            -1 not in coverage[sid],
+            -len(coverage[sid]),
+            -best[sid],
+            sid,
+        )
+    )
     return [p for sid in relevant[:MAX_SERVICES] for p in per_service[sid]]

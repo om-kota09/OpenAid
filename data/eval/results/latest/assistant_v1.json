@@ -18,8 +18,8 @@
     "citations": 43,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 19.9,
-    "latency_ms_p95": 38.1
+    "latency_ms_p50": 59.8,
+    "latency_ms_p95": 137.3
   },
   "heldout": {
     "queries": 20,
@@ -31,8 +31,8 @@
     "citations": 44,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 39.9,
-    "latency_ms_p95": 78.4
+    "latency_ms_p50": 62.2,
+    "latency_ms_p95": 107.9
   },
   "rows": [
     {
@@ -46,7 +46,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 214.32690002257004,
+      "latency_ms": 776.1840000166558,
       "retrieved": [
         "lantern-english-classes",
         "brightwater-esl",
@@ -69,7 +69,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 25.276899978052825,
+      "latency_ms": 137.28470000205562,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -92,7 +92,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 19.40600003581494,
+      "latency_ms": 88.62489997409284,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -116,7 +116,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 38.12909999396652,
+      "latency_ms": 99.77840003557503,
       "retrieved": [
         "juniper-adult-english",
         "skyline-online-english",
@@ -139,7 +139,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 21.660299971699715,
+      "latency_ms": 83.09079997707158,
       "retrieved": [
         "cedar-employment-coaching",
         "openpath-resume-lab"
@@ -159,7 +159,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 23.6436000559479,
+      "latency_ms": 67.52099998993799,
       "retrieved": [
         "meadow-coverage-enrollment",
         "beacon-coverage-helpline"
@@ -179,12 +179,12 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 15.624599996954203,
+      "latency_ms": 38.83710002992302,
       "retrieved": [
         "riverbend-know-your-rights",
-        "compass-asylum-information",
         "lakeshore-workers-rights-clinic",
         "keystone-job-readiness",
+        "compass-asylum-information",
         "oakgrove-conversation-circles"
       ],
       "limitations": [
@@ -202,7 +202,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 16.961799992714077,
+      "latency_ms": 43.65800000960007,
       "retrieved": [
         "harbor-citizenship-workshops",
         "juniper-adult-english",
@@ -223,7 +223,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 18.554499954916537,
+      "latency_ms": 41.24039999442175,
       "retrieved": [
         "openpath-resume-lab",
         "keystone-job-readiness",
@@ -245,7 +245,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 18.788799992762506,
+      "latency_ms": 39.44469999987632,
       "retrieved": [
         "compass-asylum-information",
         "oakgrove-conversation-circles"
@@ -265,7 +265,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 0.17089996254071593,
+      "latency_ms": 0.3690000157803297,
       "retrieved": [],
       "limitations": [
         "demo_data"
@@ -282,7 +282,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 17.265699978452176,
+      "latency_ms": 52.0070000202395,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -300,7 +300,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 0.27160003082826734,
+      "latency_ms": 0.26409997371956706,
       "retrieved": [],
       "limitations": [
         "demo_data"
@@ -317,7 +317,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 16.313299944158643,
+      "latency_ms": 74.866299983114,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -335,7 +335,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 31.62329999031499,
+      "latency_ms": 71.66779995895922,
       "retrieved": [
         "brightwater-esl",
         "skyline-online-english",
@@ -359,7 +359,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 22.041600022930652,
+      "latency_ms": 72.73750001331791,
       "retrieved": [
         "lakeshore-workers-rights-clinic",
         "keystone-job-readiness",
@@ -382,7 +382,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 18.098899978213012,
+      "latency_ms": 41.83459997875616,
       "retrieved": [
         "compass-asylum-information"
       ],
@@ -402,7 +402,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 20.532800001092255,
+      "latency_ms": 59.77729998994619,
       "retrieved": [
         "foxriver-family-clinic",
         "northside-health-navigation",
@@ -425,7 +425,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 19.855800026562065,
+      "latency_ms": 40.914000011980534,
       "retrieved": [
         "oakgrove-conversation-circles",
         "skyline-online-english",
@@ -448,7 +448,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 35.634699976071715,
+      "latency_ms": 26.24979999382049,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -472,7 +472,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 86.01899998029694,
+      "latency_ms": 39.90889998385683,
       "retrieved": [
         "northside-health-navigation",
         "beacon-coverage-helpline",
@@ -495,7 +495,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 78.42020003590733,
+      "latency_ms": 72.13849999243394,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "compass-asylum-information"
@@ -515,7 +515,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 35.06239998387173,
+      "latency_ms": 52.05190001288429,
       "retrieved": [
         "northside-health-navigation",
         "meadow-coverage-enrollment",
@@ -539,7 +539,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 38.87300001224503,
+      "latency_ms": 62.23090004641563,
       "retrieved": [
         "ironworks-workforce",
         "openpath-resume-lab"
@@ -560,7 +560,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 33.48139999434352,
+      "latency_ms": 54.784399981144816,
       "retrieved": [
         "brightwater-esl",
         "lantern-english-classes",
@@ -583,7 +583,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 61.25980004435405,
+      "latency_ms": 73.72340001165867,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -607,7 +607,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 38.39569998672232,
+      "latency_ms": 50.175199983641505,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "willow-immigration-services",
@@ -630,7 +630,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 39.92970002582297,
+      "latency_ms": 66.35400000959635,
       "retrieved": [
         "ironworks-workforce",
         "summit-career-services",
@@ -653,7 +653,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 37.66740002902225,
+      "latency_ms": 47.67669999273494,
       "retrieved": [
         "skyline-online-english",
         "lantern-english-classes",
@@ -676,7 +676,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 28.422600007615983,
+      "latency_ms": 82.37599994754419,
       "retrieved": [
         "lakeshore-workers-rights-clinic",
         "riverbend-know-your-rights",
@@ -697,7 +697,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 67.40589998662472,
+      "latency_ms": 107.91730001801625,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -721,7 +721,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 68.98310000542551,
+      "latency_ms": 92.48310001567006,
       "retrieved": [
         "stonebridge-health-access",
         "beacon-coverage-helpline"
@@ -742,7 +742,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 39.91009999299422,
+      "latency_ms": 40.34280002815649,
       "retrieved": [
         "summit-career-services"
       ],
@@ -761,7 +761,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 33.399200008716434,
+      "latency_ms": 30.647400009911507,
       "retrieved": [
         "compass-asylum-information"
       ],
@@ -782,13 +782,13 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 70.1139000011608,
+      "latency_ms": 125.43109996477142,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "riverbend-immigration-consultations",
+        "riverbend-know-your-rights",
         "compass-asylum-information",
-        "beacon-coverage-helpline",
-        "riverbend-know-your-rights"
+        "beacon-coverage-helpline"
       ],
       "limitations": [
         "demo_data"
@@ -805,7 +805,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 54.99169998802245,
+      "latency_ms": 83.71149998856708,
       "retrieved": [
         "harbor-citizenship-workshops",
         "juniper-adult-english"
@@ -825,7 +825,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 35.375800041947514,
+      "latency_ms": 39.59269996266812,
       "retrieved": [
         "meadow-coverage-enrollment"
       ],
@@ -844,7 +844,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 33.77879998879507,
+      "latency_ms": 48.33120002876967,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "lakeshore-workers-rights-clinic",
@@ -867,7 +867,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 48.77719999058172,
+      "latency_ms": 99.41559995058924,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -885,7 +885,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 0.30690000858157873,
+      "latency_ms": 0.37949997931718826,
       "retrieved": [],
       "limitations": [
         "demo_data"

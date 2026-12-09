@@ -17,8 +17,8 @@
     "citations": 30,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 18.1,
-    "latency_ms_p95": 57.6
+    "latency_ms_p50": 46.3,
+    "latency_ms_p95": 118.4
   },
   "rows": [
     {
@@ -32,7 +32,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 169.00730004999787,
+      "latency_ms": 285.97839997382835,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -50,7 +50,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 57.59780004154891,
+      "latency_ms": 118.4470999869518,
       "retrieved": [
         "cedar-employment-coaching",
         "lakeshore-workers-rights-clinic",
@@ -73,7 +73,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 24.849200039170682,
+      "latency_ms": 60.949600010644644,
       "retrieved": [
         "harbor-citizenship-workshops"
       ],
@@ -92,7 +92,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 13.64549994468689,
+      "latency_ms": 39.142999972682446,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -110,7 +110,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 18.823000020347536,
+      "latency_ms": 59.364199987612665,
       "retrieved": [
         "stonebridge-health-access",
         "northside-health-navigation",
@@ -134,7 +134,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 18.05039995815605,
+      "latency_ms": 40.001300047151744,
       "retrieved": [
         "meadow-coverage-enrollment",
         "northside-health-navigation"
@@ -154,7 +154,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 32.40249998634681,
+      "latency_ms": 67.49940000008792,
       "retrieved": [
         "meadow-coverage-enrollment",
         "beacon-coverage-helpline",
@@ -177,7 +177,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 22.350899991579354,
+      "latency_ms": 60.10139995487407,
       "retrieved": [
         "northside-health-navigation",
         "foxriver-family-clinic",
@@ -200,7 +200,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 23.327000031713396,
+      "latency_ms": 57.52240004949272,
       "retrieved": [
         "keystone-job-readiness",
         "cedar-employment-coaching",
@@ -223,7 +223,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 12.36849999986589,
+      "latency_ms": 35.76850000536069,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -241,7 +241,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 20.07709996541962,
+      "latency_ms": 42.90250001940876,
       "retrieved": [
         "openpath-resume-lab",
         "keystone-job-readiness"
@@ -261,7 +261,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 28.690099949017167,
+      "latency_ms": 63.493399997241795,
       "retrieved": [
         "brightwater-esl",
         "lantern-english-classes",
@@ -284,7 +284,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 27.88399998098612,
+      "latency_ms": 65.56600000476465,
       "retrieved": [
         "riverbend-know-your-rights"
       ],
@@ -304,7 +304,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 28.11640000436455,
+      "latency_ms": 56.43589998362586,
       "retrieved": [
         "lantern-english-classes",
         "brightwater-esl",
@@ -328,7 +328,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 17.109000007621944,
+      "latency_ms": 44.84490002505481,
       "retrieved": [
         "keystone-job-readiness",
         "cedar-employment-coaching",
@@ -352,7 +352,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 8.064699999522418,
+      "latency_ms": 26.980500028003007,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -370,7 +370,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 9.792199998628348,
+      "latency_ms": 25.846999953500926,
       "retrieved": [],
       "limitations": [
         "no_eligibility_determination",
@@ -389,7 +389,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 10.750400018878281,
+      "latency_ms": 61.94779998622835,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -407,7 +407,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 8.926299982704222,
+      "latency_ms": 41.540600010193884,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -425,7 +425,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 9.082400007173419,
+      "latency_ms": 45.78109999420121,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -443,7 +443,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 8.66140000289306,
+      "latency_ms": 33.0557000124827,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -461,7 +461,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 13.34469998255372,
+      "latency_ms": 46.34510003961623,
       "retrieved": [],
       "limitations": [
         "no_matching_services",

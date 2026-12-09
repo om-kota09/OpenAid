@@ -17,8 +17,8 @@
     "citations": 31,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 15.5,
-    "latency_ms_p95": 24.8
+    "latency_ms_p50": 30.7,
+    "latency_ms_p95": 79.2
   },
   "rows": [
     {
@@ -32,7 +32,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 249.59979997947812,
+      "latency_ms": 220.54409998236224,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -56,7 +56,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 22.618599992711097,
+      "latency_ms": 23.079700011294335,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -80,7 +80,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 17.337400000542402,
+      "latency_ms": 22.51620002789423,
       "retrieved": [
         "northside-health-navigation",
         "meadow-coverage-enrollment",
@@ -104,7 +104,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 15.462600043974817,
+      "latency_ms": 31.13449999364093,
       "retrieved": [
         "keystone-job-readiness",
         "cedar-employment-coaching",
@@ -128,7 +128,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 15.504700015299022,
+      "latency_ms": 24.82719998806715,
       "retrieved": [
         "compass-asylum-information"
       ],
@@ -148,7 +148,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 9.550099959596992,
+      "latency_ms": 30.709899961948395,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -166,7 +166,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 24.83300003223121,
+      "latency_ms": 51.258200022857636,
       "retrieved": [
         "riverbend-immigration-consultations",
         "prairie-statewide-legal-hotline",
@@ -190,7 +190,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 20.37490002112463,
+      "latency_ms": 79.16170003591105,
       "retrieved": [
         "lantern-english-classes",
         "juniper-adult-english",
@@ -214,7 +214,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 13.839500024914742,
+      "latency_ms": 54.79599995305762,
       "retrieved": [
         "northside-health-navigation",
         "meadow-coverage-enrollment",
@@ -238,7 +238,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 16.83390000835061,
+      "latency_ms": 46.40509997261688,
       "retrieved": [
         "meadow-coverage-enrollment",
         "northside-health-navigation",
@@ -262,7 +262,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 7.485699956305325,
+      "latency_ms": 17.75539998197928,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -280,7 +280,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 15.892900002654642,
+      "latency_ms": 36.50129999732599,
       "retrieved": [
         "northside-health-navigation",
         "foxriver-family-clinic",
@@ -304,7 +304,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 13.529100047890097,
+      "latency_ms": 24.976400018204004,
       "retrieved": [
         "keystone-job-readiness",
         "cedar-employment-coaching",
@@ -328,7 +328,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 6.403200037311763,
+      "latency_ms": 19.119800010230392,
       "retrieved": [],
       "limitations": [
         "no_matching_services",

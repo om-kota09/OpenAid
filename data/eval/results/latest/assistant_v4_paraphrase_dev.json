@@ -17,8 +17,8 @@
     "citations": 13,
     "citation_validity": 1.0,
     "forbidden_leaks": 0,
-    "latency_ms_p50": 33.2,
-    "latency_ms_p95": 69.8
+    "latency_ms_p50": 54.1,
+    "latency_ms_p95": 107.5
   },
   "rows": [
     {
@@ -32,7 +32,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 152.38400001544505,
+      "latency_ms": 183.4781999932602,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -50,7 +50,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 14.024099975358695,
+      "latency_ms": 17.03979994636029,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -68,7 +68,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 12.856599991209805,
+      "latency_ms": 11.692599975503981,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -86,7 +86,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 10.162800026591867,
+      "latency_ms": 13.16989999031648,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -104,7 +104,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 69.7964999708347,
+      "latency_ms": 80.59919998049736,
       "retrieved": [
         "stonebridge-health-access",
         "meadow-coverage-enrollment",
@@ -126,7 +126,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 40.26989999692887,
+      "latency_ms": 95.38289997726679,
       "retrieved": [
         "ironworks-workforce"
       ],
@@ -145,7 +145,7 @@
       "citations": 1,
       "valid_citations": 1,
       "leaks": 0,
-      "latency_ms": 33.17870001774281,
+      "latency_ms": 107.51739999977872,
       "retrieved": [
         "oakgrove-conversation-circles"
       ],
@@ -164,7 +164,7 @@
       "citations": 2,
       "valid_citations": 2,
       "leaks": 0,
-      "latency_ms": 22.52759999828413,
+      "latency_ms": 41.961100010666996,
       "retrieved": [
         "riverbend-know-your-rights",
         "lakeshore-workers-rights-clinic"
@@ -184,7 +184,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 25.874100043438375,
+      "latency_ms": 51.357299962546676,
       "retrieved": [
         "prairie-statewide-legal-hotline",
         "riverbend-immigration-consultations",
@@ -207,7 +207,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 9.376700036227703,
+      "latency_ms": 23.524200019892305,
       "retrieved": [],
       "limitations": [
         "no_matching_services",
@@ -225,7 +225,7 @@
       "citations": 3,
       "valid_citations": 3,
       "leaks": 0,
-      "latency_ms": 41.00209998432547,
+      "latency_ms": 54.092800011858344,
       "retrieved": [
         "lakeshore-workers-rights-clinic",
         "keystone-job-readiness",
@@ -248,7 +248,7 @@
       "citations": 0,
       "valid_citations": 0,
       "leaks": 0,
-      "latency_ms": 35.15960002550855,
+      "latency_ms": 63.56229999801144,
       "retrieved": [
         "northside-health-navigation",
         "foxriver-family-clinic",

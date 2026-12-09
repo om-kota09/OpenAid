@@ -1,6 +1,6 @@
 # Evaluation results
 
-Produced by `scripts/run_benchmarks.py` on 2026-12-07. Per-query output is in
+Produced by `scripts/run_benchmarks.py` on 2026-12-08. Per-query output is in
 `data/eval/results/latest/`. The query sets were written by hand for this project and have not
 been reviewed by an outside person.
 
