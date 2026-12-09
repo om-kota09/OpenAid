@@ -67,7 +67,7 @@ gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml --substitutions "_
 # service address is not known yet, so start from SITE_URL or the existing address and fix it below.
 current=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)' 2>/dev/null || true)
 origin="${SITE_URL:-${current:-https://pending.invalid}}"
-env="OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,OPENAID_CORS_ORIGINS=$origin,$assistant$auth"
+env="OPENAID_MODE=$MODE,OPENAID_VISIBLE_DATASETS=$([ "$MODE" = demo ] && echo demo || echo real),OPENAID_TRUSTED_PROXY_HOPS=1,WEB_TRUSTED_PROXY_HOPS=1,OPENAID_CORS_ORIGINS=$origin$([ "$MODE" = production ] && echo ",SITE_URL=$origin"),$assistant$auth"
 
 # Migrate and load the dataset once per deploy, as a job, before the new revision takes traffic.
 # Instances then start only the API and the web app, which keeps a cold start short.
@@ -90,7 +90,11 @@ MSYS2_ARG_CONV_EXCL="--startup-probe=" gcloud run deploy "$SERVICE" --image "$IM
 # Send all traffic to this revision even if an earlier no-traffic or tagged deploy pinned it elsewhere.
 gcloud run services update-traffic "$SERVICE" --region "$REGION" --to-latest >/dev/null
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
-gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
+# Only when the address was not known before the deploy (the first one): another revision means
+# another cold start.
+if [ "$URL" != "$origin" ]; then
+  gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
+fi
 # The public site: ask for the readiness check every 10 minutes, inside the roughly 15 idle minutes
 # after which Cloud Run stops an instance, so visitors rarely wait for a cold start. Cloud Scheduler
 # allows three free jobs per billing account. KEEP_WARM=0 removes the job.
