@@ -5,6 +5,10 @@ import { trustedForwardedFor } from "@/lib/forwarded";
 import { stagingAuthorized } from "@/lib/stagingAuth";
 
 export function middleware(request: NextRequest) {
+  // Cloud Run's startup check sends no credentials, and this answer says only whether the database
+  // responds, so it stays open even on a gated preview.
+  if (request.nextUrl.pathname === "/api/health/ready") return NextResponse.next();
+
   // Private staging previews: every page and the /api proxy sit behind the gate when it is configured.
   const gate = process.env.STAGING_BASIC_AUTH;
   if (!stagingAuthorized(gate, request.headers.get("authorization"))) {

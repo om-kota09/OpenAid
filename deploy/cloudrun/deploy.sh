@@ -80,9 +80,15 @@ MSYS2_ARG_CONV_EXCL="--command=" gcloud run jobs "$verb" "$JOB" --image "$IMAGE"
   --set-secrets "$secrets" --set-env-vars "$env" >/dev/null
 gcloud run jobs execute "$JOB" --region "$REGION" --wait
 
-gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --allow-unauthenticated \
-  --port 8080 --memory 1Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 2 --timeout 120 \
+# No traffic until the API answers through the web app: both start at once (start.sh), and this
+# check, not the first open port, decides when the instance is ready.
+MSYS2_ARG_CONV_EXCL="--startup-probe=" gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" \
+  --allow-unauthenticated \
+  --startup-probe=httpGet.path=/api/health/ready,httpGet.port=8080,initialDelaySeconds=4,periodSeconds=1,timeoutSeconds=1,failureThreshold=240 \
+  --execution-environment gen1 --port 8080 --memory 1Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 2 --timeout 120 \
   --set-secrets "$secrets" --set-env-vars "$env"
+# Send all traffic to this revision even if an earlier no-traffic or tagged deploy pinned it elsewhere.
+gcloud run services update-traffic "$SERVICE" --region "$REGION" --to-latest >/dev/null
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')
 gcloud run services update "$SERVICE" --region "$REGION" --update-env-vars "OPENAID_CORS_ORIGINS=$URL$([ "$MODE" = production ] && echo ",SITE_URL=${SITE_URL:-$URL}")" >/dev/null
 echo "$URL"
