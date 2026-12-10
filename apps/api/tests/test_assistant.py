@@ -323,6 +323,31 @@ def test_quote_must_appear_in_the_cited_source(db):
     assert answer is None and "quote not found" in problems[0]
 
 
+def _with_quote(passage, quote: str) -> str:
+    return _answer([passage], sections=[{"text": "x", "quote": quote, "source_ids": [passage.id]}])
+
+
+def test_quote_with_typographic_dashes_and_quotes_still_matches():
+    from openaid_api.assistant.retrieval import Passage
+
+    listing = "Low-income immigrants get crime-victim visa help at the center's clinic."
+    p = Passage("c1", 1, 1, "example-service", "Example", "description", "en", listing, 1.0)
+    # What the live model typed (2026-12-10): no-break hyphens and a curly apostrophe.
+    typed = listing.replace("-", "\u2011").replace("'", "\u2019")
+    answer, errors = validate(_with_quote(p, typed), [p])
+    assert errors == [] and answer is not None
+
+
+def test_shortened_quote_is_still_rejected(db):
+    passages = retrieve(db, "Where can I find free English classes?", DEMO, None)
+    p = passages[0]
+    words = p.text.split()
+    assert len(words) > 9
+    shortened = " ".join(words[:3]) + " ... " + " ".join(words[6:9])
+    answer, errors = validate(_with_quote(p, shortened), passages)
+    assert answer is None and any("quote not found" in e for e in errors)
+
+
 def test_links_markup_and_foreign_resources_are_rejected(db):
     passages = retrieve(db, "English classes", DEMO, None)
     p = passages[0]

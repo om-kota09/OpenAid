@@ -58,8 +58,21 @@ _LINK_OR_MARKUP = re.compile(r"(https?://|www\.|<[a-z/!]|\]\(|javascript:)", re.
 _SPACE = re.compile(r"\s+")
 
 
+# Models often type a typographic dash, curly quote or no-break space where the listing has the
+# plain character ("crime\u2011victim"); that is the same quote, not an altered one.
+_PLAIN = str.maketrans(
+    {
+        **{c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"},
+        **{c: "'" for c in "\u2018\u2019\u201b\u2032"},
+        **{c: '"' for c in "\u201c\u201d\u201f\u2033"},
+        **{c: " " for c in "\u00a0\u2007\u202f"},
+        "\u200b": None,
+    }
+)
+
+
 def _norm(text: str) -> str:
-    return _SPACE.sub(" ", text).strip().casefold()
+    return _SPACE.sub(" ", text.translate(_PLAIN)).strip().casefold()
 
 
 def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, list[str]]:
