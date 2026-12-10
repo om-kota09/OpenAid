@@ -478,6 +478,14 @@ def test_provider_failures_are_truthful_and_keep_resources(db, error, code):
     assert r.resources and r.sections == []
 
 
+@pytest.mark.parametrize("error", [ProviderTimeout(), ProviderRateLimited()])
+def test_outside_provider_failure_falls_back_to_quoted_listings(db, error):
+    r = _ask(db, "English classes", ScriptedProvider([error], billable=True))
+    assert r.outcome == "answered" and r.provider == "extractive-local"
+    assert "quotes_only" in r.limitations
+    assert r.sections and all(s.quote and s.citations for s in r.sections)
+
+
 def test_missing_provider_keeps_search_results(db):
     ctx = AskContext(db, get_engine(), get_settings(), None)
     r = ask(ctx, AskRequest(question="English classes"))
@@ -537,8 +545,9 @@ def test_billable_provider_stops_at_budget_and_retries_count(db, provider_name, 
     first = _ask(db, "English classes", provider)
     assert first.outcome == "insufficient_evidence"  # two calls: first attempt plus repair
     second = _ask(db, "English classes", provider)
-    assert second.outcome == "temporarily_unavailable"
-    assert "budget_exhausted" in second.limitations and second.resources
+    # Over the cap, no call is made; the listings are quoted instead (D-047).
+    assert second.outcome == "answered" and second.provider == "extractive-local"
+    assert "quotes_only" in second.limitations and second.resources
     assert len(provider.requests) == 2
 
 

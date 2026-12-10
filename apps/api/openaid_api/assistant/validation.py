@@ -27,6 +27,7 @@ LimitationCode = Literal[
     "answer_not_verified",
     "no_matching_services",
     "search_reworded",
+    "quotes_only",
     "outside_launch_region",
     "demo_data",
 ]

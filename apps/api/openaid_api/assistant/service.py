@@ -32,7 +32,7 @@ from ..schemas import (
     Clarification,
 )
 from . import budget
-from .providers import AnswerProvider, ProviderError, ProviderRequest
+from .providers import AnswerProvider, ExtractiveProvider, ProviderError, ProviderRequest
 from .retrieval import Passage, retrieve
 from .text import (
     content_tokens,
@@ -113,6 +113,7 @@ def _response(
     passages: list[Passage] | None = None,
     clarification: Clarification | None = None,
     answer: DraftAnswer | None = None,
+    provider_name: str | None = None,
 ) -> AskResponse:
     passages = passages or []
     services = _services(ctx, {p.service_id for p in passages})
@@ -190,7 +191,7 @@ def _response(
         limitations=ordered,
         clarification=clarification,
         area=_area_info(area),
-        provider=ctx.provider.name if ctx.provider else "none",
+        provider=provider_name or (ctx.provider.name if ctx.provider else "none"),
     )
 
 
@@ -285,6 +286,26 @@ def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
             ctx, "temporarily_unavailable", area, [*limitations, "provider_unavailable"], passages
         )
 
+    def unavailable(code: str) -> AskResponse:
+        # D-047: when the outside service can't answer, quote the listings instead, through the
+        # same validator, rather than show no answer at all.
+        if not provider.billable:
+            return _response(ctx, "temporarily_unavailable", area, [*limitations, code], passages)
+        local = ExtractiveProvider()
+        raw, _ = local.generate(ProviderRequest(req.question, req.locale, passages, []))
+        answer, _errors = validate(raw, passages)
+        if answer is None or answer.outcome != "answered":
+            return _response(ctx, "temporarily_unavailable", area, [*limitations, code], passages)
+        return _response(
+            ctx,
+            "answered",
+            area,
+            [*limitations, "quotes_only"],
+            passages,
+            answer=answer,
+            provider_name=local.name,
+        )
+
     errors: list[str] = []
     for _attempt in range(MAX_ATTEMPTS):
         request = ProviderRequest(req.question, req.locale, passages, errors)
@@ -296,17 +317,13 @@ def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
             ctx.settings.assistant_daily_call_limit,
             ctx.settings.assistant_daily_token_limit,
         ):
-            return _response(
-                ctx, "temporarily_unavailable", area, [*limitations, "budget_exhausted"], passages
-            )
+            return unavailable("budget_exhausted")
         try:
             raw, used = provider.generate(request)
         except ProviderError as exc:
             if provider.billable:
                 budget.settle(ctx.engine, provider.name, estimate, estimate)
-            return _response(
-                ctx, "temporarily_unavailable", area, [*limitations, exc.code], passages
-            )
+            return unavailable(exc.code)
         if provider.billable:
             budget.settle(ctx.engine, provider.name, estimate, used)
         answer, errors = validate(raw, passages)

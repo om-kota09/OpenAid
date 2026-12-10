@@ -394,6 +394,8 @@ export const fr: Dictionary = {
       budget_exhausted: "La limite quotidienne de réponses est atteinte.",
       answer_not_verified: "",
       no_matching_services: "",
+      quotes_only:
+        "Le service de réponses par IA était occupé : cette réponse reprend donc des citations des fiches les plus proches.",
       search_reworded:
         "Aucune fiche n'utilisait vos mots exacts, alors OpenAid a cherché avec des mots proches. Vérifiez que ces services correspondent à votre situation.",
       outside_launch_region:

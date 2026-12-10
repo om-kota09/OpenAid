@@ -123,11 +123,13 @@ def test_invented_quotes_are_rejected_then_services_still_shown(db, monkeypatch)
     ],
     ids=["429", "timeout", "500", "offline"],
 )
-def test_provider_failures_keep_the_matched_services(db, monkeypatch, fake, code):
+def test_provider_failures_quote_the_matched_services_instead(db, monkeypatch, fake, code):
+    # D-047: the visitor gets the listings' own words, marked as such, not an empty answer.
     monkeypatch.setattr(providers.httpx, "post", fake)
     r = _ask(db, _provider())
-    assert r.outcome == "temporarily_unavailable"
-    assert code in r.limitations and r.resources
+    assert r.outcome == "answered" and r.provider == "extractive-local"
+    assert "quotes_only" in r.limitations and code not in r.limitations
+    assert r.resources and all(s.quote and s.citations for s in r.sections)
 
 
 def test_config_needs_model_and_key_and_https():

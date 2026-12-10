@@ -373,6 +373,8 @@ export const ar: Dictionary = {
       budget_exhausted: "تم الوصول إلى الحد اليومي للإجابات.",
       answer_not_verified: "",
       no_matching_services: "",
+      quotes_only:
+        "كانت خدمة الإجابات بالذكاء الاصطناعي مشغولة، لذلك تتكون هذه الإجابة من اقتباسات من أقرب الخدمات المدرجة.",
       search_reworded:
         "لم تستخدم أي خدمة كلماتك نفسها، فبحث OpenAid بكلمات قريبة منها. تأكد من أن هذه الخدمات تناسب وضعك.",
       outside_launch_region:
