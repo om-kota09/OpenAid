@@ -158,6 +158,8 @@ After a deploy, check it with `STAGING_URL=<url> EXPECT_MODE=production scripts/
 
 Set `OPENAID_ASSISTANT_PROVIDER=openai_compatible`, `OPENAID_ASSISTANT_MODEL=<model id>` and `OPENAID_ASSISTANT_API_KEY` (in `apps/api/.env` locally, or the Secret Manager secret above). The Ask page then tells people their question is sent to Groq.
 
+The public site runs this since 2026-12-09 with `openai/gpt-oss-120b` (D-033 has the measurements). Deploy with `ASSISTANT_MODEL=openai/gpt-oss-120b` to keep it on; a deploy without `ASSISTANT_MODEL` switches Ask back to the extractive answers.
+
 ## Staging preview (synthetic data only)
 
 ```bash
