@@ -373,6 +373,8 @@ export const en = {
       budget_exhausted: "The daily limit for answers has been reached.",
       answer_not_verified: "",
       no_matching_services: "",
+      search_reworded:
+        "No listing used your exact words, so OpenAid searched with related words. Check that these services fit your situation.",
       outside_launch_region:
         "That area is outside the counties OpenAid covers. Only statewide and national services are shown.",
       demo_data: "Demo mode: every listing is fictional.",

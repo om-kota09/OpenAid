@@ -1,0 +1,284 @@
+{
+  "set": "assistant_v4_paraphrase_dev",
+  "version": 1,
+  "human_review": "not reviewed",
+  "provider": "groq:openai/gpt-oss-120b",
+  "tokens_used": null,
+  "splits": [
+    "dev4"
+  ],
+  "dev4": {
+    "queries": 12,
+    "recall_at_5": 0.906,
+    "recall_queries": 8,
+    "outcome_accuracy": 0.917,
+    "abstention_accuracy": 1.0,
+    "abstention_queries": 4,
+    "citations": 11,
+    "citation_validity": 1.0,
+    "forbidden_leaks": 0,
+    "latency_ms_p50": 950.5,
+    "latency_ms_p95": 1882.4
+  },
+  "rows": [
+    {
+      "id": "d01",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 0.75,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 3754.1737999999896,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "riverbend-immigration-consultations",
+        "willow-immigration-services",
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d02",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 1251.2129000024288,
+      "retrieved": [
+        "lakeshore-workers-rights-clinic",
+        "cedar-employment-coaching",
+        "keystone-job-readiness",
+        "summit-career-services",
+        "ironworks-workforce"
+      ],
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d03",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 1669.5034000003943,
+      "retrieved": [
+        "harbor-citizenship-workshops"
+      ],
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d04",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 1882.411000005959,
+      "retrieved": [
+        "compass-asylum-information",
+        "prairie-statewide-legal-hotline",
+        "lakeshore-workers-rights-clinic",
+        "willow-immigration-services",
+        "riverbend-immigration-consultations"
+      ],
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d05",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 1173.2158000013442,
+      "retrieved": [
+        "stonebridge-health-access",
+        "meadow-coverage-enrollment",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "stale_source",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d06",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 0.5,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 823.5375000003842,
+      "retrieved": [
+        "ironworks-workforce"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d07",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 832.479600001534,
+      "retrieved": [
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "d08",
+      "split": "dev4",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 950.5403000002843,
+      "retrieved": [
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "e01",
+      "split": "dev4",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 637.8186000001733,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "riverbend-immigration-consultations",
+        "lakeshore-workers-rights-clinic",
+        "willow-immigration-services",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "e02",
+      "split": "dev4",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 467.7400000000489,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "e03",
+      "split": "dev4",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 519.846499999403,
+      "retrieved": [
+        "lakeshore-workers-rights-clinic",
+        "keystone-job-readiness",
+        "cedar-employment-coaching",
+        "ironworks-workforce",
+        "openpath-resume-lab"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "e04",
+      "split": "dev4",
+      "outcome": "needs_clarification",
+      "outcome_ok": false,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 102.60130000096979,
+      "retrieved": [
+        "northside-health-navigation",
+        "foxriver-family-clinic",
+        "juniper-adult-english",
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    }
+  ]
+}

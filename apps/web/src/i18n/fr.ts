@@ -394,6 +394,8 @@ export const fr: Dictionary = {
       budget_exhausted: "La limite quotidienne de réponses est atteinte.",
       answer_not_verified: "",
       no_matching_services: "",
+      search_reworded:
+        "Aucune fiche n'utilisait vos mots exacts, alors OpenAid a cherché avec des mots proches. Vérifiez que ces services correspondent à votre situation.",
       outside_launch_region:
         "Cette zone est en dehors des comtés couverts par OpenAid. Seuls les services de l'État et nationaux sont affichés.",
       demo_data: "Mode démonstration : tous les services sont fictifs.",

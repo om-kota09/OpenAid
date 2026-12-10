@@ -217,6 +217,61 @@ def test_no_evidence_abstains_honestly(db):
     assert r.sections == [] and "no_matching_services" in r.limitations
 
 
+# --- D-045: model-written search words ---------------------------------------------------
+
+
+QUESTION_WITHOUT_SHARED_WORDS = "how do I fix my car transmission"
+
+
+def test_unmatched_question_is_searched_again_with_the_models_words(db):
+    provider = ScriptedProvider(
+        [lambda req: _answer(req.passages)], searches=['{"search": "English classes"}']
+    )
+    r = _ask(db, QUESTION_WITHOUT_SHARED_WORDS, provider)
+    assert provider.search_questions == [QUESTION_WITHOUT_SHARED_WORDS]
+    assert r.outcome == "answered"
+    assert "search_reworded" in r.limitations
+    # The answer step still gets the person's own question.
+    assert provider.requests[0].question == QUESTION_WITHOUT_SHARED_WORDS
+
+
+def test_matched_question_does_not_ask_for_search_words(db):
+    provider = ScriptedProvider([lambda req: _answer(req.passages)], searches=[])
+    r = _ask(db, "Where can I find free English classes?", provider)
+    assert provider.search_questions == []
+    assert "search_reworded" not in r.limitations
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ['{"search": ""}', "not json", '{"search": ["English"]}', '{"search": "zzqx vrrb"}'],
+)
+def test_unusable_search_words_still_abstain_honestly(db, reply):
+    provider = ScriptedProvider([], searches=[reply])
+    r = _ask(db, QUESTION_WITHOUT_SHARED_WORDS, provider)
+    assert r.outcome == "insufficient_evidence"
+    assert "no_matching_services" in r.limitations and "search_reworded" not in r.limitations
+    assert provider.requests == []
+
+
+def test_failed_search_word_call_abstains_honestly(db):
+    provider = ScriptedProvider([], searches=[ProviderTimeout()])
+    r = _ask(db, QUESTION_WITHOUT_SHARED_WORDS, provider)
+    assert r.outcome == "insufficient_evidence" and "no_matching_services" in r.limitations
+
+
+def test_search_words_are_reduced_to_plain_words():
+    from openaid_api.assistant.service import parse_search_words
+
+    assert parse_search_words('{"search": "immigration lawyer, deportation!"}') == (
+        "immigration lawyer deportation"
+    )
+    assert parse_search_words('{"search": "<a href=x>asylum</a> help 123"}') == "asylum help"
+    assert parse_search_words('{"search": "a b c d e f g h"}') == "a b c d e f"
+    assert parse_search_words('{"search": 5}') is None
+    assert parse_search_words("[]") is None
+
+
 def test_vague_question_asks_which_need(db):
     r = _ask(db, "help")
     assert r.outcome == "needs_clarification"

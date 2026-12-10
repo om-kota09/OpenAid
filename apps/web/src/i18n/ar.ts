@@ -373,6 +373,8 @@ export const ar: Dictionary = {
       budget_exhausted: "تم الوصول إلى الحد اليومي للإجابات.",
       answer_not_verified: "",
       no_matching_services: "",
+      search_reworded:
+        "لم تستخدم أي خدمة كلماتك نفسها، فبحث OpenAid بكلمات قريبة منها. تأكد من أن هذه الخدمات تناسب وضعك.",
       outside_launch_region:
         "هذه المنطقة خارج المقاطعات التي يغطيها OpenAid. تظهر فقط الخدمات على مستوى الولاية والخدمات الوطنية.",
       demo_data: "وضع تجريبي: جميع الخدمات وهمية.",

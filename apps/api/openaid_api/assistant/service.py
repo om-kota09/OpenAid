@@ -10,6 +10,8 @@ Order (docs/DECISIONS.md D-023):
 6. Source IDs are resolved to services and sources by the backend, never by the provider.
 """
 
+import json
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -192,6 +194,48 @@ def _response(
     )
 
 
+SEARCH_WORDS_MAX = 6
+SEARCH_CHARS_MAX = 80
+
+
+def parse_search_words(raw: str) -> str | None:
+    """The model's suggested search words, reduced to plain words; None if unusable."""
+    try:
+        value = json.loads(raw).get("search")
+    except (ValueError, AttributeError):
+        return None
+    if not isinstance(value, str):
+        return None
+    value = re.sub(r"<[^>]*>", " ", value)
+    words = re.sub(r"[^\w\s'-]|\d|_", " ", value).split()[:SEARCH_WORDS_MAX]
+    text = " ".join(words)[:SEARCH_CHARS_MAX].strip()
+    return text or None
+
+
+def _search_words(ctx: AskContext, question: str) -> str | None:
+    provider = ctx.provider
+    if provider is None or not hasattr(provider, "search_words"):
+        return None
+    estimate = provider.estimate_search_tokens(question)
+    if provider.billable and not budget.reserve(
+        ctx.engine,
+        provider.name,
+        estimate,
+        ctx.settings.assistant_daily_call_limit,
+        ctx.settings.assistant_daily_token_limit,
+    ):
+        return None
+    try:
+        raw, used = provider.search_words(question)
+    except ProviderError:
+        if provider.billable:
+            budget.settle(ctx.engine, provider.name, estimate, estimate)
+        return None
+    if provider.billable:
+        budget.settle(ctx.engine, provider.name, estimate, used)
+    return parse_search_words(raw)
+
+
 def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
     limitations: list[str] = []
     if is_case_specific(req.question):
@@ -217,7 +261,15 @@ def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
 
     passages = retrieve(ctx.session, req.question, ctx.settings.visible_datasets, area, req.locale)
     if not passages:
-        return _response(ctx, "insufficient_evidence", area, [*limitations, "no_matching_services"])
+        # No listing shares the question's words: let the model name the service (D-045).
+        words = _search_words(ctx, req.question)
+        if words:
+            passages = retrieve(ctx.session, words, ctx.settings.visible_datasets, area, req.locale)
+        if not passages:
+            return _response(
+                ctx, "insufficient_evidence", area, [*limitations, "no_matching_services"]
+            )
+        limitations.append("search_reworded")
 
     if not detect_categories(req.question) and len(tokens) <= 2:
         services = _services(ctx, {p.service_id for p in passages})

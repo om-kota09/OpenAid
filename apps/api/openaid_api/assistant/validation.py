@@ -26,6 +26,7 @@ LimitationCode = Literal[
     "budget_exhausted",
     "answer_not_verified",
     "no_matching_services",
+    "search_reworded",
     "outside_launch_region",
     "demo_data",
 ]

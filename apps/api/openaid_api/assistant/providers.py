@@ -138,6 +138,22 @@ SYSTEM_PROMPT = "\n".join(
     ]
 )
 
+# D-045: when no listing shares a word with the question, the model rewrites it as directory
+# search words. It sees only the question, which the Ask page already says is sent to Groq.
+SEARCH_PROMPT = "\n".join(
+    [
+        "OpenAid is a directory of services for immigrants and newcomers: legal and immigration",
+        "help, health care, housing, food, public benefits, jobs, English and citizenship",
+        "classes, and safety. A person described their situation in their own words, and no",
+        "listing matched them. Write the 2 to 6 English words a listing for the service they",
+        "need would most likely use. Name the kind of service, not the person's details, and",
+        "add no places. Reply with one JSON object and nothing else:",
+        '{"search": "..."}',
+        'If they are not asking for a service, reply {"search": ""}.',
+    ]
+)
+SEARCH_MAX_TOKENS = 300
+
 
 class OpenAICompatibleProvider:
     """Calls a chat-completions API (Groq by default, D-033).
@@ -190,6 +206,21 @@ class OpenAICompatibleProvider:
         return chars // 3 + MAX_OUTPUT_TOKENS
 
     def generate(self, request: ProviderRequest) -> tuple[str, int]:
+        text, used = self._complete(self._messages(request), MAX_OUTPUT_TOKENS)
+        return text, used or self.estimate_tokens(request)
+
+    def estimate_search_tokens(self, question: str) -> int:
+        return (len(SEARCH_PROMPT) + len(question)) // 3 + SEARCH_MAX_TOKENS
+
+    def search_words(self, question: str) -> tuple[str, int]:
+        messages = [
+            {"role": "system", "content": SEARCH_PROMPT},
+            {"role": "user", "content": question},
+        ]
+        text, used = self._complete(messages, SEARCH_MAX_TOKENS)
+        return text, used or self.estimate_search_tokens(question)
+
+    def _complete(self, messages: list[dict], max_tokens: int) -> tuple[str, int]:
         try:
             r = httpx.post(
                 f"{self.base_url}/chat/completions",
@@ -199,9 +230,9 @@ class OpenAICompatibleProvider:
                         {"reasoning_effort": self.reasoning_effort} if self.reasoning_effort else {}
                     ),
                     "model": self.model,
-                    "messages": self._messages(request),
+                    "messages": messages,
                     "temperature": 0,
-                    "max_tokens": MAX_OUTPUT_TOKENS,
+                    "max_tokens": max_tokens,
                     "response_format": {"type": "json_object"},
                 },
                 timeout=self.timeout,
@@ -220,7 +251,7 @@ class OpenAICompatibleProvider:
             used = int(data.get("usage", {}).get("total_tokens") or 0)
         except (ValueError, KeyError, IndexError, TypeError):
             raise ProviderError() from None
-        return text, used or self.estimate_tokens(request)
+        return text, used
 
 
 class ScriptedProvider:
@@ -233,8 +264,12 @@ class ScriptedProvider:
         billable: bool = False,
         tokens: int = 100,
         name: str = "scripted",
+        searches: list[str | ProviderError] | None = None,
     ):
         self.outputs = list(outputs)
+        # None: the provider cannot suggest search words, like the extractive one.
+        self.searches = None if searches is None else list(searches)
+        self.search_questions: list[str] = []
         self.billable = billable
         self.tokens = tokens
         self.name = name
@@ -252,3 +287,17 @@ class ScriptedProvider:
             raise item
         text = item(request) if callable(item) else item
         return text, self.tokens
+
+    def estimate_search_tokens(self, question: str) -> int:
+        return self.tokens
+
+    def search_words(self, question: str) -> tuple[str, int]:
+        if self.searches is None:
+            raise ProviderNotConfigured()
+        self.search_questions.append(question)
+        if not self.searches:
+            raise ProviderError("no scripted search left")
+        item = self.searches.pop(0)
+        if isinstance(item, ProviderError):
+            raise item
+        return item, self.tokens

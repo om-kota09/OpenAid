@@ -385,6 +385,8 @@ export const es: Dictionary = {
       budget_exhausted: "Se alcanzó el límite diario de respuestas.",
       answer_not_verified: "",
       no_matching_services: "",
+      search_reworded:
+        "Ningún servicio usaba sus palabras exactas, así que OpenAid buscó con palabras relacionadas. Confirme que estos servicios corresponden a su situación.",
       outside_launch_region:
         "Esa zona está fuera de los condados que cubre OpenAid. Solo se muestran servicios estatales y nacionales.",
       demo_data: "Modo de demostración: todos los servicios son ficticios.",
