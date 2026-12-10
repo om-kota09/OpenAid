@@ -1,10 +1,10 @@
 # Real data: source registry
 
-`chicagoland.json` holds 100 services from 54 organizations, citing 111 source pages, for Cook, DuPage, Kane and Will counties (some statewide or national).
+`chicagoland.json` holds 101 services from 55 organizations, citing 114 source pages, for Cook, DuPage, Kane and Will counties (some statewide or national).
 
-Services per category (a service can be in more than one): legal 19, health 21, housing 17, benefits 16, English and citizenship classes 16, food 14, domestic violence help 10, jobs 9.
+Services per category (a service can be in more than one): legal 19, health 21, housing 17, benefits 17, English and citizenship classes 16, food 14, domestic violence help 10, jobs 9.
 
-Every field shown to users is backed by a verbatim excerpt from the provider's own public page (259 excerpts).
+Every field shown to users is backed by a verbatim excerpt from the provider's own public page (272 excerpts).
 
 ## How records were made
 
@@ -16,7 +16,7 @@ Every field shown to users is backed by a verbatim excerpt from the provider's o
 
 ## Office coordinates (D-038)
 
-`latitude` and `longitude` on office locations come from the U.S. Census Bureau Geocoder (public domain, no key) via `scripts/geocode_locations.py`. A point is kept only when the geocoder returns exactly one match in the same city as the listed address; otherwise the office stays without a point and is listed for a person to check. 36 of 37 offices have a point. Prairie State Legal Services in West Chicago has none: the geocoder matched North Avenue in Chicago instead. Re-run the script after adding or changing an address.
+`latitude` and `longitude` on office locations come from the U.S. Census Bureau Geocoder (public domain, no key) via `scripts/geocode_locations.py`. A point is kept only when the geocoder returns exactly one match in the same city as the listed address; otherwise the office stays without a point and is listed for a person to check. 40 of 41 offices have a point. Prairie State Legal Services in West Chicago has none: the geocoder matched North Avenue in Chicago instead. Re-run the script after adding or changing an address.
 
 Coordinates place offices on the map and give "about N miles" distances. They never decide coverage: only a service's listed areas do.
 
@@ -58,6 +58,8 @@ The full list of publishers and pages is the `sources` array in `chicagoland.jso
 | workNet DuPage Career Center | job seekers, get started | |
 | City Colleges of Chicago | ESL | |
 | College of DuPage | adult education | |
+| Ladder Up | tax assistance, locations | Added 2026-12-09. Walk-in sites and hours change each tax season, so hours are not recorded |
+| Elgin Community College | for the media | Added 2026-12-09 as the source for Kane County coverage of its ESL and citizenship classes ("most of Kane County") |
 | Elgin Community College | adult education, ESL | |
 | Joliet Junior College | ESL and citizenship | |
 | Literacy DuPage | learn English | |

@@ -667,6 +667,24 @@
       "url": "https://alivio.org/locations/",
       "publisher": "Alivio Medical Center",
       "retrieved_at": "2026-10-01T18:51:39Z"
+    },
+    {
+      "key": "ladderup-tax",
+      "url": "https://www.ladderup.org/our-services/tax-assistance/",
+      "publisher": "Ladder Up",
+      "retrieved_at": "2026-12-10T03:36:22Z"
+    },
+    {
+      "key": "ladderup-locations",
+      "url": "https://www.ladderup.org/locations/",
+      "publisher": "Ladder Up",
+      "retrieved_at": "2026-12-10T03:35:59Z"
+    },
+    {
+      "key": "ecc-media",
+      "url": "https://elgin.edu/news/for-the-media/",
+      "publisher": "Elgin Community College",
+      "retrieved_at": "2026-12-10T03:36:40Z"
     }
   ],
   "organizations": [
@@ -939,6 +957,11 @@
       "external_id": "ecker-center",
       "name": "Ecker Center for Behavioral Health",
       "website": "https://www.eckercenter.org/"
+    },
+    {
+      "external_id": "ladder-up",
+      "name": "Ladder Up",
+      "website": "https://www.ladderup.org/"
     }
   ],
   "services": [
@@ -2063,11 +2086,19 @@
           "source": "ecc-adulted",
           "excerpt": "If you have questions, call 847-214-6904 or email ABECRegistration@elgin.edu.",
           "supports": "phone, email"
+        },
+        {
+          "source": "ecc-media",
+          "excerpt": "The College serves residents in 5 counties, including most of Kane County and parts of Cook, DeKalb, DuPage, and McHenry.",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-09-29T19:23:28Z",
-      "source_checked_at": "2026-09-29T19:23:43Z",
-      "locations": []
+      "source_checked_at": "2026-12-10T03:36:40Z",
+      "locations": [],
+      "areas": [
+        "IL-kane"
+      ]
     },
     {
       "external_id": "real-jjc-esl",
@@ -5317,7 +5348,9 @@
       "synonyms": "citizenship ciudadanía civics naturalization N-400",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-kane"
+      ],
       "languages": [],
       "locations": [],
       "sources": [
@@ -5330,10 +5363,15 @@
           "source": "ecc-adulted",
           "excerpt": "If you have questions, call 847-214-6904",
           "supports": "phone"
+        },
+        {
+          "source": "ecc-media",
+          "excerpt": "The College serves residents in 5 counties, including most of Kane County and parts of Cook, DeKalb, DuPage, and McHenry.",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-09-29T19:23:28Z",
-      "source_checked_at": "2026-10-01T19:04:37Z"
+      "source_checked_at": "2026-12-10T03:36:40Z"
     },
     {
       "external_id": "real-cod-english-for-citizenship",
@@ -5538,6 +5576,132 @@
       ],
       "source_retrieved_at": "2026-10-01T18:51:39Z",
       "source_checked_at": "2026-10-01T18:51:43Z"
+    },
+    {
+      "external_id": "real-ladderup-tax-help",
+      "slug": "ladder-up-free-tax-help",
+      "organization": "ladder-up",
+      "name": "Free tax return help",
+      "description": "Trained volunteers review your documents and prepare and file your taxes for free at walk-in sites in Chicago and the Chicago area during tax season. Ladder Up also helps people apply for or renew an Individual Taxpayer Identification Number (ITIN), and files or amends past-year returns from June through September.",
+      "categories": [
+        "benefits"
+      ],
+      "delivery_modes": [
+        "in_person"
+      ],
+      "fee_status": "free",
+      "eligibility": "Full-year Illinois residents with household income under $50,000 a year, or individuals earning under $50,000. Some cases are not accepted, such as owning a business or home office, or needing to file for another state. Married couples filing jointly must both be present.",
+      "phone": "(312) 409-1555",
+      "url": "https://www.ladderup.org/our-services/tax-assistance/",
+      "what_to_bring": [
+        "Original Social Security card or ITIN letter for everyone on the return",
+        "Government-issued photo ID",
+        "Bank routing and account numbers, for direct deposit",
+        "Tax forms such as 1099s"
+      ],
+      "languages": [
+        "en",
+        "es"
+      ],
+      "synonyms": "taxes tax preparation tax return file taxes impuestos declaración de impuestos ITIN VITA refund",
+      "publication_state": "published",
+      "review_state": "source_checked",
+      "areas": [
+        "IL"
+      ],
+      "locations": [
+        {
+          "label": "Harold Washington Library (4th floor)",
+          "address": "400 S State St",
+          "city": "Chicago",
+          "county_code": "IL-cook",
+          "latitude": 41.87687,
+          "longitude": -87.62773
+        },
+        {
+          "label": "Truman College",
+          "address": "1145 West Wilson Avenue",
+          "city": "Chicago",
+          "county_code": "IL-cook",
+          "latitude": 41.96532,
+          "longitude": -87.65921
+        },
+        {
+          "label": "Unity Junior High School",
+          "address": "2100 South Laramie Avenue",
+          "city": "Cicero",
+          "county_code": "IL-cook",
+          "latitude": 41.8525,
+          "longitude": -87.7542
+        },
+        {
+          "label": "Waubonsee Community College",
+          "address": "18 South River Street",
+          "city": "Aurora",
+          "county_code": "IL-kane",
+          "latitude": 41.75806,
+          "longitude": -88.31796
+        }
+      ],
+      "sources": [
+        {
+          "source": "ladderup-tax",
+          "excerpt": "Visit your nearest Ladder Up site and our trained volunteers will review your documents, answer questions, prepare and file your taxes.",
+          "supports": "description, fee"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "You’re a full-year resident of Illinois",
+          "supports": "eligibility, coverage"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "Your household earns less than $50,000 per year",
+          "supports": "eligibility"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "If you’re filing a joint return because you’re married, both spouses need to be present.",
+          "supports": "eligibility"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "Need to apply for or renew an Individual Taxpayer Identification Number? We can help.",
+          "supports": "description"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "If you need to file or amend a prior year tax return, we offer service from June through September.",
+          "supports": "description"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "or call (312) 409-1555 to get started.",
+          "supports": "phone"
+        },
+        {
+          "source": "ladderup-tax",
+          "excerpt": "Original Social Security Card (or ITIN letter) for all individuals on your return",
+          "supports": "what_to_bring"
+        },
+        {
+          "source": "ladderup-locations",
+          "excerpt": "Walk-in sessions are available on a first-come, first-served basis at locations in the State of Illinois, the City of Chicago and Chicagoland area",
+          "supports": "delivery, locations"
+        },
+        {
+          "source": "ladderup-locations",
+          "excerpt": "Waubonsee Community College – Aurora",
+          "supports": "locations"
+        },
+        {
+          "source": "ladderup-locations",
+          "excerpt": "Servicios En Español",
+          "supports": "languages"
+        }
+      ],
+      "source_retrieved_at": "2026-12-10T03:36:22Z",
+      "source_checked_at": "2026-12-10T03:36:22Z"
     }
   ]
 }
