@@ -102,7 +102,7 @@
       "key": "vna-benefits",
       "url": "https://vnahealth.com/benefits-assistance/",
       "publisher": "VNA Health Care",
-      "retrieved_at": "2026-09-29T19:26:41Z"
+      "retrieved_at": "2026-12-10T19:34:36Z"
     },
     {
       "key": "gfh-home",
@@ -180,7 +180,7 @@
       "key": "mto-assist",
       "url": "https://www.tenants-rights.org/get-assistance/",
       "publisher": "Metropolitan Tenants Organization",
-      "retrieved_at": "2026-10-01T17:19:09Z"
+      "retrieved_at": "2026-12-10T19:34:40Z"
     },
     {
       "key": "mto-hotline",
@@ -222,13 +222,13 @@
       "key": "hesed-help",
       "url": "https://www.hesedhouse.org/need-help/",
       "publisher": "Hesed House",
-      "retrieved_at": "2026-10-01T17:19:35Z"
+      "retrieved_at": "2026-12-10T19:34:44Z"
     },
     {
       "key": "hesed-contact",
       "url": "https://www.hesedhouse.org/contact/",
       "publisher": "Hesed House",
-      "retrieved_at": "2026-10-01T17:19:40Z"
+      "retrieved_at": "2026-12-10T19:34:48Z"
     },
     {
       "key": "bridge-programs",
@@ -354,7 +354,7 @@
       "key": "dch-benefits",
       "url": "https://www.dupagehealth.org/505/Health-Insurance-and-Other-Benefit-Resou",
       "publisher": "DuPage County Health Department",
-      "retrieved_at": "2026-10-01T18:47:49Z"
+      "retrieved_at": "2026-12-10T19:34:52Z"
     },
     {
       "key": "ccwp-seekers",
@@ -492,7 +492,7 @@
       "key": "puitak-esl",
       "url": "https://www.puitak.org/adultesl",
       "publisher": "Pui Tak Center",
-      "retrieved_at": "2026-10-01T18:55:58Z"
+      "retrieved_at": "2026-12-10T19:34:56Z"
     },
     {
       "key": "ccj-daybreak",
@@ -1585,8 +1585,8 @@
           "supports": "what to bring"
         }
       ],
-      "source_retrieved_at": "2026-09-29T19:26:41Z",
-      "source_checked_at": "2026-09-29T19:26:41Z",
+      "source_retrieved_at": "2026-12-10T19:34:36Z",
+      "source_checked_at": "2026-12-10T19:34:36Z",
       "locations": []
     },
     {
@@ -1611,7 +1611,7 @@
         "Most recent tax return",
         "Employer and income information for everyone in your household"
       ],
-      "phone": "(630) 892-4355",
+      "phone": "(630) 892-4355 x8837",
       "url": "https://vnahealth.com/benefits-assistance/",
       "synonyms": "Medicaid Medicare All Kids seguro médico aplicación insurance application",
       "publication_state": "published",
@@ -1619,7 +1619,7 @@
       "sources": [
         {
           "source": "vna-benefits",
-          "excerpt": "To make an appointment for Benefits Assistance, please call (630) 892-4355.",
+          "excerpt": "To make an appointment for Benefits Assistance, please call (630) 892-4355 x8837.",
           "supports": "phone"
         },
         {
@@ -1633,8 +1633,8 @@
           "supports": "delivery"
         }
       ],
-      "source_retrieved_at": "2026-09-29T19:26:41Z",
-      "source_checked_at": "2026-09-29T19:26:41Z",
+      "source_retrieved_at": "2026-12-10T19:34:36Z",
+      "source_checked_at": "2026-12-10T19:34:36Z",
       "locations": []
     },
     {
@@ -2247,28 +2247,28 @@
       "locations": [
         {
           "label": "MTO office (enter on Harrison St)",
-          "address": "601 S. California Ave.",
+          "address": "602 S. California Ave.",
           "city": "Chicago",
           "county_code": null,
           "hours": "Tuesdays 12:00PM – 4:00 PM; Wednesdays and Thursdays 10:00AM – 4:00PM",
-          "latitude": 41.87374,
-          "longitude": -87.69602
+          "latitude": 41.87373,
+          "longitude": -87.69618
         }
       ],
       "sources": [
         {
           "source": "mto-assist",
-          "excerpt": "Our bilingual hotline is open M-F, 1:00PM – 5:00PM for live calls, 24/7 for voicemails.",
+          "excerpt": "Our bilingual hotline is open M-F, 1:00 PM – 5:00 PM for live calls, 24/7 for voicemails.",
           "supports": "phone, hours, languages"
         },
         {
           "source": "mto-assist",
-          "excerpt": "We also accept walk-ins at our office (601 S. California Ave. Chicago, IL 60612).",
+          "excerpt": "We also accept walk-ins at our office (602 S. California Ave., Chicago, IL 60612).",
           "supports": "location"
         },
         {
           "source": "mto-assist",
-          "excerpt": "Spanish language walk-in assistance is available on Tuesdays (1-4PM), Wednesdays (10am-4pm) and Thursdays (10am-4pm).",
+          "excerpt": "Spanish language walk-in assistance is available on Tuesdays (1-4 PM), Wednesdays (10 AM- 4 PM), and Thursdays (10 AM- 4 PM).",
           "supports": "languages"
         },
         {
@@ -2277,8 +2277,8 @@
           "supports": "fee"
         }
       ],
-      "source_retrieved_at": "2026-10-01T17:19:05Z",
-      "source_checked_at": "2026-10-01T17:19:09Z"
+      "source_retrieved_at": "2026-12-10T19:34:40Z",
+      "source_checked_at": "2026-12-10T19:34:40Z"
     },
     {
       "external_id": "real-eviction-help-illinois",
@@ -2449,8 +2449,8 @@
       "external_id": "real-hesed-house-shelter-and-rental-help",
       "slug": "hesed-house-shelter-and-rental-help",
       "organization": "hesed-house",
-      "name": "Shelter and emergency rental assistance",
-      "description": "For people facing homelessness: shelter for families and adults (18+), and emergency rental assistance. Fill out a form online and a case manager will contact you within 48 hours.",
+      "name": "Shelter for families and adults",
+      "description": "For people facing homelessness: shelter for families and adults (18+). Fill out a form online and a case manager will contact you within 48 hours, or call with an immediate question about housing. Hesed House is not currently accepting applications for rental or utility assistance or security deposit support.",
       "categories": [
         "housing"
       ],
@@ -2466,11 +2466,14 @@
       "phone": "(630) 897-2156",
       "email": null,
       "url": "https://www.hesedhouse.org/need-help/",
-      "synonyms": "shelter homeless refugio albergue rent help Aurora",
+      "synonyms": "shelter homeless refugio albergue Aurora",
       "publication_state": "published",
       "review_state": "source_checked",
       "areas": [],
-      "languages": [],
+      "languages": [
+        "en",
+        "es"
+      ],
       "locations": [
         {
           "label": "Hesed House shelter programs",
@@ -2499,13 +2502,23 @@
         },
         {
           "source": "hesed-help",
-          "excerpt": "Are you an individual or family that is seeking emergency rental assistance?",
+          "excerpt": "a case manager will be in touch within the next 48 hours. Should you have an immediate question about housing, please call (630) 897-2156.",
+          "supports": "description, phone"
+        },
+        {
+          "source": "hesed-help",
+          "excerpt": "Are you an Adult (18+) that is seeking shelter?",
           "supports": "description"
         },
         {
-          "source": "hesed-contact",
-          "excerpt": "If You Are In Need of Help",
-          "supports": "phone"
+          "source": "hesed-help",
+          "excerpt": "We are not currently accepting applications for rental or utility assistance, or for security deposit support.",
+          "supports": "description"
+        },
+        {
+          "source": "hesed-help",
+          "excerpt": "Para ayuda en español, llame (630) 897-2156 ext. 568.",
+          "supports": "languages"
         },
         {
           "source": "hesed-contact",
@@ -2513,8 +2526,8 @@
           "supports": "hours"
         }
       ],
-      "source_retrieved_at": "2026-10-01T17:19:35Z",
-      "source_checked_at": "2026-10-01T17:19:40Z"
+      "source_retrieved_at": "2026-12-10T19:34:48Z",
+      "source_checked_at": "2026-12-10T19:34:48Z"
     },
     {
       "external_id": "real-bridge-communities-transitional-housing",
@@ -3447,13 +3460,15 @@
       "external_id": "real-dupage-health-benefits-application-help",
       "slug": "dupage-health-benefits-application-help",
       "organization": "dupage-county-health",
-      "name": "Help applying for Medicaid, SNAP and other benefits",
-      "description": "Help applying for Illinois Medicaid programs (All Kids, Adult Medicaid, Moms and Babies and others) and SNAP, changing managed care plans, linking to primary care, and Access DuPage.",
+      "name": "Help applying for Medicaid and other benefits",
+      "description": "Benefit specialists help people apply for Illinois Medicaid programs and complete Medicaid and SNAP redeterminations, by appointment at most of the Health Department's public health centers.",
       "categories": [
         "benefits",
         "health"
       ],
-      "delivery_modes": [],
+      "delivery_modes": [
+        "in_person"
+      ],
       "fee_status": "unknown",
       "fee_details": null,
       "eligibility": null,
@@ -3472,17 +3487,22 @@
       "sources": [
         {
           "source": "dch-benefits",
-          "excerpt": "The DuPage County Health Department can help you apply for the following benefits:",
+          "excerpt": "Our team can help you apply for Illinois Medicaid Programs.",
           "supports": "description"
         },
         {
           "source": "dch-benefits",
-          "excerpt": "call 630-682-7400",
-          "supports": "phone"
+          "excerpt": "If you need to complete a redetermination, please schedule an in-person appointment with one of our benefit specialist.",
+          "supports": "description, delivery"
+        },
+        {
+          "source": "dch-benefits",
+          "excerpt": "To schedule an appointment with a benefitting team member, call 630-682-7400, and ask for a benefiting appointment. Appointments are offered at most of our Public Health Center Locations.",
+          "supports": "phone, locations"
         }
       ],
-      "source_retrieved_at": "2026-10-01T18:47:49Z",
-      "source_checked_at": "2026-10-01T18:47:49Z"
+      "source_retrieved_at": "2026-12-10T19:34:52Z",
+      "source_checked_at": "2026-12-10T19:34:52Z"
     },
     {
       "external_id": "real-chicago-cook-american-job-centers",
@@ -4323,7 +4343,7 @@
       "slug": "pui-tak-adult-esl",
       "organization": "pui-tak",
       "name": "Free adult ESL, citizenship and workforce classes",
-      "description": "Six levels of ESL from beginning literacy to advanced, citizenship classes, and work-related English classes, in seven-week sessions all year, in person and online. Also free volunteer tutoring.",
+      "description": "Six levels of ESL from beginning literacy to advanced, citizenship classes, and work-related English classes, in seven-week sessions all year, in person and online, on weekday mornings, weekday evenings and Saturday mornings. Also free volunteer tutoring.",
       "categories": [
         "language_learning"
       ],
@@ -4335,8 +4355,8 @@
       "fee_details": null,
       "eligibility": null,
       "what_to_bring": null,
-      "phone": null,
-      "email": null,
+      "phone": "872-260-3347",
+      "email": "sarahhuang@puitak.org",
       "url": "https://www.puitak.org/adultesl",
       "synonyms": "english ESL citizenship Chinese 英语",
       "publication_state": "published",
@@ -4346,12 +4366,20 @@
       "locations": [
         {
           "label": "Pui Tak Center",
-          "address": "2216 S Wentworth",
+          "address": "2216 S. Wentworth Ave",
           "city": "Chicago",
           "county_code": null,
           "hours": null,
           "latitude": 41.85235,
           "longitude": -87.63208
+        },
+        {
+          "label": "Chinese Christian Union Church-South",
+          "address": "2953 S Lowe Ave",
+          "city": "Chicago",
+          "county_code": null,
+          "latitude": 41.84077,
+          "longitude": -87.64263
         }
       ],
       "sources": [
@@ -4367,12 +4395,17 @@
         },
         {
           "source": "puitak-esl",
-          "excerpt": "offered in-person at Pui Tak Center (2216 S Wentworth)",
-          "supports": "location"
+          "excerpt": "offered in-person at Pui Tak Center (2216 S. Wentworth Ave, Chicago, IL 60616), Chinese Christian Union Church-South (2953 S Lowe Ave, Chicago, IL 60616) and online. Classes are offered weekday mornings, weekday evenings and Saturday mornings.",
+          "supports": "locations, delivery, hours"
+        },
+        {
+          "source": "puitak-esl",
+          "excerpt": "Contact: Sarah Huang, Adult Education and Training Manager | sarahhuang@puitak.org | 872-260-3347",
+          "supports": "phone, email"
         }
       ],
-      "source_retrieved_at": "2026-10-01T18:55:58Z",
-      "source_checked_at": "2026-10-01T18:55:58Z"
+      "source_retrieved_at": "2026-12-10T19:34:56Z",
+      "source_checked_at": "2026-12-10T19:34:56Z"
     },
     {
       "external_id": "real-ccj-daybreak-center",

@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { countyLabel, formatDate, getDictionary, type Locale } from "@/i18n";
 import { ApiError, api, type AskResponse, type Category } from "@/lib/api";
 import { CATEGORIES, LAUNCH_COUNTIES, filtersToParams } from "@/lib/filters";
+import { telHref } from "@/lib/phone";
 import { useLatestRequest } from "@/lib/useLatestRequest";
 
 import { ArrowIcon } from "./Icons";
@@ -279,7 +280,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
                 {step.phone && (
                   <>
                     {" · "}
-                    <a href={`tel:${step.phone.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap underline underline-offset-4">
+                    <a href={telHref(step.phone)} className="whitespace-nowrap underline underline-offset-4">
                       <bdi dir="auto">{a.stepCall(step.phone)}</bdi>
                     </a>
                   </>

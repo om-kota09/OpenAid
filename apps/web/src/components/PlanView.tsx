@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatDate, getDictionary, type Locale } from "@/i18n";
 import { ApiError, api } from "@/lib/api";
 import { useMember } from "@/lib/member";
+import { telHref } from "@/lib/phone";
 import {
   PLAN_EVENT,
   clearPlan,
@@ -340,7 +341,7 @@ export function StepText({
           {step.text && (
             <>
               {": "}
-              <a href={`tel:${step.text.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap text-primary-strong underline">
+              <a href={telHref(step.text)} className="whitespace-nowrap text-primary-strong underline">
                 <bdi dir="ltr">{step.text}</bdi>
               </a>
             </>

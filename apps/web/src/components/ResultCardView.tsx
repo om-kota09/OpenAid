@@ -3,6 +3,7 @@ import Link from "next/link";
 import { countyLabel, formatList, formatMiles, languageName, type Locale } from "@/i18n";
 import type { Dictionary } from "@/i18n/en";
 import type { ResultCard } from "@/lib/api";
+import { telHref } from "@/lib/phone";
 
 import { ArrowIcon, CategoryIcon, CheckIcon, DoorIcon, LanguageIcon, PinIcon, RouteIcon } from "./Icons";
 import { FeeBadge, checkedLabel, reasonText } from "./labels";
@@ -156,7 +157,7 @@ export function ResultCardView({
       <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-4">
         {card.phone && (
           <a
-            href={`tel:${card.phone.replace(/[^\d+]/g, "")}`}
+            href={telHref(card.phone)}
             className="press inline-flex min-h-11 items-center gap-x-1.5 whitespace-nowrap rounded-md bg-primary px-4 font-semibold text-white shadow-sm hover:bg-primary-strong"
           >
             {t.detail.call("")} <bdi dir="ltr">{card.phone}</bdi>

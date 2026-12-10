@@ -10,6 +10,7 @@ import { OfficeMap } from "@/components/OfficeMap";
 import { countyLabel, formatDate, formatList, getDictionary, isLocale, languageName, type Locale } from "@/i18n";
 import type { Dictionary } from "@/i18n/en";
 import { ApiError, api, type ResourceDetail } from "@/lib/api";
+import { telHref } from "@/lib/phone";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -56,7 +57,7 @@ export default async function ResourcePage({ params }: { params: Params }) {
       </h2>
       {r.phone && (
         <a
-          href={`tel:${r.phone.replace(/[^\d+]/g, "")}`}
+          href={telHref(r.phone)}
           className="press flex min-h-12 flex-wrap items-center justify-center gap-x-1.5 rounded-md bg-primary px-4 font-semibold text-white shadow-sm hover:bg-primary-strong"
         >
           {t.detail.call("")} <bdi dir="ltr">{r.phone}</bdi>
