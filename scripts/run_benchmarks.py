@@ -92,6 +92,50 @@ def main() -> None:
     write_summary()
 
 
+# Stored runs of the same question sets against a live model (scripts do not call it again).
+LIVE_RUNS = {
+    "groq-gpt-oss-120b": "live model, before model-written search words (D-033)",
+    "groq-gpt-oss-120b-search-words": "live model with model-written search words (D-045)",
+}
+
+
+def live_model_summary() -> list[str]:
+    lines = [
+        "",
+        "## Ask with the live model (stored runs)",
+        "",
+        "The same question sets answered by the hosted model the live site uses, run once with",
+        "`openaid_api.cli eval-assistant` and stored in `data/eval/results/<run>/`. Each run costs",
+        "free-tier quota, so this script reads the stored output instead of running them again.",
+        "",
+        "| Run | Questions | Right outcome | Recall@5 (answerable) | Abstention (unanswerable) |",
+        "|---|---|---|---|---|",
+    ]
+    for run, label in LIVE_RUNS.items():
+        folder = EVAL / "results" / run
+        if not folder.is_dir():
+            continue
+        queries = right = recall_hits = recall_n = abstained = abstain_n = 0.0
+        for name in ASSISTANT_SETS:
+            path = folder / f"{name}.json"
+            if not path.exists():
+                continue
+            res = json.loads(path.read_text(encoding="utf-8"))
+            for split in res["splits"]:
+                st = res[split]
+                queries += st["queries"]
+                right += st["outcome_accuracy"] * st["queries"]
+                recall_hits += st["recall_at_5"] * st["recall_queries"]
+                recall_n += st["recall_queries"]
+                abstained += st["abstention_accuracy"] * st["abstention_queries"]
+                abstain_n += st["abstention_queries"]
+        lines.append(
+            f"| `{run}`: {label} | {int(queries)} | {round(right)} of {int(queries)} "
+            f"| {recall_hits / recall_n:.3f} | {round(abstained)} of {int(abstain_n)} |"
+        )
+    return lines
+
+
 def write_summary() -> None:
     lines = [
         "# Evaluation results",
@@ -130,8 +174,9 @@ def write_summary() -> None:
         "",
         "The multilingual set was written together with the cross-language vocabulary, so it checks",
         "for regressions rather than measuring generalisation.",
+        *live_model_summary(),
         "",
-        "## Directory search (real dataset, 100 services)",
+        "## Directory search (real dataset)",
         "",
         "| Set | Split | Queries | Recall@10 | Zero-result rate | Precision@5 (lower bound) |",
         "|---|---|---|---|---|---|",

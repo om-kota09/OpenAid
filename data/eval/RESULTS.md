@@ -1,6 +1,6 @@
 # Evaluation results
 
-Produced by `scripts/run_benchmarks.py` on 2026-12-08. Per-query output is in
+Produced by `scripts/run_benchmarks.py` on 2026-12-11. Per-query output is in
 `data/eval/results/latest/`. The query sets were written by hand for this project and have not
 been reviewed by an outside person.
 
@@ -23,7 +23,18 @@ Recall@5 over all 77 answerable questions: **0.898**. Held-out splits only (42 q
 The multilingual set was written together with the cross-language vocabulary, so it checks
 for regressions rather than measuring generalisation.
 
-## Directory search (real dataset, 100 services)
+## Ask with the live model (stored runs)
+
+The same question sets answered by the hosted model the live site uses, run once with
+`openaid_api.cli eval-assistant` and stored in `data/eval/results/<run>/`. Each run costs
+free-tier quota, so this script reads the stored output instead of running them again.
+
+| Run | Questions | Right outcome | Recall@5 (answerable) | Abstention (unanswerable) |
+|---|---|---|---|---|
+| `groq-gpt-oss-120b`: live model, before model-written search words (D-033) | 108 | 98 of 108 | 0.898 | 31 of 31 |
+| `groq-gpt-oss-120b-search-words`: live model with model-written search words (D-045) | 108 | 105 of 108 | 0.973 | 31 of 31 |
+
+## Directory search (real dataset)
 
 | Set | Split | Queries | Recall@10 | Zero-result rate | Precision@5 (lower bound) |
 |---|---|---|---|---|---|
