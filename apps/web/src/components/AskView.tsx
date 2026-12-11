@@ -71,6 +71,14 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
             id={`${id}-q`}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter sends; Shift+Enter adds a line. Never while an input method (Chinese,
+              // Japanese, Korean) is still composing, where Enter confirms the characters.
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
             maxLength={300}
             rows={4}
             placeholder={a.placeholder}
