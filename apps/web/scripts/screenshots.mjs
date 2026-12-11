@@ -30,10 +30,17 @@ await shot("listing");
 
 // Ask: quoted, cited answers from published listings only.
 await page.goto(`${base}/en/ask`);
+// Enter sends the question (D-051). Shot from the top, without the focus ring the answer gets.
+await page.setViewportSize({ width: 1280, height: 1000 });
 await page.getByLabel("Your question").fill("I need help with my green card application in Kane County");
-await page.getByRole("button", { name: "Ask", exact: true }).click();
-await page.getByRole("region", { name: /What the listings say/i }).waitFor();
+await page.getByLabel("Your question").press("Enter");
+await page.getByRole("region", { name: /What the listings say/i }).waitFor({ timeout: 60000 });
+await page.evaluate(() => {
+  document.activeElement?.blur();
+  window.scrollTo(0, 0);
+});
 await shot("ask");
+await page.setViewportSize({ width: 1280, height: 860 });
 
 // Arabic, right to left: an Arabic word finds English listings through the vocabulary table.
 await page.goto(`${base}/ar`);
