@@ -2722,7 +2722,10 @@
       "synonyms": "food pantry groceries delivery comida despensa",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-kane",
+        "IL-will"
+      ],
       "languages": [],
       "locations": [],
       "sources": [
@@ -2740,6 +2743,11 @@
           "source": "nifb-mpe",
           "excerpt": "Please contact 630-443-6914",
           "supports": "phone"
+        },
+        {
+          "source": "nifb-mpe",
+          "excerpt": "We currently offer delivery in Kane County, Will County, and Lake County.",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-10-01T18:41:26Z",
@@ -2768,7 +2776,9 @@
       "synonyms": "food pantry comida despensa DuPage",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-dupage"
+      ],
       "languages": [],
       "locations": [
         {
@@ -2805,6 +2815,11 @@
           "source": "prc-food",
           "excerpt": "Wheaton (211 S. Naperville Rd., Wheaton): click here.",
           "supports": "location"
+        },
+        {
+          "source": "prc-food",
+          "excerpt": "create a future of hope and opportunity for the residents of DuPage County, Illinois",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-10-01T18:41:30Z",
@@ -4812,7 +4827,9 @@
       "synonyms": "shelter homeless refugio albergue Joliet",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-will"
+      ],
       "languages": [],
       "locations": [
         {
@@ -4840,6 +4857,11 @@
           "source": "msm-contact",
           "excerpt": "350 East Washington Street",
           "supports": "location"
+        },
+        {
+          "source": "msm-shelter",
+          "excerpt": "Priority is given to Will/Grundy/Kendall county residents",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-10-01T19:00:11Z",
@@ -4998,7 +5020,9 @@
       "synonyms": "crisis mental health suicide crisis line salud mental Elgin",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-kane"
+      ],
       "languages": [],
       "locations": [],
       "sources": [
@@ -5016,6 +5040,11 @@
           "source": "ecker-programs",
           "excerpt": "Services are available to all, regardless of ability to pay. Insurance is accepted but not required for most services.",
           "supports": "eligibility"
+        },
+        {
+          "source": "ecker-mobile",
+          "excerpt": "Serving Kane County and surrounding communities",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-10-01T19:03:17Z",
@@ -5427,7 +5456,9 @@
       "synonyms": "citizenship ciudadanía civics English",
       "publication_state": "published",
       "review_state": "source_checked",
-      "areas": [],
+      "areas": [
+        "IL-dupage"
+      ],
       "languages": [],
       "locations": [],
       "sources": [
@@ -5445,6 +5476,11 @@
           "source": "cod-adulted",
           "excerpt": "Free, high-quality instruction and materials",
           "supports": "fee"
+        },
+        {
+          "source": "cod-adulted",
+          "excerpt": "ELA classes are offered near you in over 30 locations throughout DuPage County.",
+          "supports": "coverage"
         }
       ],
       "source_retrieved_at": "2026-09-29T19:23:47Z",

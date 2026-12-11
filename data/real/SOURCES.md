@@ -4,6 +4,8 @@
 
 Services per category (a service can be in more than one): legal 19, health 21, housing 17, benefits 17, English and citizenship classes 16, food 14, domestic violence help 10, jobs 9.
 
+39 of the 101 services state a service area (D-048); the rest are shown only when "include unknown" is ticked.
+
 Every field shown to users is backed by a verbatim excerpt from the provider's own public page (272 excerpts).
 
 ## How records were made
