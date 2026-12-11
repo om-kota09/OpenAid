@@ -33,6 +33,7 @@ free-tier quota, so this script reads the stored output instead of running them 
 |---|---|---|---|---|
 | `groq-gpt-oss-120b`: live model, before model-written search words (D-033) | 108 | 98 of 108 | 0.898 | 31 of 31 |
 | `groq-gpt-oss-120b-search-words`: live model with model-written search words (D-045) | 108 | 105 of 108 | 0.973 | 31 of 31 |
+| `groq-gpt-oss-120b-eligibility`: plus the rule for questions about qualifying (D-054) | 108 | 107 of 108 | 0.986 | 31 of 31 |
 
 ## Directory search (real dataset)
 

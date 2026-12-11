@@ -1,0 +1,895 @@
+{
+  "set": "assistant_v1",
+  "version": 1,
+  "human_review": "not reviewed",
+  "provider": "groq:openai/gpt-oss-120b",
+  "tokens_used": null,
+  "splits": [
+    "dev",
+    "heldout"
+  ],
+  "dev": {
+    "queries": 20,
+    "recall_at_5": 1.0,
+    "recall_queries": 16,
+    "outcome_accuracy": 1.0,
+    "abstention_accuracy": 1.0,
+    "abstention_queries": 4,
+    "citations": 29,
+    "citation_validity": 1.0,
+    "forbidden_leaks": 0,
+    "latency_ms_p50": 866.7,
+    "latency_ms_p95": 1255.7
+  },
+  "heldout": {
+    "queries": 20,
+    "recall_at_5": 1.0,
+    "recall_queries": 16,
+    "outcome_accuracy": 1.0,
+    "abstention_accuracy": 1.0,
+    "abstention_queries": 4,
+    "citations": 32,
+    "citation_validity": 1.0,
+    "forbidden_leaks": 0,
+    "latency_ms_p50": 918.8,
+    "latency_ms_p95": 1252.4
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 2402.403600004618,
+      "retrieved": [
+        "lantern-english-classes",
+        "brightwater-esl",
+        "oakgrove-conversation-circles",
+        "juniper-adult-english",
+        "skyline-online-english"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q02",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 979.7906000021612,
+      "retrieved": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services",
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q03",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1104.525000002468,
+      "retrieved": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services",
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q04",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1255.6553000031272,
+      "retrieved": [
+        "juniper-adult-english",
+        "skyline-online-english",
+        "prairie-statewide-legal-hotline",
+        "compass-asylum-information",
+        "willow-immigration-services"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q05",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 793.2330000039656,
+      "retrieved": [
+        "cedar-employment-coaching",
+        "openpath-resume-lab"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q06",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 950.8564999996452,
+      "retrieved": [
+        "meadow-coverage-enrollment",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q07",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 739.3745000008494,
+      "retrieved": [
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic",
+        "keystone-job-readiness",
+        "compass-asylum-information",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q08",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 816.0330000100657,
+      "retrieved": [
+        "harbor-citizenship-workshops",
+        "juniper-adult-english",
+        "meadow-coverage-enrollment"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q09",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1155.662500008475,
+      "retrieved": [
+        "openpath-resume-lab",
+        "keystone-job-readiness",
+        "skyline-online-english",
+        "prairie-statewide-legal-hotline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q10",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 852.4619000090752,
+      "retrieved": [
+        "compass-asylum-information",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q11",
+      "split": "dev",
+      "outcome": "needs_clarification",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 0.5607000057352707,
+      "retrieved": [],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q12",
+      "split": "dev",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 541.8331999971997,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q13",
+      "split": "dev",
+      "outcome": "needs_clarification",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 0.32469999860040843,
+      "retrieved": [],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q14",
+      "split": "dev",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 654.7284999978729,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q15",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 809.1391000052681,
+      "retrieved": [
+        "brightwater-esl",
+        "skyline-online-english",
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q16",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 872.9976000031456,
+      "retrieved": [
+        "lakeshore-workers-rights-clinic",
+        "keystone-job-readiness",
+        "cedar-employment-coaching",
+        "summit-career-services",
+        "ironworks-workforce"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q17",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 1058.8837999966927,
+      "retrieved": [
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "no_eligibility_determination",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q18",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 866.653299992322,
+      "retrieved": [
+        "foxriver-family-clinic",
+        "northside-health-navigation",
+        "meadow-coverage-enrollment",
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q19",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 856.4255000092089,
+      "retrieved": [
+        "oakgrove-conversation-circles",
+        "skyline-online-english",
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q20",
+      "split": "dev",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1206.409899998107,
+      "retrieved": [
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "skyline-online-english",
+        "brightwater-esl",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q21",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 806.962000002386,
+      "retrieved": [
+        "northside-health-navigation",
+        "beacon-coverage-helpline",
+        "prairie-statewide-legal-hotline",
+        "lakeshore-workers-rights-clinic",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q22",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 894.2340000066906,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q23",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1092.2245000110706,
+      "retrieved": [
+        "northside-health-navigation",
+        "meadow-coverage-enrollment",
+        "beacon-coverage-helpline",
+        "foxriver-family-clinic",
+        "stonebridge-health-access"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "stale_source",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q24",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 593.483999997261,
+      "retrieved": [
+        "ironworks-workforce",
+        "openpath-resume-lab"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q25",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1133.9776999957394,
+      "retrieved": [
+        "brightwater-esl",
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "oakgrove-conversation-circles",
+        "skyline-online-english"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q26",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1457.6123000006191,
+      "retrieved": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "lakeshore-workers-rights-clinic",
+        "willow-immigration-services",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "no_eligibility_determination",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q27",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 764.2093000031309,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services",
+        "compass-asylum-information",
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q28",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 994.542200001888,
+      "retrieved": [
+        "ironworks-workforce",
+        "summit-career-services",
+        "keystone-job-readiness",
+        "cedar-employment-coaching",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q29",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 1233.601699990686,
+      "retrieved": [
+        "skyline-online-english",
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "brightwater-esl",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q30",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1250.4593000048772,
+      "retrieved": [
+        "lakeshore-workers-rights-clinic",
+        "riverbend-know-your-rights",
+        "keystone-job-readiness"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q31",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1175.4677999997512,
+      "retrieved": [
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "brightwater-esl",
+        "skyline-online-english",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q32",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 1039.227100001881,
+      "retrieved": [
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "stale_source",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q33",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 597.7933999965899,
+      "retrieved": [
+        "summit-career-services"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q34",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 712.5131000066176,
+      "retrieved": [
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "no_eligibility_determination",
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q35",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 2,
+      "valid_citations": 2,
+      "leaks": 0,
+      "latency_ms": 918.8350000040373,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "riverbend-immigration-consultations",
+        "riverbend-know-your-rights",
+        "compass-asylum-information",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q36",
+      "split": "heldout",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 1252.3646999907214,
+      "retrieved": [
+        "harbor-citizenship-workshops",
+        "juniper-adult-english"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q37",
+      "split": "heldout",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 573.4995999955572,
+      "retrieved": [
+        "meadow-coverage-enrollment"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q38",
+      "split": "heldout",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 745.2043000084814,
+      "retrieved": [
+        "prairie-statewide-legal-hotline",
+        "lakeshore-workers-rights-clinic",
+        "willow-immigration-services",
+        "riverbend-immigration-consultations",
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q39",
+      "split": "heldout",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 705.0213000038639,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "q40",
+      "split": "heldout",
+      "outcome": "needs_clarification",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 0.4326999915065244,
+      "retrieved": [],
+      "limitations": [
+        "demo_data"
+      ]
+    }
+  ]
+}

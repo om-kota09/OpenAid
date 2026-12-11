@@ -133,6 +133,8 @@ SYSTEM_PROMPT = "\n".join(
         '- If no passage answers the question, use "insufficient_evidence" with no sections.',
         "- If the person asks whether they qualify, say what the passages say and add",
         '  "no_eligibility_determination" to "limitations". Never decide eligibility.',
+        "  A passage about a service that gives information or help on that very matter",
+        "  answers such a question: say what the service offers, so they can ask it.",
         "- If you answer in a language other than English and the quotes are English, add",
         '  "provider_text_in_english" to "limitations".',
     ]
