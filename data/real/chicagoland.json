@@ -294,7 +294,7 @@
       "key": "mujeres-contact",
       "url": "https://mujereslatinasenaccion.org/contact/",
       "publisher": "Mujeres Latinas en Acción",
-      "retrieved_at": "2026-10-01T18:43:30Z"
+      "retrieved_at": "2026-12-11T06:26:32Z"
     },
     {
       "key": "apna-services",
@@ -2986,7 +2986,7 @@
       "fee_details": null,
       "eligibility": null,
       "what_to_bring": null,
-      "phone": "773-890-8620",
+      "phone": "773-890-7676",
       "email": null,
       "url": "https://mujereslatinasenaccion.org/programs/",
       "synonyms": "violencia doméstica abuso domestic violence Latina",
@@ -3006,15 +3006,6 @@
           "hours": null,
           "latitude": 41.85311,
           "longitude": -87.67896
-        },
-        {
-          "label": "Brighton Park office",
-          "address": "4700 S. California",
-          "city": "Chicago",
-          "county_code": null,
-          "hours": null,
-          "latitude": 41.80784,
-          "longitude": -87.69427
         },
         {
           "label": "West Suburban office",
@@ -3039,12 +3030,17 @@
         },
         {
           "source": "mujeres-contact",
-          "excerpt": "773-890-8620",
-          "supports": "phone"
+          "excerpt": "Pilsen HQ\n2124 W. 21st Place\nChicago, IL 60608\n773-890-7676",
+          "supports": "phone, locations"
+        },
+        {
+          "source": "mujeres-contact",
+          "excerpt": "West Suburban Office\n7222 W. Cermak Road. 509\nNorth Riverside, IL 60546",
+          "supports": "locations"
         }
       ],
       "source_retrieved_at": "2026-10-01T18:42:06Z",
-      "source_checked_at": "2026-10-01T18:43:30Z"
+      "source_checked_at": "2026-12-11T06:26:32Z"
     },
     {
       "external_id": "real-apna-ghar-crisis-line-and-shelter",

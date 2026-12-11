@@ -28,7 +28,7 @@ Only publicly posted service information was used: names, eligibility, fees, con
 
 ## Update schedule
 
-Re-check every 90 days, and whenever a correction report arrives for a record:
+A GitHub Actions job (`.github/workflows/sources.yml`, D-050) runs the live check every Monday and fails when an excerpt or phone number no longer appears on its page; pages it cannot reach are listed but do not fail it. Re-quote any listing it flags, and re-check by hand whenever a correction report arrives for a record:
 
 ```bash
 python scripts/check_sources.py data/real/chicagoland.json            # live check, prints any drift
