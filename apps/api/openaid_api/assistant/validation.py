@@ -88,13 +88,14 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
     by_id = {p.id: p for p in passages}
     services = {p.service_slug for p in passages}
     problems: list[str] = []
+    unquoted: list[int] = []
     for i, section in enumerate(answer.sections):
         unknown = [sid for sid in section.source_ids if sid not in by_id]
         if unknown:
             problems.append(f"sections.{i}: source IDs not in the retrieved allowlist")
             continue
         if not any(_norm(section.quote) in _norm(by_id[sid].text) for sid in section.source_ids):
-            problems.append(f"sections.{i}: quote not found in the cited sources")
+            unquoted.append(i)
         for field_name in ("text", "quote"):
             if _LINK_OR_MARKUP.search(getattr(section, field_name)):
                 problems.append(f"sections.{i}.{field_name}: links or markup are not allowed")
@@ -103,6 +104,14 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
             problems.append(f"next_steps.{i}: resource not among the retrieved services")
     if answer.clarifying_question and _LINK_OR_MARKUP.search(answer.clarifying_question):
         problems.append("clarifying_question: links or markup are not allowed")
+    if unquoted:
+        # A section whose quote is not in its sources is dropped, not shown (D-055). The rest of
+        # the answer stands only if at least one verified section is left.
+        kept = [s for i, s in enumerate(answer.sections) if i not in unquoted]
+        if kept:
+            answer = answer.model_copy(update={"sections": kept})
+        else:
+            problems += [f"sections.{i}: quote not found in the cited sources" for i in unquoted]
     if answer.outcome == "answered" and not answer.sections:
         problems.append("outcome answered needs at least one section")
     return (None, problems) if problems else (answer, [])

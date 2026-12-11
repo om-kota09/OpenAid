@@ -348,6 +348,27 @@ def test_shortened_quote_is_still_rejected(db):
     assert answer is None and any("quote not found" in e for e in errors)
 
 
+def test_a_section_with_an_unverified_quote_is_dropped_and_the_rest_kept():
+    # D-055: what the live model sent for "do I qualify for asylum?" (2026-12-11): one exact
+    # quote and one shortened with "...". Only the exact one may be shown.
+    from openaid_api.assistant.retrieval import Passage
+
+    a_text = "Open to people facing removal."
+    b_text = "You may be eligible if you live here."
+    a = Passage("c1", 1, 1, "help-a", "A", "eligibility", "en", a_text, 1.0)
+    b = Passage("c2", 2, 1, "help-b", "B", "eligibility", "en", b_text, 1.0)
+    raw = _answer(
+        [a, b],
+        sections=[
+            {"text": "x", "quote": "Open to people facing removal.", "source_ids": ["c1"]},
+            {"text": "y", "quote": "You may be eligible if ... here.", "source_ids": ["c2"]},
+        ],
+    )
+    answer, errors = validate(raw, [a, b])
+    assert errors == [] and answer is not None
+    assert [s.source_ids for s in answer.sections] == [["c1"]]
+
+
 def test_links_markup_and_foreign_resources_are_rejected(db):
     passages = retrieve(db, "English classes", DEMO, None)
     p = passages[0]
