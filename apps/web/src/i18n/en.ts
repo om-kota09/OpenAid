@@ -373,8 +373,7 @@ export const en = {
       budget_exhausted: "The daily limit for answers has been reached.",
       answer_not_verified: "",
       no_matching_services: "",
-      quotes_only:
-        "The AI answer service was busy, so this answer is made of quotes from the closest listings.",
+      quotes_only: "The AI answer service was busy, so this answer is made of quotes from the closest listings.",
       search_reworded:
         "No listing used your exact words, so OpenAid searched with related words. Check that these services fit your situation.",
       outside_launch_region:

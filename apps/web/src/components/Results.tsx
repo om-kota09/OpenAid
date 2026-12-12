@@ -548,7 +548,12 @@ function TopicChips({
     <fieldset className="min-w-0">
       <legend className="sr-only">{legend}</legend>
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
-        <button type="button" aria-pressed={selected.length === 0} onClick={onClear} className={`${chip} ${selected.length === 0 ? on : off}`}>
+        <button
+          type="button"
+          aria-pressed={selected.length === 0}
+          onClick={onClear}
+          className={`${chip} ${selected.length === 0 ? on : off}`}
+        >
           {allLabel}
         </button>
         {options.map(([value, label]) => {

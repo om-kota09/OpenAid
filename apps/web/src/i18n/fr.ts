@@ -32,7 +32,8 @@ export const fr: Dictionary = {
     headline: "Trouvez de l'aide près de chez vous. Sachez quoi faire ensuite.",
     sub: "Aide juridique, orientation en santé, emploi et cours d'anglais dans la région de Chicago.",
     privacyPoint: "Aucun compte nécessaire, et nous ne demandons jamais votre statut d'immigration.",
-    searchHint: "Les deux champs sont facultatifs. N'indiquez pas de renseignements personnels. Nous n'utilisons pas votre position exacte.",
+    searchHint:
+      "Les deux champs sont facultatifs. N'indiquez pas de renseignements personnels. Nous n'utilisons pas votre position exacte.",
     needLabel: "De quelle aide avez-vous besoin ?",
     needPlaceholder: "Avocat, repas, loyer",
     areaLabel: "Ville ou comté",

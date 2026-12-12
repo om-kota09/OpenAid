@@ -74,10 +74,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <ul className="grid gap-4 md:grid-cols-2">
             {otherWays.map(({ href, title, body, Icon }) => (
               <li key={href}>
-                <Link
-                  href={href}
-                  className="card card-link group flex h-full items-start gap-4 p-6"
-                >
+                <Link href={href} className="card card-link group flex h-full items-start gap-4 p-6">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-strong">
                     <Icon className="size-5" />
                   </span>
@@ -94,7 +91,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </ul>
         </section>
 
-        <section aria-labelledby="coverage" className="grid gap-6 border-t border-line pt-14 md:grid-cols-[1fr_1.6fr] md:gap-12">
+        <section
+          aria-labelledby="coverage"
+          className="grid gap-6 border-t border-line pt-14 md:grid-cols-[1fr_1.6fr] md:gap-12"
+        >
           <h2 id="coverage" className="text-2xl font-bold sm:text-[1.75rem]">
             {t.home.coverageHeading}
           </h2>

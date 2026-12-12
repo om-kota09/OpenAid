@@ -123,10 +123,7 @@ export default async function LocaleLayout({
               <p className="max-w-md">{t.common.footer}</p>
               {!previewLocales.includes(locale) && t.common.translationNote && <p>{t.common.translationNote}</p>}
             </div>
-            <nav
-              aria-label={info.links.label}
-              className="flex flex-wrap content-start gap-x-6 md:justify-end"
-            >
+            <nav aria-label={info.links.label} className="flex flex-wrap content-start gap-x-6 md:justify-end">
               {(["about", "privacy", "terms"] as const).map((k) => (
                 <Link
                   key={k}
