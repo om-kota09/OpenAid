@@ -23,6 +23,7 @@ from sqlalchemy import select
 
 from ..models import Service, ServiceChunk
 from ..schemas import AskRequest
+from . import budget
 from .service import AskContext, ask
 
 
@@ -34,6 +35,15 @@ def _percentile(values: list[float], pct: float) -> float:
     return ordered[index]
 
 
+FALLBACK_CODES = {
+    "quotes_only",
+    "budget_exhausted",
+    "provider_timeout",
+    "provider_rate_limited",
+    "provider_unavailable",
+}
+
+
 def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
     spec = json.loads(path.read_text(encoding="utf-8"))
     forbidden = set(spec.get("forbidden", []))
@@ -42,6 +52,7 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
         if i and pause:
             time.sleep(pause)  # stay under a provider's per-minute limit
         ctx: AskContext = ctx_factory(q["locale"])
+        refused_before = budget.refusals
         started = time.perf_counter()
         r = ask(ctx, AskRequest(question=q["question"], locale=q["locale"], area=q["area"]))
         elapsed = (time.perf_counter() - started) * 1000
@@ -80,6 +91,10 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
                 "latency_ms": elapsed,
                 "retrieved": retrieved,
                 "limitations": r.limitations,
+                # The model did not handle this question as asked: its budget was spent or it
+                # failed, and the answer (or "no match") came from a fallback.
+                "fallback": budget.refusals > refused_before
+                or bool(FALLBACK_CODES & set(r.limitations)),
             }
         )
 
@@ -109,6 +124,7 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
             if cites
             else None,
             "forbidden_leaks": sum(row["leaks"] for row in split_rows),
+            "fallbacks": sum(row["fallback"] for row in split_rows),
             "latency_ms_p50": round(_percentile(latencies, 50), 1),
             "latency_ms_p95": round(_percentile(latencies, 95), 1),
         }

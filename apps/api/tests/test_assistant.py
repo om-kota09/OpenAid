@@ -699,3 +699,62 @@ def test_bills_still_count_next_to_a_word_a_listing_shares(db):
     r = _ask(db, "help paying medical bills")
     assert r.outcome == "answered"
     assert "northside-health-navigation" in {res.slug for res in r.resources}
+
+
+def test_evaluation_marks_questions_a_spent_budget_answered(
+    db, provider_name, monkeypatch, tmp_path
+):
+    """D-059: a run that hits the daily cap must not pass for a measurement of the model."""
+    from openaid_api.assistant.evaluate import run
+
+    spec = tmp_path / "set.json"
+    spec.write_text(
+        json.dumps(
+            {
+                "name": "t",
+                "version": 1,
+                "human_review": False,
+                "queries": [
+                    # Matched: the answer call is refused and the listings are quoted.
+                    {
+                        "id": "a",
+                        "split": "s",
+                        "locale": "en",
+                        "question": "English classes",
+                        "area": None,
+                        "outcomes": ["answered"],
+                        "relevant": [],
+                    },
+                    # Unmatched: the search-word call is refused, which leaves no trace in
+                    # the response itself.
+                    {
+                        "id": "b",
+                        "split": "s",
+                        "locale": "en",
+                        "question": "help paying my electricity bill",
+                        "area": None,
+                        "outcomes": ["insufficient_evidence"],
+                        "relevant": [],
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    settings = get_settings()
+    monkeypatch.setattr(settings, "assistant_daily_call_limit", 0)
+    provider = ScriptedProvider(
+        ["unused"], billable=True, name=provider_name, searches=['{"search": "x"}']
+    )
+    results = run(
+        lambda locale: AskContext(db, get_engine(), settings, provider, locale=locale), spec
+    )
+    assert [row["fallback"] for row in results["rows"]] == [True, True]
+    assert results["s"]["fallbacks"] == 2
+    assert not provider.requests and not provider.search_questions
+
+    local = run(
+        lambda locale: AskContext(db, get_engine(), settings, ExtractiveProvider(), locale=locale),
+        spec,
+    )
+    assert local["s"]["fallbacks"] == 0

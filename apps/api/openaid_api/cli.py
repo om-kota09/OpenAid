@@ -102,8 +102,16 @@ def main(argv: list[str] | None = None) -> int:
             print(split, json.dumps(results[split]))
         for row in results["rows"]:
             flag = "" if row["outcome_ok"] and row["recall"] in (None, 1.0) else "  <--"
+            if row["fallback"]:
+                flag += "  (fallback)"
             print(
                 f"  {row['id']} {row['split']:8} {row['outcome']:22} recall={row['recall']}{flag}"
+            )
+        fallbacks = sum(row["fallback"] for row in results["rows"])
+        if fallbacks:
+            print(
+                f"WARNING: the model did not handle {fallbacks} of {len(results['rows'])} "
+                "questions (spent budget or provider failure); this run does not measure it."
             )
         return 0
 

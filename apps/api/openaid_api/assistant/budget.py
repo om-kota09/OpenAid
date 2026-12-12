@@ -25,6 +25,11 @@ _SETTLE = text(
 )
 
 
+# Reservations refused in this process, so an evaluation can tell an answer the model wrote
+# from one that a spent budget turned into a fallback (D-059).
+refusals = 0
+
+
 def today() -> date:
     return datetime.now(UTC).date()
 
@@ -50,6 +55,9 @@ def reserve(
                 "max_tokens": max_tokens,
             },
         ).first()
+    if row is None:
+        global refusals
+        refusals += 1
     return row is not None
 
 
