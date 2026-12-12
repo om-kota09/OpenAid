@@ -98,6 +98,7 @@ LIVE_RUNS = {
     "groq-gpt-oss-120b-search-words": "live model with model-written search words (D-045)",
     "groq-gpt-oss-120b-eligibility": "plus the rule for questions about qualifying (D-054)",
     "groq-gpt-oss-120b-keep-verified": "plus dropping only unverified sections (D-055)",
+    "groq-gpt-oss-120b-who-it-serves": "plus answering from who a service says it serves (D-056)",
 }
 
 

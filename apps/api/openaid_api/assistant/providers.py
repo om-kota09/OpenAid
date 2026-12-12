@@ -135,6 +135,9 @@ SYSTEM_PROMPT = "\n".join(
         '  "no_eligibility_determination" to "limitations". Never decide eligibility.',
         "  A passage about a service that gives information or help on that very matter",
         "  answers such a question: say what the service offers, so they can ask it.",
+        "  A passage that says who a service is for (for example, people facing removal)",
+        '  also answers it: quote that passage and say who the service says it serves, so',
+        "  they can contact it. Do not say whether this person fits that description.",
         "- If you answer in a language other than English and the quotes are English, add",
         '  "provider_text_in_english" to "limitations".',
     ]
