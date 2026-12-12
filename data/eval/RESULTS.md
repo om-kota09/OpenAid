@@ -15,7 +15,7 @@ of unanswerable questions that correctly got no answer.
 | assistant_v1 | heldout | 20 | 1.000 (16) | 0.900 | 0.500 (4) |
 | assistant_v2_heldout | heldout2 | 20 | 1.000 (11) | 0.950 | 0.889 (9) |
 | assistant_v3_multilingual | multilingual | 14 | 1.000 (11) | 1.000 | 1.000 (3) |
-| assistant_v4_paraphrase_dev | dev4 | 12 | 0.438 (8) | 0.417 | 0.500 (4) |
+| assistant_v4_paraphrase_dev | dev4 | 12 | 0.438 (8) | 0.500 | 0.500 (4) |
 | assistant_v4_paraphrase_heldout | heldout4 | 22 | 0.778 (15) | 0.864 | 1.000 (7) |
 
 Recall@5 over all 77 answerable questions: **0.898**. Held-out splits only (42 questions): **0.921**.

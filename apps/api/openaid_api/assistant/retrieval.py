@@ -190,7 +190,19 @@ def retrieve(
         )
         for sid in in_category:
             coverage[sid].add(-1)
-    relevant = [sid for sid in per_service if len(coverage[sid]) >= needed]
+    # Words that describe help without naming a kind of it ("free", "bill", "evening") are
+    # not evidence on their own: every fee line says "Cost ...", so "electricity bill" matched
+    # every listing through "bill". When the question also names something, a service must
+    # match at least one of those words or the category the question names (D-058).
+    modifiers = {
+        i for i, word in enumerate(typed_words) if (c := concept_for(word)) and c.category is None
+    }
+    names_something = len(modifiers) < len(typed_words)
+    relevant = [
+        sid
+        for sid in per_service
+        if len(coverage[sid]) >= needed and (not names_something or coverage[sid] - modifiers)
+    ]
     # Words that name a kind of help ("immigration", "lawyer", "eviction") come first: a
     # service whose own text mentions more of them outranks one that only shares their broad
     # category, and among those, one in the category the question names comes first.

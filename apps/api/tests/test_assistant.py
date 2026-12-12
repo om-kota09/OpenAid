@@ -685,3 +685,17 @@ def test_unknown_arabic_words_abstain_instead_of_guessing(db):
 def test_arabic_county_name_in_a_question_filters_by_county(db):
     r = _ask(db, "أبحث عن عمل في مقاطعة كين", locale="ar")
     assert r.area is not None and r.area.counties == ["IL-kane"]
+
+
+def test_a_word_like_bill_alone_does_not_match_every_fee_line(db):
+    # Every fee line says "Cost ...", and "bill" searches for cost: without D-058 this asked
+    # which kind of help instead of saying no listing is about electricity.
+    r = _ask(db, "help paying my electricity bill")
+    assert r.outcome == "insufficient_evidence"
+    assert not r.sections
+
+
+def test_bills_still_count_next_to_a_word_a_listing_shares(db):
+    r = _ask(db, "help paying medical bills")
+    assert r.outcome == "answered"
+    assert "northside-health-navigation" in {res.slug for res in r.resources}
