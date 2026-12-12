@@ -32,7 +32,13 @@ from ..schemas import (
     Clarification,
 )
 from . import budget
-from .providers import AnswerProvider, ExtractiveProvider, ProviderError, ProviderRequest
+from .providers import (
+    AnswerProvider,
+    ExtractiveProvider,
+    ProviderError,
+    ProviderRequest,
+    SearchWordsProvider,
+)
 from .retrieval import Passage, retrieve
 from .text import (
     content_tokens,
@@ -215,7 +221,7 @@ def parse_search_words(raw: str) -> str | None:
 
 def _search_words(ctx: AskContext, question: str) -> str | None:
     provider = ctx.provider
-    if provider is None or not hasattr(provider, "search_words"):
+    if not isinstance(provider, SearchWordsProvider):
         return None
     estimate = provider.estimate_search_tokens(question)
     if provider.billable and not budget.reserve(

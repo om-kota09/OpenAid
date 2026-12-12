@@ -12,7 +12,7 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 import httpx
 
@@ -55,6 +55,15 @@ class AnswerProvider(Protocol):
     def generate(self, request: ProviderRequest) -> tuple[str, int]:
         """Return (raw JSON text, tokens actually used)."""
         ...
+
+
+@runtime_checkable
+class SearchWordsProvider(Protocol):
+    """A provider that can also suggest search words when no listing matched (D-045)."""
+
+    def estimate_search_tokens(self, question: str) -> int: ...
+
+    def search_words(self, question: str) -> tuple[str, int]: ...
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
