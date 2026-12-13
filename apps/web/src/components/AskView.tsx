@@ -28,6 +28,8 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
   const [tooShort, setTooShort] = useState(false);
   const { state, run } = useLatestRequest<AskResponse>();
   const resultRef = useRef<HTMLDivElement>(null);
+  // The question last sent: picking an area re-asks it, even if the box was edited since.
+  const askedRef = useRef("");
 
   function submit(q = question, county = area) {
     if (q.trim().length < 3) {
@@ -35,6 +37,7 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
       return;
     }
     setTooShort(false);
+    askedRef.current = q.trim();
     run((signal) => api.ask({ question: q.trim(), locale, area: county || null }, signal));
   }
 
@@ -179,7 +182,7 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
             locale={locale}
             onArea={(county) => {
               setArea(county);
-              submit(question, county);
+              submit(askedRef.current, county);
             }}
           />
         )}
@@ -351,38 +354,41 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
       >
         {section.quote}
       </blockquote>
-      {section.citations.map((c) => (
-        <figcaption
-          key={c.source_id}
-          className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-sm text-ink-muted"
-        >
-          <span>
-            <bdi lang="en" dir="auto">
-              {a.from(c.service_name, c.organization)}
-            </bdi>
-            {" · "}
-            {a.sections[c.section]}
-            {" · "}
-            {c.checked_at ? a.checked(formatDate(c.checked_at, locale)) : a.notChecked}
-          </span>
-          <Link
-            href={`/${locale}/resources/${c.service_slug}`}
-            className="font-medium text-primary-strong underline underline-offset-4"
+      {/* A figure takes one caption, so every citation shares it. */}
+      <figcaption className="grid gap-3">
+        {section.citations.map((c) => (
+          <div
+            key={c.source_id}
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3 text-sm text-ink-muted"
           >
-            {a.viewService}
-          </Link>
-          {c.source_url && /^https:\/\//.test(c.source_url) && (
-            <a
-              href={c.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <span>
+              <bdi lang="en" dir="auto">
+                {a.from(c.service_name, c.organization)}
+              </bdi>
+              {" · "}
+              {a.sections[c.section]}
+              {" · "}
+              {c.checked_at ? a.checked(formatDate(c.checked_at, locale)) : a.notChecked}
+            </span>
+            <Link
+              href={`/${locale}/resources/${c.service_slug}`}
               className="font-medium text-primary-strong underline underline-offset-4"
             >
-              {a.openSource}
-            </a>
-          )}
-        </figcaption>
-      ))}
+              {a.viewService}
+            </Link>
+            {c.source_url && /^https:\/\//.test(c.source_url) && (
+              <a
+                href={c.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary-strong underline underline-offset-4"
+              >
+                {a.openSource}
+              </a>
+            )}
+          </div>
+        ))}
+      </figcaption>
     </figure>
   );
 }
