@@ -99,6 +99,7 @@ LIVE_RUNS = {
     "groq-gpt-oss-120b-eligibility": "plus the rule for questions about qualifying (D-054)",
     "groq-gpt-oss-120b-keep-verified": "plus dropping only unverified sections (D-055)",
     "groq-gpt-oss-120b-who-it-serves": "plus answering from who a service says it serves (D-056)",
+    "groq-gpt-oss-120b-modifier-words": "plus not matching on words like \"bill\" alone (D-058)",
 }
 
 

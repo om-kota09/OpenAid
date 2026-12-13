@@ -1,0 +1,339 @@
+{
+  "set": "assistant_v3_multilingual",
+  "version": 1,
+  "human_review": "not reviewed; the French and Arabic wording needs a fluent reviewer",
+  "provider": "groq:openai/gpt-oss-120b",
+  "tokens_used": null,
+  "splits": [
+    "multilingual"
+  ],
+  "multilingual": {
+    "queries": 14,
+    "recall_at_5": 1.0,
+    "recall_queries": 11,
+    "outcome_accuracy": 1.0,
+    "abstention_accuracy": 1.0,
+    "abstention_queries": 3,
+    "citations": 29,
+    "citation_validity": 1.0,
+    "forbidden_leaks": 0,
+    "latency_ms_p50": 776.8,
+    "latency_ms_p95": 1197.9
+  },
+  "rows": [
+    {
+      "id": "m01",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 1687.8066999925068,
+      "retrieved": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services",
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m02",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1197.8950999910012,
+      "retrieved": [
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "skyline-online-english",
+        "brightwater-esl",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m03",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 776.8437999911839,
+      "retrieved": [
+        "northside-health-navigation",
+        "meadow-coverage-enrollment",
+        "foxriver-family-clinic",
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m04",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1051.9531999889296,
+      "retrieved": [
+        "keystone-job-readiness",
+        "cedar-employment-coaching",
+        "summit-career-services",
+        "lakeshore-workers-rights-clinic",
+        "ironworks-workforce"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m05",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 658.4886999917217,
+      "retrieved": [
+        "compass-asylum-information"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m06",
+      "split": "multilingual",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 297.11369999859016,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m07",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 1032.8434999973979,
+      "retrieved": [
+        "riverbend-immigration-consultations",
+        "prairie-statewide-legal-hotline",
+        "willow-immigration-services",
+        "riverbend-know-your-rights",
+        "lakeshore-workers-rights-clinic"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m08",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1170.630099994014,
+      "retrieved": [
+        "lantern-english-classes",
+        "juniper-adult-english",
+        "brightwater-esl",
+        "skyline-online-english",
+        "oakgrove-conversation-circles"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m09",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 418.0793999985326,
+      "retrieved": [
+        "northside-health-navigation",
+        "meadow-coverage-enrollment",
+        "foxriver-family-clinic",
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m10",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 3,
+      "valid_citations": 3,
+      "leaks": 0,
+      "latency_ms": 904.3282000056934,
+      "retrieved": [
+        "meadow-coverage-enrollment",
+        "northside-health-navigation",
+        "beacon-coverage-helpline",
+        "stonebridge-health-access",
+        "foxriver-family-clinic"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m11",
+      "split": "multilingual",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 387.7347999950871,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m12",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 1,
+      "valid_citations": 1,
+      "leaks": 0,
+      "latency_ms": 654.8198999953456,
+      "retrieved": [
+        "northside-health-navigation",
+        "foxriver-family-clinic",
+        "meadow-coverage-enrollment",
+        "stonebridge-health-access",
+        "beacon-coverage-helpline"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m13",
+      "split": "multilingual",
+      "outcome": "answered",
+      "outcome_ok": true,
+      "recall": 1.0,
+      "abstained": false,
+      "unanswerable": false,
+      "citations": 4,
+      "valid_citations": 4,
+      "leaks": 0,
+      "latency_ms": 1074.1030000062892,
+      "retrieved": [
+        "keystone-job-readiness",
+        "cedar-employment-coaching",
+        "lakeshore-workers-rights-clinic",
+        "summit-career-services",
+        "ironworks-workforce"
+      ],
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ]
+    },
+    {
+      "id": "m14",
+      "split": "multilingual",
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "recall": null,
+      "abstained": true,
+      "unanswerable": true,
+      "citations": 0,
+      "valid_citations": 0,
+      "leaks": 0,
+      "latency_ms": 488.56439998780843,
+      "retrieved": [],
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Evaluation results
 
-Produced by `scripts/run_benchmarks.py` on 2026-12-11. Per-query output is in
+Produced by `scripts/run_benchmarks.py` on 2026-12-12. Per-query output is in
 `data/eval/results/latest/`. The query sets were written by hand for this project and have not
 been reviewed by an outside person.
 
@@ -36,6 +36,7 @@ free-tier quota, so this script reads the stored output instead of running them 
 | `groq-gpt-oss-120b-eligibility`: plus the rule for questions about qualifying (D-054) | 108 | 107 of 108 | 0.986 | 31 of 31 |
 | `groq-gpt-oss-120b-keep-verified`: plus dropping only unverified sections (D-055) | 108 | 107 of 108 | 0.986 | 31 of 31 |
 | `groq-gpt-oss-120b-who-it-serves`: plus answering from who a service says it serves (D-056) | 108 | 106 of 108 | 0.973 | 31 of 31 |
+| `groq-gpt-oss-120b-modifier-words`: plus not matching on words like "bill" alone (D-058) | 108 | 108 of 108 | 0.986 | 31 of 31 |
 
 ## Directory search (real dataset)
 
