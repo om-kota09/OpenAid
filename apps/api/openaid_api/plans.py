@@ -10,10 +10,10 @@ client, so a plan only ever shows provider text plus the member's own custom ste
 """
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
@@ -98,15 +98,19 @@ class ItemUpdate(BaseModel):
     position: int | None = Field(default=None, ge=0, le=MAX_ITEMS)
 
 
+# Spaces are stripped before the length check, so a blank step is refused rather than saved.
+StepText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
 class StepIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    text: str = Field(min_length=1, max_length=500)
+    text: StepText
 
 
 class StepUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     done: bool | None = None
-    text: str | None = Field(default=None, min_length=1, max_length=500)
+    text: StepText | None = None
 
 
 # --- helpers ------------------------------------------------------------------------------

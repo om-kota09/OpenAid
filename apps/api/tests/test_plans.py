@@ -217,3 +217,16 @@ def test_deleting_data_keeps_a_staff_role(client, db, make_token):
         select(AppProfile).where(AppProfile.auth_subject == "editor-z")
     ).scalar_one()
     assert profile.role == "editor"
+
+
+def test_a_step_of_only_spaces_is_rejected(client, make_token):
+    h = _h(make_token)
+    client.put(f"/v1/me/plan/items/{SLUG}", headers=h)
+    r = client.post(f"/v1/me/plan/items/{SLUG}/steps", headers=h, json={"text": "   "})
+    assert r.status_code == 422
+    r = client.post(f"/v1/me/plan/items/{SLUG}/steps", headers=h, json={"text": " Bring ID "})
+    item = next(i for i in r.json()["items"] if i["slug"] == SLUG)
+    custom = next(s for s in item["steps"] if s["kind"] == "custom")
+    assert custom["text"] == "Bring ID"
+    r = client.patch(f"/v1/me/plan/steps/{custom['id']}", headers=h, json={"text": "  "})
+    assert r.status_code == 422
