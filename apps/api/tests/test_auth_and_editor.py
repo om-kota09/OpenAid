@@ -1,5 +1,6 @@
 import time
 
+import pytest
 from sqlalchemy import select
 
 from openaid_api.models import AdminAuditEvent, AppProfile, ReviewEvent, Service
@@ -156,6 +157,21 @@ def test_invalid_edit_is_rejected(client, db, make_token):
             "expected_version": svc.version,
             "changes": {"areas": ["Kane"], "fee_status": "cheap"},
         },
+        headers=_auth(make_token("editor-1")),
+    )
+    assert r.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["name", "description", "categories", "delivery_modes", "fee_status", "areas", "languages"],
+)
+def test_clearing_a_required_field_is_rejected(client, db, make_token, field):
+    _make_editor(db)
+    svc = _service(db, "cedar-employment-coaching")
+    r = client.patch(
+        f"/v1/admin/services/{svc.id}",
+        json={"expected_version": svc.version, "changes": {field: None}},
         headers=_auth(make_token("editor-1")),
     )
     assert r.status_code == 422

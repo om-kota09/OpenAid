@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session, selectinload
 
@@ -66,6 +66,22 @@ class ServiceChanges(BaseModel):
         default=None, max_length=50
     )
     languages: list[LanguageCode] | None = Field(default=None, max_length=30)
+
+    # None means "not changed" for these; an explicit null would empty a column every listing
+    # needs (and used to fail as a 500), so it is refused like any other invalid value.
+    @model_validator(mode="after")
+    def _required_fields_stay_set(self) -> "ServiceChanges":
+        cleared = sorted(
+            f for f in self.model_fields_set & REQUIRED_FIELDS if getattr(self, f) is None
+        )
+        if cleared:
+            raise ValueError(f"cannot be cleared: {', '.join(cleared)}")
+        return self
+
+
+REQUIRED_FIELDS = frozenset(
+    {"name", "description", "categories", "delivery_modes", "fee_status", "areas", "languages"}
+)
 
 
 class EditRequest(BaseModel):
