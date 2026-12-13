@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Category = Literal[
     "legal", "health", "employment", "language_learning", "housing", "food", "benefits", "safety"
@@ -158,7 +158,8 @@ class CorrectionIn(BaseModel):
     field: Literal[
         "phone", "hours", "address", "fees", "languages", "eligibility", "closed", "other"
     ]
-    message: str = Field(min_length=5, max_length=2000)
+    # Stripped before the length check, so a report of only spaces never reaches the queue.
+    message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=2000)]
 
 
 class CorrectionOut(BaseModel):

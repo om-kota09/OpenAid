@@ -269,3 +269,8 @@ def test_corrections_flow(client, db, make_token):
 
 def test_accounts_capability_reflects_backend_config(client):
     assert client.get("/v1/capabilities").json()["accounts"] is True
+
+
+def test_a_blank_correction_is_rejected(client):
+    url = "/v1/resources/lantern-english-classes/corrections"
+    assert client.post(url, json={"field": "hours", "message": "        "}).status_code == 422
