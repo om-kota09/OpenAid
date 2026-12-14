@@ -91,4 +91,4 @@ python scripts/run_benchmarks.py <url of an empty database>   # evaluation sets,
 
 The Spanish, French and Arabic text is an unreviewed draft. The real dataset has not been reviewed by a person, and providers' terms of use haven't been checked, so it isn't ready to point real people at yet. Known gaps are listed in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-Security reports: see [SECURITY.md](SECURITY.md). No license has been chosen yet, so all rights are reserved.
+Security reports: see [SECURITY.md](SECURITY.md). Released under the [MIT License](LICENSE).
