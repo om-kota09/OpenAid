@@ -117,7 +117,7 @@ LANGUAGE_NAMES = {"en": "English", "es": "Spanish", "fr": "French", "ar": "Arabi
 # Free tiers budget tokens per minute (Groq: 8,000), counting the prompt and the requested
 # output, so passages are trimmed and the output allowance is kept small.
 PASSAGE_CHARS = 700
-MAX_OUTPUT_TOKENS = 700
+MAX_OUTPUT_TOKENS = 900
 
 SYSTEM_PROMPT = "\n".join(
     [
@@ -125,12 +125,18 @@ SYSTEM_PROMPT = "\n".join(
         "You may use ONLY the numbered passages you are given. Reply with one JSON object",
         "and nothing else, in exactly this shape:",
         '{"outcome": "answered" | "needs_clarification" | "insufficient_evidence",',
+        ' "summary": "..." | null,',
         ' "sections": [{"text": "...", "quote": "...", "source_ids": ["c1"]}],',
         ' "next_steps": [{"resource_id": "<service slug>",',
         '                 "action": "contact" | "visit" | "call" | "read"}],',
         ' "limitations": [],',
         ' "clarifying_question": null}',
         "Rules:",
+        '- "summary" answers the question directly in 2 to 4 plain sentences in {language},',
+        "  the way a helpful person would: which services can help and what they offer.",
+        "  Use only facts from the passages you cite in sections. Copy any phone number,",
+        "  price, time or age exactly as the passage has it, and do not count services.",
+        '  Use null when the outcome is not "answered".',
         '- "quote" is copied exactly, word for word, from ONE passage you cite.',
         "  Never change or translate it.",
         '- "text" is one or two plain sentences in {language} saying what the quote means',

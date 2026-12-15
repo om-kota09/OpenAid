@@ -189,8 +189,13 @@ def _response(
     ordered = list(dict.fromkeys(limits))
     if ctx.locale == "en":
         ordered = [code for code in ordered if code != "provider_text_in_english"]
+    summary = answer.summary if answer is not None and outcome == "answered" else None
+    # Sections dropped while resolving (a service withdrawn meanwhile) take the summary along.
+    if summary and len(sections) < len(answer.sections if answer else []):
+        summary = None
     return AskResponse(
         outcome=outcome,  # type: ignore[arg-type]
+        summary=summary,
         sections=sections,
         next_steps=steps,
         resources=_resources(passages, services),

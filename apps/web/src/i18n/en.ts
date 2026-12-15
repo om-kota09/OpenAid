@@ -331,6 +331,8 @@ export const en = {
       "Help applying for health coverage",
       "Help finding a job in Kane County",
     ],
+    summaryHeading: "Answer",
+    summaryNote: "Written by AI from the listings below, which it may have misread. Check details with the provider.",
     answerHeading: "What the listings say",
     answerNote: "Each quote is copied from a listing. Check details with the provider before you go.",
     from: (service: string, org: string) => `From ${service}, ${org}`,

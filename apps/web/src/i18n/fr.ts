@@ -350,6 +350,9 @@ export const fr: Dictionary = {
       "Aide pour une assurance santé",
       "Trouver un emploi dans le comté de Kane",
     ],
+    summaryHeading: "Réponse",
+    summaryNote:
+      "Rédigée par une IA à partir des services ci-dessous, qu'elle a pu mal lire. Vérifiez les détails auprès du prestataire.",
     answerHeading: "Ce que disent les services",
     answerNote:
       "Chaque citation est copiée d'un service publié. Vérifiez les détails auprès du prestataire avant de vous déplacer.",

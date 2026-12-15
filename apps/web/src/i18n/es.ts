@@ -342,6 +342,9 @@ export const es: Dictionary = {
       "Ayuda con seguro médico",
       "Trabajo en el condado de Kane",
     ],
+    summaryHeading: "Respuesta",
+    summaryNote:
+      "Escrita por IA a partir de los servicios de abajo, que pudo haber leído mal. Confirme los detalles con el proveedor.",
     answerHeading: "Lo que dicen los servicios",
     answerNote: "Cada cita está copiada de un servicio publicado. Confirme los detalles con el proveedor antes de ir.",
     from: (service: string, org: string) => `De ${service}, ${org}`,

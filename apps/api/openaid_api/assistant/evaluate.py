@@ -91,6 +91,9 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
                 "latency_ms": elapsed,
                 "retrieved": retrieved,
                 "limitations": r.limitations,
+                # The model's own short answer (D-060), stored so a person can read it: the
+                # validator only checks its numbers and links, not what it says.
+                "summary": r.summary,
                 # The model did not handle this question as asked: its budget was spent or it
                 # failed, and the answer (or "no match") came from a fallback.
                 "fallback": budget.refusals > refused_before
@@ -125,6 +128,7 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
             else None,
             "forbidden_leaks": sum(row["leaks"] for row in split_rows),
             "fallbacks": sum(row["fallback"] for row in split_rows),
+            "summaries": sum(row["summary"] is not None for row in split_rows),
             "latency_ms_p50": round(_percentile(latencies, 50), 1),
             "latency_ms_p95": round(_percentile(latencies, 95), 1),
         }

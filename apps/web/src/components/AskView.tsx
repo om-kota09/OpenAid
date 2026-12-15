@@ -207,6 +207,18 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
 
   return (
     <>
+      {data.outcome === "answered" && data.summary && (
+        <section aria-labelledby="ask-summary" className="card grid gap-3 p-5 shadow-[var(--shadow-raised)]">
+          <h2 id="ask-summary" className="text-xl font-semibold">
+            {a.summaryHeading}
+          </h2>
+          <p dir="auto" className="text-[1.05rem] leading-relaxed">
+            {data.summary}
+          </p>
+          <p className="text-sm text-ink-muted">{a.summaryNote}</p>
+        </section>
+      )}
+
       {data.outcome === "answered" && (
         <section aria-labelledby="ask-answer" className="grid gap-4">
           <div className="grid gap-1">
@@ -347,6 +359,11 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
   const first = section.citations[0];
   return (
     <figure className="card grid gap-3 p-5">
+      {section.text.trim() !== section.quote.trim() && (
+        <p dir="auto" className="font-medium">
+          {section.text}
+        </p>
+      )}
       <blockquote
         lang={first?.text_locale ?? "en"}
         dir="auto"

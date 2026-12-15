@@ -82,4 +82,43 @@ describe("AskView", () => {
     expect(figure.textContent).toContain("Service a");
     expect(figure.textContent).toContain("Service b");
   });
+
+  it("shows the written answer first, then each listing with what it means and its quote", async () => {
+    vi.spyOn(api, "ask").mockResolvedValue(
+      response({
+        outcome: "answered",
+        summary: "Service a teaches English on Mondays.",
+        sections: [{ quote: "Open Mondays.", text: "Classes meet on Mondays.", citations: [citation("a")] }],
+      }),
+    );
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "english classes" } });
+    fireEvent.submit(box.closest("form")!);
+
+    const summary = await screen.findByText("Service a teaches English on Mondays.");
+    const sources = screen.getByRole("heading", { name: "What the listings say" });
+    expect(summary.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(/Written by AI/)).toBeTruthy();
+    const figure = container.querySelector("figure")!;
+    expect(figure.textContent).toContain("Classes meet on Mondays.");
+    expect(figure.querySelector("blockquote")!.textContent).toBe("Open Mondays.");
+  });
+
+  it("without a written answer shows only the quotes", async () => {
+    vi.spyOn(api, "ask").mockResolvedValue(
+      response({
+        outcome: "answered",
+        sections: [{ quote: "Open Mondays.", text: "Open Mondays.", citations: [citation("a")] }],
+      }),
+    );
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "english classes" } });
+    fireEvent.submit(box.closest("form")!);
+
+    await screen.findByText("Open Mondays.");
+    expect(screen.queryByRole("heading", { name: "Answer" })).toBeNull();
+    expect(container.querySelector("figure")!.querySelectorAll("p")).toHaveLength(0);
+  });
 });

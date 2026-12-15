@@ -758,3 +758,59 @@ def test_evaluation_marks_questions_a_spent_budget_answered(
         spec,
     )
     assert local["s"]["fallbacks"] == 0
+
+
+# --- D-060: the model's own short answer above the quotes ---------------------------------
+
+
+def _summary_case(summary: str):
+    from openaid_api.assistant.retrieval import Passage
+
+    listing = "Free English classes on Tuesdays at 6 pm. Call (312) 555-0115 to sign up."
+    p = Passage("c1", 1, 1, "example-esl", "Example", "description", "en", listing, 1.0)
+    raw = _answer(
+        [p],
+        summary=summary,
+        sections=[{"text": "x", "quote": listing[:41], "source_ids": ["c1"]}],
+    )
+    return validate(raw, [p])
+
+
+def test_a_summary_with_facts_from_the_cited_listing_is_kept():
+    answer, errors = _summary_case(
+        "Example offers free English classes on Tuesdays at 6 pm. Call (312) 555-0115."
+    )
+    assert errors == [] and answer is not None and answer.summary is not None
+
+
+@pytest.mark.parametrize(
+    "summary",
+    [
+        "Example offers free English classes. Call (312) 555-0199 to sign up.",  # wrong number
+        "Classes cost $40 and start at 6 pm.",  # a price no listing gives
+        "See https://example.org for details.",  # a link
+        "Example offers <b>free</b> classes.",  # markup
+    ],
+)
+def test_a_summary_that_cannot_be_checked_is_dropped_and_the_quotes_stay(summary):
+    answer, errors = _summary_case(summary)
+    assert errors == [] and answer is not None
+    assert answer.summary is None and len(answer.sections) == 1
+
+
+def test_the_summary_reaches_the_response_only_with_an_answer(db):
+    said = "Lantern offers English classes."
+    r = _ask(
+        db, "English classes", ScriptedProvider([lambda req: _answer(req.passages, summary=said)])
+    )
+    assert r.outcome == "answered" and r.summary == said
+    declined = json.dumps(
+        {"outcome": "insufficient_evidence", "summary": said, "sections": [], "next_steps": []}
+    )
+    r = _ask(db, "English classes", ScriptedProvider([declined]))
+    assert r.outcome == "insufficient_evidence" and r.summary is None
+
+
+def test_the_local_provider_writes_no_summary(db):
+    r = _ask(db, "Where can I find free English classes?")
+    assert r.outcome == "answered" and r.summary is None

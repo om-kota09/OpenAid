@@ -49,12 +49,15 @@ class DraftStep(BaseModel):
 class DraftAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     outcome: Outcome
+    # A short answer in the model's own words, shown above the quoted sections (D-060).
+    summary: str | None = Field(default=None, max_length=900)
     sections: list[DraftSection] = Field(default_factory=list, max_length=4)
     next_steps: list[DraftStep] = Field(default_factory=list, max_length=5)
     limitations: list[LimitationCode] = Field(default_factory=list, max_length=6)
     clarifying_question: str | None = Field(default=None, max_length=300)
 
 
+_DIGITS = re.compile(r"\d+")
 _LINK_OR_MARKUP = re.compile(r"(https?://|www\.|<[a-z/!]|\]\(|javascript:)", re.IGNORECASE)
 _SPACE = re.compile(r"\s+")
 
@@ -114,4 +117,26 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
             problems += [f"sections.{i}: quote not found in the cited sources" for i in unquoted]
     if answer.outcome == "answered" and not answer.sections:
         problems.append("outcome answered needs at least one section")
-    return (None, problems) if problems else (answer, [])
+    if problems:
+        return None, problems
+    if answer.summary is not None and not _summary_holds(answer, by_id):
+        answer = answer.model_copy(update={"summary": None})
+    return answer, []
+
+
+def _summary_holds(answer: DraftAnswer, by_id: dict[str, Passage]) -> bool:
+    """Keep the model's own summary only where it can be checked at all (D-060).
+
+    Free prose can't be matched word for word, so the summary is held to what can be checked:
+    it belongs to an answer with verified sections, has no links or markup, and every number
+    in it (a phone number, a price, an hour, an age) appears in a passage those sections cite.
+    A summary that fails is dropped; the quoted sections still stand.
+    """
+    summary = (answer.summary or "").strip()
+    if answer.outcome != "answered" or not answer.sections or not summary:
+        return False
+    if _LINK_OR_MARKUP.search(summary):
+        return False
+    cited = " ".join(by_id[sid].text for s in answer.sections for sid in s.source_ids)
+    cited_numbers = set(_DIGITS.findall(cited))
+    return all(number in cited_numbers for number in _DIGITS.findall(summary))

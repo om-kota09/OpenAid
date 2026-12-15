@@ -681,6 +681,8 @@ export interface components {
             resources: components["schemas"]["AnswerResource"][];
             /** Sections */
             sections: components["schemas"]["AnswerSection"][];
+            /** Summary */
+            summary?: string | null;
         };
         /**
          * AuthInfo

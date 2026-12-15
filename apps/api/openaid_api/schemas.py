@@ -257,6 +257,9 @@ class Clarification(BaseModel):
 
 class AskResponse(BaseModel):
     outcome: AskOutcome
+    # The model's short answer in its own words, checked as far as free prose can be (D-060).
+    # Only with an answered outcome and a live model; the quoted sections back it up.
+    summary: str | None = None
     sections: list[AnswerSection]
     next_steps: list[AnswerStep]
     # Retrieved services, shown whenever no verified answer is available.
