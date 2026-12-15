@@ -814,3 +814,31 @@ def test_the_summary_reaches_the_response_only_with_an_answer(db):
 def test_the_local_provider_writes_no_summary(db):
     r = _ask(db, "Where can I find free English classes?")
     assert r.outcome == "answered" and r.summary is None
+
+
+def test_eval_output_is_written_as_utf8_whatever_the_system_encoding(db, monkeypatch, tmp_path):
+    # D-060 rows carry the model's summary; on Windows the default encoding (cp1252) could not
+    # write a non-breaking hyphen or Arabic text, and the run's file came out empty (2026-12-15).
+    from openaid_api import cli
+    from openaid_api.assistant import evaluate
+
+    said = "Erie House‑ESL: صفوف مجانية"
+    fake = {
+        "splits": ["dev"],
+        "dev": {"queries": 1},
+        "rows": [
+            {
+                "id": "q1",
+                "split": "dev",
+                "outcome": "answered",
+                "outcome_ok": True,
+                "recall": 1.0,
+                "fallback": False,
+                "summary": said,
+            }
+        ],
+    }
+    monkeypatch.setattr(evaluate, "run", lambda *a, **k: fake)
+    out = tmp_path / "out.json"
+    assert cli.main(["eval-assistant", str(tmp_path / "spec.json"), "--out", str(out)]) == 0
+    assert json.loads(out.read_bytes().decode("utf-8"))["rows"][0]["summary"] == said

@@ -97,7 +97,9 @@ def main(argv: list[str] | None = None) -> int:
             )
             session.rollback()
         if args.out:
-            args.out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+            args.out.write_text(
+                json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         for split in results["splits"]:
             print(split, json.dumps(results[split]))
         for row in results["rows"]:
