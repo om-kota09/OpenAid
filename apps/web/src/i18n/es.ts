@@ -16,6 +16,8 @@ export const es: Dictionary = {
       label: "Principal",
     },
     language: "Idioma",
+    projectNotice:
+      "OpenAid es un proyecto personal, no un proveedor de servicios. Ninguna persona ha revisado aún los listados: confirme los datos con el proveedor antes de ir.",
     demoBanner:
       "Modo de demostración. Todas las organizaciones y datos de contacto son ficticios. No los use para buscar ayuda.",
     footer: "OpenAid le ayuda a encontrar servicios. No ofrece asesoría legal ni médica y no decide si usted califica.",

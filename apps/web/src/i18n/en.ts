@@ -14,6 +14,8 @@ export const en = {
       label: "Main",
     },
     language: "Language",
+    projectNotice:
+      "OpenAid is a personal project, not a service provider. A person has not reviewed the listings yet, so confirm details with the provider before you go.",
     demoBanner:
       "Demo mode. Every organization and contact detail shown is fictional sample data. Do not use it to seek help.",
     footer:

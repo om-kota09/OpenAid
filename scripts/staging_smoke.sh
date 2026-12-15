@@ -36,6 +36,7 @@ if [ "$MODE" = demo ]; then
   grep -q "Demo mode" <<<"$home" && echo "ok   demo banner shown" || { echo "FAIL demo banner missing"; fail=1; }
 else
   grep -q "Demo mode" <<<"$home" && { echo "FAIL demo banner shown in $MODE mode"; fail=1; } || echo "ok   no demo banner"
+  grep -q "OpenAid is a personal project" <<<"$home" && echo "ok   project notice shown" || { echo "FAIL project notice missing"; fail=1; }
 fi
 
 headers="$(curl -s -D - -o /dev/null "${auth[@]}" "$URL/en" | tr -d '\r')"

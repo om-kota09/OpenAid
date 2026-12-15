@@ -73,19 +73,18 @@ export default async function LocaleLayout({
         >
           {t.common.skip}
         </a>
-        {demo && (
-          <div
-            role="note"
-            className="border-b border-[#e8d3a3] bg-caution-soft px-4 py-2 text-sm font-medium text-caution"
-          >
-            <div className="mx-auto flex max-w-6xl items-start gap-2">
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 size-4 shrink-0" fill="currentColor">
-                <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4a1 1 0 0 1 1 1v3.5a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1Zm0 8.25a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" />
-              </svg>
-              <span>{t.common.demoBanner}</span>
-            </div>
+        {/* Demo data, or the real dataset of a personal project: either way, say so on every page. */}
+        <div
+          role="note"
+          className="border-b border-[#e8d3a3] bg-caution-soft px-4 py-2 text-sm font-medium text-caution"
+        >
+          <div className="mx-auto flex max-w-6xl items-start gap-2">
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 size-4 shrink-0" fill="currentColor">
+              <path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4a1 1 0 0 1 1 1v3.5a1 1 0 1 1-2 0V7a1 1 0 0 1 1-1Zm0 8.25a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" />
+            </svg>
+            <span>{demo ? t.common.demoBanner : t.common.projectNotice}</span>
           </div>
-        )}
+        </div>
         <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
           <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 px-4 py-2 md:grid-cols-[auto_1fr_auto] md:gap-x-6">
             <Link
