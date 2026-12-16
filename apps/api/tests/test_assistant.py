@@ -790,6 +790,9 @@ def test_a_summary_with_facts_from_the_cited_listing_is_kept():
         "Classes cost $40 and start at 6 pm.",  # a price no listing gives
         "See https://example.org for details.",  # a link
         "Example offers <b>free</b> classes.",  # markup
+        "Write to classes@example.org to sign up.",  # an email address
+        "Sign up at example.org before Tuesday.",  # a web address without https://
+        "Example offers free classes. " * 40,  # longer than the summary limit
     ],
 )
 def test_a_summary_that_cannot_be_checked_is_dropped_and_the_quotes_stay(summary):
@@ -842,3 +845,86 @@ def test_eval_output_is_written_as_utf8_whatever_the_system_encoding(db, monkeyp
     out = tmp_path / "out.json"
     assert cli.main(["eval-assistant", str(tmp_path / "spec.json"), "--out", str(out)]) == 0
     assert json.loads(out.read_bytes().decode("utf-8"))["rows"][0]["summary"] == said
+
+
+def _two_listings(summary, *, second_quote: str):
+    from openaid_api.assistant.retrieval import Passage
+
+    esl = "Free English classes on Tuesdays at 6 pm."
+    legal = "Access to Justice consultations cost $40.00; some processes are free."
+    a = Passage("c1", 1, 1, "example-esl", "Example ESL Program", "description", "en", esl, 1.0)
+    b = Passage("c2", 2, 2, "centro-legal", "Centro Legal Consultations", "fees", "en", legal, 0.9)
+    raw = _answer(
+        [a, b],
+        summary=summary,
+        sections=[
+            {"text": "Free English classes.", "quote": esl, "source_ids": ["c1"]},
+            {"text": "Legal consultations.", "quote": second_quote, "source_ids": ["c2"]},
+        ],
+    )
+    return validate(raw, [a, b])
+
+
+def test_a_dropped_misquoted_section_takes_the_summary_with_it():
+    # Review of D-060: the summary could praise a service whose listing D-055 had removed.
+    answer, errors = _two_listings(
+        "Example offers free classes, and Centro Legal Consultations gives free advice.",
+        second_quote="Access to Justice consultations ... are free.",
+    )
+    assert errors == [] and answer is not None
+    assert [s.source_ids for s in answer.sections] == [["c1"]]
+    assert answer.summary is None
+
+
+def test_a_summary_naming_a_retrieved_service_it_does_not_cite_is_dropped():
+    from openaid_api.assistant.retrieval import Passage
+
+    esl = "Free English classes on Tuesdays at 6 pm."
+    a = Passage("c1", 1, 1, "example-esl", "Example ESL Program", "description", "en", esl, 1.0)
+    b = Passage(
+        "c2", 2, 2, "centro-legal", "Centro Legal Consultations", "fees", "en", "Fees vary.", 0.9
+    )
+    raw = _answer(
+        [a, b],
+        summary="Try Example ESL Program, or Centro Legal Consultations for free advice.",
+        sections=[{"text": "Free English classes.", "quote": esl, "source_ids": ["c1"]}],
+    )
+    answer, errors = validate(raw, [a, b])
+    assert errors == [] and answer is not None and answer.summary is None
+    assert len(answer.sections) == 1
+
+
+@pytest.mark.parametrize("value", [["one", "two"], 42, {"text": "x"}])
+def test_a_malformed_summary_is_dropped_not_the_answer(value):
+    answer, errors = _summary_case(value)
+    assert errors == [] and answer is not None and answer.summary is None
+    assert len(answer.sections) == 1
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Classes are free. Call (312) 555-0199.",  # a number the listing does not give
+        "Sign up at example.org.",  # an address
+    ],
+)
+def test_a_section_sentence_that_fails_the_checks_falls_back_to_the_quote(sentence):
+    from openaid_api.assistant.retrieval import Passage
+
+    listing = "Free English classes on Tuesdays at 6 pm. Call (312) 555-0115 to sign up."
+    p = Passage("c1", 1, 1, "example-esl", "Example", "description", "en", listing, 1.0)
+    raw = _answer([p], sections=[{"text": sentence, "quote": listing[:41], "source_ids": ["c1"]}])
+    answer, errors = validate(raw, [p])
+    assert errors == [] and answer is not None
+    assert answer.sections[0].text == answer.sections[0].quote
+
+
+def test_a_section_sentence_with_the_listings_own_numbers_is_kept():
+    from openaid_api.assistant.retrieval import Passage
+
+    listing = "Free English classes on Tuesdays at 6 pm. Call (312) 555-0115 to sign up."
+    p = Passage("c1", 1, 1, "example-esl", "Example", "description", "en", listing, 1.0)
+    said = "Free classes on Tuesdays at 6 pm; call (312) 555-0115."
+    raw = _answer([p], sections=[{"text": said, "quote": listing[:41], "source_ids": ["c1"]}])
+    answer, _ = validate(raw, [p])
+    assert answer is not None and answer.sections[0].text == said

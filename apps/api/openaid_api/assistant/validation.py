@@ -9,7 +9,7 @@ import json
 import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from .retrieval import Passage
 
@@ -50,16 +50,27 @@ class DraftAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     outcome: Outcome
     # A short answer in the model's own words, shown above the quoted sections (D-060).
-    summary: str | None = Field(default=None, max_length=900)
+    summary: str | None = None
     sections: list[DraftSection] = Field(default_factory=list, max_length=4)
     next_steps: list[DraftStep] = Field(default_factory=list, max_length=5)
     limitations: list[LimitationCode] = Field(default_factory=list, max_length=6)
     clarifying_question: str | None = Field(default=None, max_length=300)
 
+    @field_validator("summary", mode="before")
+    @classmethod
+    def _summary_is_optional(cls, value: object) -> object:
+        # A malformed summary is dropped later, not a reason to reject the checked quotes.
+        return value if value is None or isinstance(value, str) else None
+
 
 _DIGITS = re.compile(r"\d+")
 _LINK_OR_MARKUP = re.compile(r"(https?://|www\.|<[a-z/!]|\]\(|javascript:)", re.IGNORECASE)
 _SPACE = re.compile(r"\s+")
+# Addresses written without a scheme: an email, or a name ending in a common web suffix.
+_BARE_ADDRESS = re.compile(
+    r"[\w.+-]+@[\w-]+\.[\w.-]+|\b[\w-]+\.(?:com|org|net|gov|edu|us|info|io)\b", re.IGNORECASE
+)
+SUMMARY_MAX = 900
 
 
 # Models often type a typographic dash, curly quote or no-break space where the listing has the
@@ -112,7 +123,9 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
         # the answer stands only if at least one verified section is left.
         kept = [s for i, s in enumerate(answer.sections) if i not in unquoted]
         if kept:
-            answer = answer.model_copy(update={"sections": kept})
+            # The summary may describe a dropped section's service, whose listing is no longer
+            # on the page, so it goes too.
+            answer = answer.model_copy(update={"sections": kept, "summary": None})
         else:
             problems += [f"sections.{i}: quote not found in the cited sources" for i in unquoted]
     if answer.outcome == "answered" and not answer.sections:
@@ -121,7 +134,24 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
         return None, problems
     if answer.summary is not None and not _summary_holds(answer, by_id):
         answer = answer.model_copy(update={"summary": None})
-    return answer, []
+    # The model's sentence about each listing is shown beside its quote: held to the same
+    # number and address checks as the summary, against that section's own sources. A sentence
+    # that fails is replaced by the quote, which the page then shows alone.
+    sections = [
+        s
+        if _prose_holds(s.text, " ".join(by_id[sid].text for sid in s.source_ids))
+        else s.model_copy(update={"text": s.quote})
+        for s in answer.sections
+    ]
+    return answer.model_copy(update={"sections": sections}), []
+
+
+def _prose_holds(text: str, sources: str) -> bool:
+    """No address of any kind, and every number appears as a whole number in the sources."""
+    if _LINK_OR_MARKUP.search(text) or _BARE_ADDRESS.search(text):
+        return False
+    source_numbers = set(_DIGITS.findall(sources))
+    return all(number in source_numbers for number in _DIGITS.findall(text))
 
 
 def _summary_holds(answer: DraftAnswer, by_id: dict[str, Passage]) -> bool:
@@ -133,10 +163,21 @@ def _summary_holds(answer: DraftAnswer, by_id: dict[str, Passage]) -> bool:
     A summary that fails is dropped; the quoted sections still stand.
     """
     summary = (answer.summary or "").strip()
-    if answer.outcome != "answered" or not answer.sections or not summary:
+    if (
+        answer.outcome != "answered"
+        or not answer.sections
+        or not summary
+        or len(summary) > SUMMARY_MAX
+    ):
         return False
-    if _LINK_OR_MARKUP.search(summary):
-        return False
-    cited = " ".join(by_id[sid].text for s in answer.sections for sid in s.source_ids)
-    cited_numbers = set(_DIGITS.findall(cited))
-    return all(number in cited_numbers for number in _DIGITS.findall(summary))
+    cited_ids = {sid for s in answer.sections for sid in s.source_ids}
+    # Naming a retrieved service the answer does not cite would put a claim on the page with
+    # no listing under it.
+    said = _norm(summary)
+    for p in by_id.values():
+        if p.id not in cited_ids and not any(
+            by_id[c].service_slug == p.service_slug for c in cited_ids
+        ):
+            if len(p.service_name) >= 8 and _norm(p.service_name) in said:
+                return False
+    return _prose_holds(summary, " ".join(by_id[sid].text for sid in cited_ids))
