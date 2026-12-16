@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AddToPlan } from "@/components/AddToPlan";
+import { ShareListing } from "@/components/ShareListing";
 import { CorrectionForm } from "@/components/CorrectionForm";
 import { FeeBadge } from "@/components/labels";
 import { ArrowIcon, CategoryIcon } from "@/components/Icons";
@@ -82,6 +83,10 @@ export default async function ResourcePage({ params }: { params: Params }) {
         </p>
       )}
       <AddToPlan resource={r} locale={locale} />
+      <ShareListing
+        title={r.name}
+        labels={{ share: t.detail.share, copied: t.detail.shareCopied, copyFailed: t.detail.shareFailed }}
+      />
       <p className="text-sm text-ink-muted">{t.detail.notAdvice}</p>
     </section>
   );
