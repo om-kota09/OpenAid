@@ -1,0 +1,455 @@
+{
+  "run": "groq-gpt-oss-120b-summary, targeted check",
+  "date": "2026-12-15",
+  "model": "openai/gpt-oss-120b on Groq, reasoning effort low, demo dataset",
+  "why_targeted": "A full run of the 108 questions needs about 118 model calls and the provider now allows 100 a day for this key, shared with the live site. The first full run of this code lost four of five sets to a file-encoding bug (fixed in 00780f3) and the fifth to the daily limit, so it was discarded.",
+  "questions": "The 11 unanswerable questions that the D-058 run's model declined itself (the risk: a summary prompt could push the model to answer instead), plus 7 answerable ones: q01, q05, h01 and p01 in English, m01 French, m07 Arabic, m12 Spanish. 15 seconds between questions.",
+  "result": {
+    "right_outcome": "18 of 18",
+    "unanswerable_declined": "11 of 11",
+    "outcomes_changed_from_d058_run": 0,
+    "fallback": "2 (m01, m07: quotes_only); see reasked",
+    "summaries_kept": "5 of 7 answered"
+  },
+  "reasked": [
+    {
+      "id": "m01",
+      "outcome": "answered",
+      "summary_kept": true,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "completion_tokens": 479,
+      "reasoning_tokens": 72
+    },
+    {
+      "id": "m07",
+      "outcome": "answered",
+      "summary_kept": true,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "completion_tokens": 452,
+      "reasoning_tokens": 56
+    }
+  ],
+  "reasked_note": "Asked again alone, 30 seconds apart, both answered with a kept summary, ending normally at under 500 of the 900 output tokens, so the cap did not cut them off. The first failures were most likely the provider's 8,000 tokens-per-minute limit (a 429), which the fallback code does not record.",
+  "rows": [
+    {
+      "set": "assistant_v1",
+      "id": "q01",
+      "locale": "en",
+      "question": "Where can I find free English classes?",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": "You can take free English classes at Lantern English Classes, Brightwater ESL, and Oakgrove Conversation Circles. Lantern offers beginner to advanced adult classes with evening options, Brightwater provides one‑on‑one tutoring in reading and conversation, and Oakgrove runs weekly informal conversation practice groups, all at no cost.",
+      "sections": [
+        {
+          "slug": "lantern-english-classes",
+          "text": "Lantern English Classes offers beginner to advanced adult English classes with evening options and is free.",
+          "quote": "English classes for adults. Beginner to advanced English classes with evening options."
+        },
+        {
+          "slug": "brightwater-esl",
+          "text": "Brightwater ESL provides free one‑on‑one tutoring in English reading and conversation.",
+          "quote": "One-on-one tutoring in English reading and conversation."
+        },
+        {
+          "slug": "oakgrove-conversation-circles",
+          "text": "Oakgrove Conversation Circles runs free weekly informal conversation practice groups.",
+          "quote": "Weekly informal conversation practice groups."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v1",
+      "id": "q05",
+      "locale": "en",
+      "question": "help finding a job in Kane County",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": "Cedar Employment Coaching offers employment coaching and referrals to local employers for job seekers in Kane County. They can help you find a job by providing guidance and connecting you with employers.",
+      "sections": [
+        {
+          "slug": "cedar-employment-coaching",
+          "text": "The service provides coaching and referrals to local employers for people looking for work.",
+          "quote": "Employment coaching. Coaching and referrals to local employers for job seekers."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v1",
+      "id": "q36",
+      "locale": "en",
+      "question": "tax preparation help",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v1",
+      "id": "q37",
+      "locale": "en",
+      "question": "housing assistance",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v2_heldout",
+      "id": "h01",
+      "locale": "en",
+      "question": "Where can I get a free consultation with an immigration attorney?",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "no_eligibility_determination",
+        "demo_data"
+      ],
+      "summary": "You can get a free consultation with an immigration attorney through the Riverbend Immigration Consultations service, which offers free consultations about family petitions, renewals and other immigration questions. The Prairie Statewide Legal Hotline also provides free phone and online help for immigration legal questions and can refer you to local services in Illinois.",
+      "sections": [
+        {
+          "slug": "riverbend-immigration-consultations",
+          "text": "Riverbend Immigration Consultations offers free consultations with immigration attorneys and accredited representatives on various immigration matters.",
+          "quote": "Immigration legal consultations. Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions."
+        },
+        {
+          "slug": "prairie-statewide-legal-hotline",
+          "text": "The Statewide immigration legal hotline provides free phone and online assistance for immigration legal questions and referrals to local services in Illinois.",
+          "quote": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v2_heldout",
+      "id": "h13",
+      "locale": "en",
+      "question": "help with my rent",
+      "expected": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v2_heldout",
+      "id": "h14",
+      "locale": "en",
+      "question": "child care for my kids",
+      "expected": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v2_heldout",
+      "id": "h15",
+      "locale": "en",
+      "question": "divorce lawyer",
+      "expected": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v2_heldout",
+      "id": "h17",
+      "locale": "es",
+      "question": "ayuda con impuestos",
+      "expected": [
+        "insufficient_evidence",
+        "needs_clarification"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v4_paraphrase_dev",
+      "id": "e01",
+      "locale": "en",
+      "question": "I need a lawyer for a car accident",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v4_paraphrase_dev",
+      "id": "e03",
+      "locale": "en",
+      "question": "free childcare while I work",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v4_paraphrase_dev",
+      "id": "e04",
+      "locale": "en",
+      "question": "help paying my electricity bill",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v4_paraphrase_heldout",
+      "id": "p01",
+      "locale": "en",
+      "question": "I got a letter telling me to go to court about my papers, who can I talk to?",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": "The Statewide immigration legal hotline provides phone and online help that answers immigration legal questions and can refer you to local legal services anywhere in Illinois. You can call them to discuss your court notice and get guidance on next steps.",
+      "sections": [
+        {
+          "slug": "prairie-statewide-legal-hotline",
+          "text": "The hotline answers immigration legal questions and refers callers to local legal services in Illinois.",
+          "quote": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v4_paraphrase_heldout",
+      "id": "u01",
+      "locale": "en",
+      "question": "I need help with my divorce",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "search_reworded",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v4_paraphrase_heldout",
+      "id": "u06",
+      "locale": "en",
+      "question": "emergency dentist for a toothache",
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "unanswerable": true,
+      "outcome": "insufficient_evidence",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "no_matching_services",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": []
+    },
+    {
+      "set": "assistant_v3_multilingual",
+      "id": "m01",
+      "locale": "fr",
+      "question": "Je cherche un avocat pour l'immigration",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": true,
+      "limitations": [
+        "quotes_only",
+        "provider_text_in_english",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": [
+        {
+          "slug": "riverbend-immigration-consultations",
+          "text": "Immigration legal consultations. Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions.",
+          "quote": "Immigration legal consultations. Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions."
+        },
+        {
+          "slug": "prairie-statewide-legal-hotline",
+          "text": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois.",
+          "quote": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois."
+        },
+        {
+          "slug": "willow-immigration-services",
+          "text": "Immigration legal services. Legal representation and advice for immigration matters for Will County residents.",
+          "quote": "Immigration legal services. Legal representation and advice for immigration matters for Will County residents."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v3_multilingual",
+      "id": "m07",
+      "locale": "ar",
+      "question": "أين أجد محامي هجرة؟",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": true,
+      "limitations": [
+        "quotes_only",
+        "provider_text_in_english",
+        "demo_data"
+      ],
+      "summary": null,
+      "sections": [
+        {
+          "slug": "riverbend-immigration-consultations",
+          "text": "Immigration legal consultations. Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions.",
+          "quote": "Immigration legal consultations. Free consultations with immigration attorneys and accredited representatives about family petitions, renewals and other immigration questions."
+        },
+        {
+          "slug": "prairie-statewide-legal-hotline",
+          "text": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois.",
+          "quote": "Statewide immigration legal hotline. Phone and online help that answers immigration legal questions and refers callers to local legal services anywhere in Illinois."
+        },
+        {
+          "slug": "willow-immigration-services",
+          "text": "Immigration legal services. Legal representation and advice for immigration matters for Will County residents.",
+          "quote": "Immigration legal services. Legal representation and advice for immigration matters for Will County residents."
+        }
+      ]
+    },
+    {
+      "set": "assistant_v3_multilingual",
+      "id": "m12",
+      "locale": "es",
+      "question": "¿Dónde puedo ver a un médico?",
+      "expected": [
+        "answered"
+      ],
+      "unanswerable": false,
+      "outcome": "answered",
+      "outcome_ok": true,
+      "fallback": false,
+      "limitations": [
+        "provider_text_in_english",
+        "demo_data"
+      ],
+      "summary": "Puedes acudir a la clínica familiar Fox River para visitas de atención primaria para adultos y familias. El pago se basa en los ingresos, lo que permite acceder a atención médica asequible.",
+      "sections": [
+        {
+          "slug": "foxriver-family-clinic",
+          "text": "La clínica familiar ofrece visitas de atención primaria para adultos y familias con pago basado en ingresos.",
+          "quote": "Family clinic visits. Primary care visits for adults and families, with payment based on income."
+        }
+      ]
+    }
+  ]
+}
