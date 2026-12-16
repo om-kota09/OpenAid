@@ -121,4 +121,45 @@ describe("AskView", () => {
     expect(screen.queryByRole("heading", { name: "Answer" })).toBeNull();
     expect(container.querySelector("figure")!.querySelectorAll("p")).toHaveLength(0);
   });
+
+  it("numbers each listing and links the answer's source list to its quoted card", async () => {
+    vi.spyOn(api, "ask").mockResolvedValue(
+      response({
+        outcome: "answered",
+        summary: "Two services teach English.",
+        sections: [
+          { quote: "Open Mondays.", text: "Classes on Mondays.", citations: [citation("a")] },
+          { quote: "Open Fridays.", text: "Open Fridays.", citations: [citation("b")] },
+        ],
+      }),
+    );
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "english classes" } });
+    fireEvent.submit(box.closest("form")!);
+
+    const list = await screen.findByRole("list", { name: "From these listings" });
+    const links = Array.from(list.querySelectorAll("a"));
+    expect(links.map((l) => l.textContent)).toEqual(["1Service a", "2Service b"]);
+    for (const link of links) {
+      expect(container.querySelector(link.getAttribute("href")!)?.tagName).toBe("FIGURE");
+    }
+    // The model's own sentence is labelled as AI; a card with only the quote has no label.
+    const [first, second] = Array.from(container.querySelectorAll("figure"));
+    expect(first.textContent).toContain("AI summary");
+    expect(second.textContent).not.toContain("AI summary");
+  });
+
+  it("shows the shape of the answer while it is written, hidden from screen readers", async () => {
+    vi.spyOn(api, "ask").mockReturnValue(new Promise(() => {}));
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "english classes" } });
+    fireEvent.submit(box.closest("form")!);
+
+    await screen.findByText(/checking every quote/);
+    const shapes = container.querySelectorAll(".skeleton");
+    expect(shapes.length).toBeGreaterThan(0);
+    for (const shape of shapes) expect(shape.closest("[aria-hidden='true']")).not.toBeNull();
+  });
 });

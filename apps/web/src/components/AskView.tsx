@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { countyLabel, formatDate, getDictionary, type Locale } from "@/i18n";
+import { countyLabel, formatDate, getDictionary, localeDir, type Locale } from "@/i18n";
 import { ApiError, api, type AskResponse, type Category } from "@/lib/api";
 import { CATEGORIES, LAUNCH_COUNTIES, filtersToParams } from "@/lib/filters";
 import { telHref } from "@/lib/phone";
@@ -158,18 +158,34 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
         className="grid gap-5 focus:outline-none"
       >
         {state.status === "loading" && (
-          <p className="flex items-center gap-3 text-ink-muted">
-            <span aria-hidden="true" className="flex gap-1">
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={i}
-                  className="size-1.5 animate-pulse rounded-full bg-primary"
-                  style={{ animationDelay: `${i * 150}ms` }}
-                />
-              ))}
-            </span>
-            {a.asking}
-          </p>
+          <div className="grid gap-4">
+            <p className="flex items-center gap-3 text-ink-muted">
+              <span aria-hidden="true" className="flex gap-1">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    className="size-1.5 animate-pulse rounded-full bg-primary"
+                    style={{ animationDelay: `${i * 150}ms` }}
+                  />
+                ))}
+              </span>
+              {a.asking}
+            </p>
+            {/* The shape of the answer to come: a short answer, then quoted listings. */}
+            <div aria-hidden="true" className="card grid gap-3 p-5">
+              <span className="skeleton h-6 w-28" />
+              <span className="skeleton h-4 w-full" />
+              <span className="skeleton h-4 w-11/12" />
+              <span className="skeleton h-4 w-3/5" />
+            </div>
+            {[0, 1].map((i) => (
+              <div key={i} aria-hidden="true" className="card grid gap-3 p-5">
+                <span className="skeleton h-4 w-2/3" />
+                <span className="skeleton h-16 w-full" />
+                <span className="skeleton h-3 w-1/3" />
+              </div>
+            ))}
+          </div>
         )}
         {state.status === "error" && (
           <p role="alert" className="rounded-md border border-danger bg-danger-soft px-4 py-3 text-danger">
@@ -212,9 +228,27 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
           <h2 id="ask-summary" className="text-xl font-semibold">
             {a.summaryHeading}
           </h2>
-          <p dir="auto" className="text-[1.05rem] leading-relaxed">
+          <p dir={localeDir(locale)} className="text-[1.05rem] leading-relaxed">
             {data.summary}
           </p>
+          <p id="ask-summary-sources" className="text-sm font-medium text-ink-muted">
+            {a.summarySources}
+          </p>
+          <ol aria-labelledby="ask-summary-sources" className="-mt-1 flex flex-wrap gap-2">
+            {data.sections.map((section, i) => (
+              <li key={i}>
+                <a
+                  href={`#ask-source-${i + 1}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface ps-1.5 pe-3.5 text-sm font-medium hover:border-line-strong hover:bg-primary-soft"
+                >
+                  <SourceNumber n={i + 1} />
+                  <bdi lang="en" dir="auto">
+                    {section.citations[0]?.service_name}
+                  </bdi>
+                </a>
+              </li>
+            ))}
+          </ol>
           <p className="text-sm text-ink-muted">{a.summaryNote}</p>
         </section>
       )}
@@ -228,7 +262,7 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
             <p className="text-sm text-ink-muted">{a.answerNote}</p>
           </div>
           {data.sections.map((section, i) => (
-            <SectionView key={i} section={section} locale={locale} />
+            <SectionView key={i} n={i + 1} section={section} locale={locale} />
           ))}
         </section>
       )}
@@ -353,17 +387,32 @@ function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; o
   );
 }
 
-function SectionView({ section, locale }: { section: Section; locale: Locale }) {
+/** The number that ties a listing in the answer's source list to its quoted card. */
+function SourceNumber({ n }: { n: number }) {
+  return (
+    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary-strong">
+      {n}
+    </span>
+  );
+}
+
+function SectionView({ n, section, locale }: { n: number; section: Section; locale: Locale }) {
   const t = getDictionary(locale);
   const a = t.ask;
   const first = section.citations[0];
+  const ownWords = section.text.trim() !== section.quote.trim();
   return (
-    <figure className="card grid gap-3 p-5">
-      {section.text.trim() !== section.quote.trim() && (
-        <p dir="auto" className="font-medium">
-          {section.text}
-        </p>
-      )}
+    <figure id={`ask-source-${n}`} className="card grid scroll-mt-36 gap-3 p-5">
+      <div className="flex items-start gap-3">
+        <SourceNumber n={n} />
+        {ownWords && (
+          // The model's sentence about this listing, held to the same checks as the summary.
+          <p dir={localeDir(locale)} className="grid gap-0.5 font-medium">
+            <span className="text-xs font-semibold tracking-wide text-ink-muted uppercase">{a.sectionAi}</span>
+            {section.text}
+          </p>
+        )}
+      </div>
       <blockquote
         lang={first?.text_locale ?? "en"}
         dir="auto"

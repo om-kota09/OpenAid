@@ -350,7 +350,7 @@ export const fr: Dictionary = {
     area: "Comté (facultatif)",
     anyArea: "Tous les comtés",
     submit: "Demander",
-    asking: "Recherche d'une réponse…",
+    asking: "Recherche des fiches correspondantes et vérification de chaque citation. Cela prend quelques secondes.",
     suggestionsHeading: "Essayez l'une de ces questions",
     suggestions: [
       "Où trouver des cours d'anglais gratuits ?",
@@ -358,6 +358,8 @@ export const fr: Dictionary = {
       "Aide pour une assurance santé",
       "Trouver un emploi dans le comté de Kane",
     ],
+    summarySources: "D'après ces fiches",
+    sectionAi: "Résumé par l'IA",
     summaryHeading: "Réponse",
     summaryNote:
       "Rédigée par une IA à partir des services ci-dessous, qu'elle a pu mal lire. Vérifiez les détails auprès du prestataire.",

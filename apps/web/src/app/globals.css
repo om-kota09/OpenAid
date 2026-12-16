@@ -204,6 +204,23 @@ p {
   }
 }
 
+/* Placeholder shapes while an answer is written; still under reduced motion like everything else. */
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-line) 25%, var(--color-canvas) 50%, var(--color-line) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
 /* Quick exit blanks the page in the moment before the browser leaves it. */
 html.quick-exit body {
   visibility: hidden;

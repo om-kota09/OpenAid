@@ -331,7 +331,7 @@ export const en = {
     area: "County (optional)",
     anyArea: "Any county",
     submit: "Ask",
-    asking: "Finding an answer…",
+    asking: "Finding listings that match and checking every quote. This takes a few seconds.",
     suggestionsHeading: "Try one of these",
     suggestions: [
       "Where can I find free English classes?",
@@ -339,6 +339,8 @@ export const en = {
       "Help applying for health coverage",
       "Help finding a job in Kane County",
     ],
+    summarySources: "From these listings",
+    sectionAi: "AI summary",
     summaryHeading: "Answer",
     summaryNote: "Written by AI from the listings below, which it may have misread. Check details with the provider.",
     answerHeading: "What the listings say",

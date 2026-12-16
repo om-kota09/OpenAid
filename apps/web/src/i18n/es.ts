@@ -342,7 +342,7 @@ export const es: Dictionary = {
     area: "Condado (opcional)",
     anyArea: "Cualquier condado",
     submit: "Preguntar",
-    asking: "Buscando una respuesta…",
+    asking: "Buscando fichas que coincidan y comprobando cada cita. Tarda unos segundos.",
     suggestionsHeading: "Pruebe una de estas",
     suggestions: [
       "¿Dónde hay clases de inglés gratis?",
@@ -350,6 +350,8 @@ export const es: Dictionary = {
       "Ayuda con seguro médico",
       "Trabajo en el condado de Kane",
     ],
+    summarySources: "De estas fichas",
+    sectionAi: "Resumen de IA",
     summaryHeading: "Respuesta",
     summaryNote:
       "Escrita por IA a partir de los servicios de abajo, que pudo haber leído mal. Confirme los detalles con el proveedor.",
