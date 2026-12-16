@@ -204,6 +204,11 @@ p {
   }
 }
 
+/* Quick exit blanks the page in the moment before the browser leaves it. */
+html.quick-exit body {
+  visibility: hidden;
+}
+
 @media print {
   header nav,
   .no-print {

@@ -134,6 +134,11 @@ test("keyboard: skip link is the first focusable element", async ({ page }) => {
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to main content" });
   await expect(skip).toBeFocused();
+  // Quick exit comes next, wherever the layout shows it.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Quick exit" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
 });
@@ -352,5 +357,43 @@ test("about, privacy and terms pages are linked from every page footer", async (
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+});
+
+test("quick exit: leaves at once, clears this tab, and Back skips the page it left", async ({ page }) => {
+  // Stand in for the weather page, so the test needs no outside network.
+  await page.route("https://www.google.com/**", (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: "<title>Weather</title><p>Weather</p>" }),
+  );
+  await page.goto("/en");
+  await page.getByLabel(/What do you need/i).fill("food");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page).toHaveURL(/\/en\/resources/);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Ask" }).click();
+  await expect(page).toHaveURL(/\/en\/ask$/);
+  expect(await page.evaluate(() => sessionStorage.length)).toBeGreaterThan(0);
+
+  await page.getByRole("button", { name: "Quick exit" }).click();
+  await expect(page).toHaveURL("https://www.google.com/search?q=weather");
+
+  // The Ask page was replaced in history, and the tab no longer holds the search words.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/en\/resources/);
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+});
+
+test("tablet widths: header controls stay on screen and nothing scrolls sideways", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "sets its own widths");
+  const exit = /^(Quick exit|Salida rápida|Sortie rapide|خروج سريع)$/;
+  for (const width of [768, 900, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const locale of ["en", "es", "fr", "ar"]) {
+      await page.goto(`/${locale}`);
+      await expectNoHorizontalScroll(page);
+      await expect(page.locator("header button[aria-controls]"), `${locale} at ${width}px`).toBeInViewport({
+        ratio: 1,
+      });
+      await expect(page.getByRole("button", { name: exit }), `${locale} at ${width}px`).toBeInViewport({ ratio: 1 });
+    }
   }
 });

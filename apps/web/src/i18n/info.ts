@@ -76,6 +76,7 @@ const en: InfoContent = {
         body: [
           "The words you search for are sent to OpenAid's server to run the search. They are not saved or written to logs, and they are not put in the page address.",
           'Your browser keeps your last search and your plan in this tab only, so you can go back to them. They are removed when you close the tab or press "Clear this session".',
+          "The \"Quick exit\" button at the top of every page leaves OpenAid at once for a weather page and clears your search and plan from this tab. It cannot clear your browser's history; you can do that in your browser's settings.",
           "One cookie remembers the language you chose. It holds nothing else.",
         ],
       },
@@ -216,6 +217,7 @@ const es: InfoContent = {
         body: [
           "Las palabras que busca se envían al servidor de OpenAid para hacer la búsqueda. No se guardan ni se escriben en registros, y no aparecen en la dirección de la página.",
           'Su navegador guarda su última búsqueda y su plan solo en esta pestaña, para que pueda volver a ellos. Se borran al cerrar la pestaña o al pulsar "Borrar esta sesión".',
+          'El botón "Salida rápida", arriba en cada página, sale de OpenAid de inmediato hacia una página del tiempo y borra su búsqueda y su plan de esta pestaña. No puede borrar el historial del navegador; puede hacerlo en la configuración del navegador.',
           "Una cookie recuerda el idioma que eligió. No guarda nada más.",
         ],
       },
@@ -358,6 +360,7 @@ const fr: InfoContent = {
         body: [
           "Les mots que vous recherchez sont envoyés au serveur d'OpenAid pour faire la recherche. Ils ne sont ni enregistrés ni écrits dans des journaux, et n'apparaissent pas dans l'adresse de la page.",
           "Votre navigateur garde votre dernière recherche et votre plan dans cet onglet seulement, pour que vous puissiez y revenir. Ils sont effacés quand vous fermez l'onglet ou appuyez sur « Effacer cette session ».",
+          "Le bouton « Sortie rapide », en haut de chaque page, quitte OpenAid immédiatement pour une page météo et efface votre recherche et votre plan de cet onglet. Il ne peut pas effacer l'historique du navigateur ; vous pouvez le faire dans les réglages du navigateur.",
           "Un cookie retient la langue choisie. Il ne contient rien d'autre.",
         ],
       },
@@ -500,6 +503,7 @@ const ar: InfoContent = {
         body: [
           "تُرسل الكلمات التي تبحث عنها إلى خادم OpenAid لإجراء البحث. ولا تُحفظ ولا تُكتب في السجلات، ولا تظهر في عنوان الصفحة.",
           "يحتفظ متصفحك بآخر بحث وبخطتك في هذه النافذة فقط لتعود إليهما. ويُحذفان عند إغلاق النافذة أو الضغط على «مسح هذه الجلسة».",
+          "زر «خروج سريع» في أعلى كل صفحة يغادر OpenAid فورًا إلى صفحة للطقس، ويمسح بحثك وخطتك من هذه النافذة. لا يستطيع مسح سجل المتصفح، ويمكنك مسحه من إعدادات المتصفح.",
           "ملف تعريف ارتباط (كوكي) واحد يتذكر اللغة التي اخترتها، ولا يحتوي على أي شيء آخر.",
         ],
       },

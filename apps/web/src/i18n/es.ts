@@ -24,6 +24,11 @@ export const es: Dictionary = {
     loading: "Cargando…",
     translationNote: "Traducción al español en borrador: no ha sido revisada por traductores profesionales.",
     retry: "Intentar de nuevo",
+    quickExit: {
+      label: "Salida rápida",
+      description:
+        "Sale de OpenAid de inmediato hacia una página del tiempo y borra su búsqueda y su plan de esta pestaña. El historial del navegador sigue mostrando las páginas que visitó.",
+    },
   },
   home: {
     headline: "Encuentre apoyo local. Sepa cuál es su próximo paso.",

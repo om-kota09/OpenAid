@@ -7,6 +7,7 @@ import "../globals.css";
 import { AccountLink } from "@/components/AccountLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
+import { QuickExit } from "@/components/QuickExit";
 import { SiteNav } from "@/components/SiteNav";
 import { api } from "@/lib/api";
 import { getDictionary, isLocale, localeDir, previewLocales, type Locale } from "@/i18n";
@@ -86,22 +87,35 @@ export default async function LocaleLayout({
           </div>
         </div>
         <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
-          <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 px-4 py-2 md:grid-cols-[auto_1fr_auto] md:gap-x-6">
+          {/*
+            Two rows below 1280px (logo and settings, then the nav beside Quick exit), one row above.
+            The nav's column may shrink (minmax(0, 1fr)) so a long row scrolls inside itself instead
+            of pushing the page sideways, which French and Spanish did at tablet widths.
+          */}
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-4 py-2 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:gap-x-5">
+            {/* First in the page after the skip link, so it is one Tab away; shown at the end of the header. */}
+            <div className="no-print col-start-3 row-start-2 justify-self-end pt-1 xl:col-start-4 xl:row-start-1 xl:pt-0">
+              <QuickExit label={t.common.quickExit.label} description={t.common.quickExit.description} />
+            </div>
             <Link
               href={`/${locale}`}
-              className="flex min-h-11 items-center gap-2 justify-self-start rounded-md text-lg font-bold tracking-tight text-ink"
+              className="col-start-1 row-start-1 flex min-h-11 items-center gap-2 justify-self-start rounded-md text-lg font-bold tracking-tight text-ink"
               aria-label={t.common.nav.home}
             >
               <Logo />
               <span lang="en">OpenAid</span>
             </Link>
-            <div className="col-span-2 row-start-2 border-t border-line pt-1 md:col-span-1 md:row-start-1 md:col-start-2 md:border-0 md:pt-0">
+            <div className="col-span-2 col-start-1 row-start-2 min-w-0 pt-1 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:pt-0">
               <SiteNav label={t.common.nav.label} links={navLinks} />
             </div>
-            <div className="col-start-2 row-start-1 flex items-center gap-1.5 md:col-start-3">
+            <div className="col-span-2 col-start-2 row-start-1 flex items-center gap-1.5 justify-self-end xl:col-span-1 xl:col-start-3">
               {accounts && <AccountLink locale={locale} label={t.common.nav.account} />}
               <LanguageSwitcher locale={locale} label={t.common.language} />
             </div>
+            <div
+              aria-hidden="true"
+              className="col-span-3 col-start-1 row-start-2 self-start border-t border-line xl:hidden"
+            />
           </div>
         </header>
         {previewLocales.includes(locale) && (

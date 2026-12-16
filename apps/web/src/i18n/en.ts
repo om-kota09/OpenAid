@@ -23,6 +23,11 @@ export const en = {
     loading: "Loading…",
     translationNote: "",
     retry: "Try again",
+    quickExit: {
+      label: "Quick exit",
+      description:
+        "Leaves OpenAid at once for a weather page, and clears your search and plan from this tab. Your browser history still lists the pages you visited.",
+    },
   },
   home: {
     headline: "Find local support. Know your next step.",

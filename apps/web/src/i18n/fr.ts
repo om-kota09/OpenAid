@@ -29,6 +29,11 @@ export const fr: Dictionary = {
     translationNote:
       "Version française en aperçu : traduction provisoire, non vérifiée par des traducteurs professionnels. En cas de doute, consultez la version anglaise.",
     retry: "Réessayer",
+    quickExit: {
+      label: "Sortie rapide",
+      description:
+        "Quitte OpenAid immédiatement pour une page météo et efface votre recherche et votre plan de cet onglet. L'historique du navigateur garde la liste des pages visitées.",
+    },
   },
   home: {
     headline: "Trouvez de l'aide près de chez vous. Sachez quoi faire ensuite.",
