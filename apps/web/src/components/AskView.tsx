@@ -150,16 +150,21 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
         </section>
       )}
 
+      {/* A short spoken status. The answer itself is not a live region: focus moves to it when
+          it arrives, and a live region would read the whole answer a second time. */}
+      <p role="status" className="sr-only">
+        {state.status === "loading" ? a.asking : state.status === "success" ? a.ready : ""}
+      </p>
       <div
         ref={resultRef}
         tabIndex={-1}
-        aria-live="polite"
         aria-busy={state.status === "loading"}
         className="grid gap-5 focus:outline-none"
       >
         {state.status === "loading" && (
           <div className="grid gap-4">
-            <p className="flex items-center gap-3 text-ink-muted">
+            {/* Spoken by the status line above; shown here for sighted readers. */}
+            <p aria-hidden="true" className="flex items-center gap-3 text-ink-muted">
               <span aria-hidden="true" className="flex gap-1">
                 {[0, 1, 2].map((i) => (
                   <span
@@ -216,13 +221,24 @@ export function AskView({ locale, external = null }: { locale: Locale; external?
 function Answer({ data, locale, onArea }: { data: AskResponse; locale: Locale; onArea: (county: string) => void }) {
   const t = getDictionary(locale);
   const a = t.ask;
+  // "OpenAid can't decide whether you qualify" comes first, before anything the person reads
+  // as an answer; the other notes follow the answer.
+  const eligibility = data.limitations.includes("no_eligibility_determination")
+    ? a.limitations.no_eligibility_determination
+    : null;
   const notes = data.limitations
+    .filter((code) => code !== "no_eligibility_determination")
     .map((code) => a.limitations[code as Limitation])
     .filter((text): text is string => Boolean(text));
   const notVerified = data.limitations.includes("answer_not_verified");
 
   return (
     <>
+      {eligibility && (
+        <p className="rounded-[var(--radius-card)] border border-[#e8d3a3] bg-caution-soft px-4 py-3 font-medium text-ink">
+          {eligibility}
+        </p>
+      )}
       {data.outcome === "answered" && data.summary && (
         <section aria-labelledby="ask-summary" className="card grid gap-3 p-5 shadow-[var(--shadow-raised)]">
           <h2 id="ask-summary" className="text-xl font-semibold">

@@ -20,7 +20,7 @@ export const fr: Dictionary = {
     },
     language: "Langue",
     projectNotice:
-      "OpenAid est un projet personnel, pas un prestataire de services. Aucune personne n'a encore vérifié les fiches : confirmez les informations auprès du prestataire avant de vous déplacer.",
+      "OpenAid est un projet personnel, pas un prestataire de services. Aucun éditeur d'OpenAid n'a relu les fiches, sauf mention sur la fiche : confirmez les informations auprès du prestataire avant de vous déplacer.",
     demoBanner:
       "Mode démonstration. Toutes les organisations et coordonnées affichées sont fictives. Ne les utilisez pas pour chercher de l'aide.",
     footer:
@@ -358,6 +358,7 @@ export const fr: Dictionary = {
       "Aide pour une assurance santé",
       "Trouver un emploi dans le comté de Kane",
     ],
+    ready: "La réponse est ci-dessous.",
     summarySources: "D'après ces fiches",
     sectionAi: "Résumé par l'IA",
     summaryHeading: "Réponse",

@@ -15,7 +15,7 @@ export const en = {
     },
     language: "Language",
     projectNotice:
-      "OpenAid is a personal project, not a service provider. A person has not reviewed the listings yet, so confirm details with the provider before you go.",
+      "OpenAid is a personal project, not a service provider. Listings have not been reviewed by a person unless the listing says so, so confirm details with the provider before you go.",
     demoBanner:
       "Demo mode. Every organization and contact detail shown is fictional sample data. Do not use it to seek help.",
     footer:
@@ -339,6 +339,7 @@ export const en = {
       "Help applying for health coverage",
       "Help finding a job in Kane County",
     ],
+    ready: "The response is below.",
     summarySources: "From these listings",
     sectionAi: "AI summary",
     summaryHeading: "Answer",

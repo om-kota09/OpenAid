@@ -157,9 +157,46 @@ describe("AskView", () => {
     fireEvent.change(box, { target: { value: "english classes" } });
     fireEvent.submit(box.closest("form")!);
 
-    await screen.findByText(/checking every quote/);
+    expect((await screen.findByRole("status")).textContent).toMatch(/checking every quote/);
     const shapes = container.querySelectorAll(".skeleton");
     expect(shapes.length).toBeGreaterThan(0);
     for (const shape of shapes) expect(shape.closest("[aria-hidden='true']")).not.toBeNull();
+  });
+
+  it("puts the note that OpenAid can't decide eligibility before the quotes", async () => {
+    vi.spyOn(api, "ask").mockResolvedValue(
+      response({
+        outcome: "answered",
+        limitations: ["no_eligibility_determination"],
+        sections: [{ quote: "Open Mondays.", text: "Open Mondays.", citations: [citation("a")] }],
+      }),
+    );
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "do I qualify for help" } });
+    fireEvent.submit(box.closest("form")!);
+
+    const quote = await screen.findByText("Open Mondays.");
+    const note = screen.getByText(/qualify/i, { selector: "p" });
+    expect(note.compareDocumentPosition(quote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Said once, not repeated in the notes after the answer.
+    expect(container.textContent!.split(note.textContent!).length).toBe(2);
+  });
+
+  it("announces a short status, not the whole answer", async () => {
+    vi.spyOn(api, "ask").mockResolvedValue(
+      response({
+        outcome: "answered",
+        sections: [{ quote: "Open Mondays.", text: "Open Mondays.", citations: [citation("a")] }],
+      }),
+    );
+    const { container } = render(<AskView locale="en" />);
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "english classes" } });
+    fireEvent.submit(box.closest("form")!);
+
+    await screen.findByText("Open Mondays.");
+    expect(screen.getByRole("status").textContent).toBe("The response is below.");
+    expect(container.querySelector("[aria-live]:not([role=status])")).toBeNull();
   });
 });
