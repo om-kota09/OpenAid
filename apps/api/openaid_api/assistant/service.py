@@ -41,6 +41,7 @@ from .providers import (
 )
 from .retrieval import Passage, retrieve
 from .text import (
+    asks_for_decision,
     content_tokens,
     detect_categories,
     is_case_specific,
@@ -206,7 +207,25 @@ def _response(
     )
 
 
+def without_model_words(answer: DraftAnswer) -> DraftAnswer:
+    """The answer without the model's own words: no summary, each listing shown by its quote.
+
+    Used when the question asks whether the person qualifies. There the model's words could
+    read as a decision, which D-023 rules out, so only the providers' quotes are shown, under
+    the note that OpenAid can't decide (D-061).
+    """
+    return answer.model_copy(
+        update={
+            "summary": None,
+            "sections": [s.model_copy(update={"text": s.quote}) for s in answer.sections],
+        }
+    )
+
+
 SEARCH_WORDS_MAX = 6
+# Search-word calls the provider failed in this process, so an evaluation can tell "no listing
+# matched" from "the model was never asked" (D-059 counts refused reservations the same way).
+search_word_failures = 0
 SEARCH_CHARS_MAX = 80
 
 
@@ -240,6 +259,8 @@ def _search_words(ctx: AskContext, question: str) -> str | None:
     try:
         raw, used = provider.search_words(question)
     except ProviderError:
+        global search_word_failures
+        search_word_failures += 1
         if provider.billable:
             budget.settle(ctx.engine, provider.name, estimate, estimate)
         return None
@@ -250,7 +271,7 @@ def _search_words(ctx: AskContext, question: str) -> str | None:
 
 def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
     limitations: list[str] = []
-    if is_case_specific(req.question):
+    if is_case_specific(req.question) or asks_for_decision(req.question):
         limitations.append("no_eligibility_determination")
 
     area: ResolvedArea | None = None
@@ -339,6 +360,10 @@ def ask(ctx: AskContext, req: AskRequest) -> AskResponse:
             budget.settle(ctx.engine, provider.name, estimate, used)
         answer, errors = validate(raw, passages)
         if answer is not None:
+            if asks_for_decision(req.question) or (
+                "no_eligibility_determination" in answer.limitations
+            ):
+                answer = without_model_words(answer)
             return _response(ctx, answer.outcome, area, limitations, passages, answer=answer)
     return _response(
         ctx, "insufficient_evidence", area, [*limitations, "answer_not_verified"], passages

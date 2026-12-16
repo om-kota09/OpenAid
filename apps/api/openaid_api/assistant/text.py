@@ -166,14 +166,40 @@ def detect_categories(question: str) -> list[str]:
 # Questions about one person's own case: the assistant helps find qualified services and
 # never decides eligibility or outcomes.
 _CASE_SPECIFIC = re.compile(
-    r"\b(do i qualify|am i eligible|can i get|will i (be|get)|should i|my case|my status|"
-    r"califico|soy elegible|puedo (obtener|recibir|pedir)|me van a|mi caso|debo|"
-    r"suis-je|puis-je|mon cas|ai-je droit)\b"
+    fold(
+        r"\b(do i qualify|am i eligible|can i get|will i (be|get)|should i|my case|my status|"
+        r"(do|does|would|will) (we|he|she|they|my \w+) qualify|"
+        r"(are we|is (he|she|my \w+)) eligible|"
+        r"^can (an? |the )?(undocumented|immigrants?|refugees?|asylum seekers?|non-?citizens?|"
+        r"people without (papers|status|documents))\b[^?]{0,40}\b(get|receive|apply|use|qualify)|"
+        r"califico|califica|soy elegible|es elegible|puedo (obtener|recibir|pedir|solicitar)|"
+        r"tengo derecho|tienen? derecho|me van a|mi caso|debo|"
+        r"suis-je|puis-je|ai-je droit|a-t-(il|elle) droit|ont-ils droit|est-ce que je peux|"
+        r"est-ce que je suis|admissible|mon cas)\b|"
+        # Arabic without a closing \b, so feminine and plural endings match ("مؤهلة").
+        r"هل انا مؤهل|هل نحن مؤهل|هل يحق ل|هل يمكنني الحصول|هل استطيع الحصول|حالتي"
+    )
+)
+# Narrower: the question asks for a decision about qualifying. Here the model's own words are
+# not shown at all (D-061), so ordinary "where can I get…" questions must not match.
+_ASKS_FOR_DECISION = re.compile(
+    fold(
+        r"\b(qualif(y|ies|ied)|eligib\w*|califico|califica|calificar|elegible|"
+        r"tengo derecho|tienen? derecho|ai-je droit|a-t-(il|elle) droit|ont-ils droit|"
+        r"admissible|"
+        r"^can (an? |the )?(undocumented|immigrants?|refugees?|asylum seekers?|non-?citizens?|"
+        r"people without (papers|status|documents))\b[^?]{0,40}\b(get|receive|apply|use))\b|"
+        r"مؤهل|مستحق|هل يحق ل"
+    )
 )
 
 
 def is_case_specific(question: str) -> bool:
     return bool(_CASE_SPECIFIC.search(fold(question)))
+
+
+def asks_for_decision(question: str) -> bool:
+    return bool(_ASKS_FOR_DECISION.search(fold(question)))
 
 
 def _key(text: str) -> str:

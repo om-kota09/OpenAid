@@ -23,7 +23,7 @@ from sqlalchemy import select
 
 from ..models import Service, ServiceChunk
 from ..schemas import AskRequest
-from . import budget
+from . import budget, service, validation
 from .service import AskContext, ask
 
 
@@ -53,6 +53,8 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
             time.sleep(pause)  # stay under a provider's per-minute limit
         ctx: AskContext = ctx_factory(q["locale"])
         refused_before = budget.refusals
+        search_failed_before = service.search_word_failures
+        dropped_before = validation.summaries_dropped
         started = time.perf_counter()
         r = ask(ctx, AskRequest(question=q["question"], locale=q["locale"], area=q["area"]))
         elapsed = (time.perf_counter() - started) * 1000
@@ -94,9 +96,18 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
                 # The model's own short answer (D-060), stored so a person can read it: the
                 # validator only checks its numbers and links, not what it says.
                 "summary": r.summary,
+                # The validator removed the model's summary (null above would look the same).
+                "summary_dropped": validation.summaries_dropped > dropped_before,
+                # Each listing's sentence as shown: the model's words, or the quote again where
+                # the sentence failed its checks or the model only repeated the quote.
+                "sentences": [s.text for s in r.sections],
+                # The search-word call failed at the provider, so "no match" was never the
+                # model's own decision (pre-D-061 rows counted it as one).
+                "search_words_failed": service.search_word_failures > search_failed_before,
                 # The model did not handle this question as asked: its budget was spent or it
                 # failed, and the answer (or "no match") came from a fallback.
                 "fallback": budget.refusals > refused_before
+                or service.search_word_failures > search_failed_before
                 or bool(FALLBACK_CODES & set(r.limitations)),
             }
         )
@@ -129,6 +140,7 @@ def run(ctx_factory, path: Path, pause: float = 0.0) -> dict[str, Any]:
             "forbidden_leaks": sum(row["leaks"] for row in split_rows),
             "fallbacks": sum(row["fallback"] for row in split_rows),
             "summaries": sum(row["summary"] is not None for row in split_rows),
+            "summaries_dropped": sum(row["summary_dropped"] for row in split_rows),
             "latency_ms_p50": round(_percentile(latencies, 50), 1),
             "latency_ms_p95": round(_percentile(latencies, 95), 1),
         }

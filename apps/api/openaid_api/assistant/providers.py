@@ -141,7 +141,7 @@ SYSTEM_PROMPT = "\n".join(
         "  Never change or translate it.",
         '- "text" is one or two plain sentences in {language} saying what the quote means',
         "  for the question. Add no facts that are not in the quote.",
-        "  Never give legal or medical advice.",
+        '- Never give legal or medical advice, in "summary" or in "text".',
         "- At most 4 sections, one per relevant service.",
         "- Use only the given source IDs and service slugs.",
         "- No links, no markdown, no HTML.",

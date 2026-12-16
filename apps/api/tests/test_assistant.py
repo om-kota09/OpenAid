@@ -84,6 +84,53 @@ def test_case_specific_questions_are_detected_in_three_languages():
     assert not is_case_specific("Where are English classes?")
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can undocumented people get CareLink?",  # missed before the D-060 review
+        "Does my son qualify for free lunch?",
+        "¿Tengo derecho a un abogado gratis?",
+        "Est-ce que je peux avoir une aide au loyer ?",
+        "هل أنا مؤهل للحصول على مساعدة؟",
+        "هل يحق لي الحصول على محامٍ؟",
+    ],
+)
+def test_more_ways_of_asking_whether_one_qualifies_are_detected(question):
+    assert is_case_specific(question)
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["Where can immigrants get English classes?", "legal help for asylum seekers"],
+)
+def test_questions_about_where_help_is_are_not_eligibility_questions(question):
+    assert not is_case_specific(question)
+
+
+@pytest.mark.parametrize(
+    ("question", "decision"),
+    [
+        ("Do I qualify for asylum?", True),
+        ("Can undocumented people get CareLink?", True),
+        ("Who qualifies for SNAP?", True),
+        ("¿Mi hijo califica para Medicaid?", True),
+        ("¿Mis hijos tienen derecho a Medicaid?", True),
+        ("Est-ce que je suis admissible ?", True),
+        ("Mon fils a-t-il droit à une aide ?", True),
+        ("هل أنا مؤهلة؟", True),
+        ("هل يحق لنا الحصول على مساعدة؟", True),
+        ("Where can I get food stamps?", False),
+        ("Où puis-je trouver une banque alimentaire ?", False),
+        ("¿Dónde puedo pedir ayuda legal?", False),
+        ("¿Qué documentos debo llevar?", False),
+    ],
+)
+def test_only_questions_about_qualifying_ask_for_a_decision(question, decision):
+    from openaid_api.assistant.text import asks_for_decision
+
+    assert asks_for_decision(question) is decision
+
+
 def test_reciprocal_rank_fusion_prefers_items_ranked_high_in_both_lists():
     assert fuse([[1, 2, 3], [3, 1, 2]])[0] == 1
     assert fuse([[5], []]) == [5]
@@ -255,9 +302,14 @@ def test_unusable_search_words_still_abstain_honestly(db, reply):
 
 
 def test_failed_search_word_call_abstains_honestly(db):
+    from openaid_api.assistant import service
+
+    before = service.search_word_failures
     provider = ScriptedProvider([], searches=[ProviderTimeout()])
     r = _ask(db, QUESTION_WITHOUT_SHARED_WORDS, provider)
     assert r.outcome == "insufficient_evidence" and "no_matching_services" in r.limitations
+    # Counted, so an evaluation does not score it as the model's own decline.
+    assert service.search_word_failures == before + 1
 
 
 def test_search_words_are_reduced_to_plain_words():
@@ -814,6 +866,45 @@ def test_the_summary_reaches_the_response_only_with_an_answer(db):
     assert r.outcome == "insufficient_evidence" and r.summary is None
 
 
+def _with_words(req):
+    p = req.passages[0]
+    return _answer(
+        req.passages,
+        summary="You qualify, so contact them.",
+        sections=[{"text": "You qualify for this.", "quote": p.text[:40], "source_ids": [p.id]}],
+    )
+
+
+def test_an_eligibility_question_shows_quotes_but_none_of_the_models_words(db):
+    # D-023: the model's own words could read as a decision, so only quotes are shown.
+    r = _ask(db, "Do I qualify for asylum?", ScriptedProvider([_with_words]))
+    assert r.outcome == "answered" and r.sections
+    assert "no_eligibility_determination" in r.limitations and r.summary is None
+    assert all(s.text == s.quote for s in r.sections)
+
+
+def test_the_model_flagging_an_eligibility_question_hides_its_words_too(db):
+    def flagged(req):
+        body = json.loads(_with_words(req))
+        body["limitations"] = ["no_eligibility_determination"]
+        return json.dumps(body)
+
+    r = _ask(db, "asylum information", ScriptedProvider([flagged]))
+    assert r.summary is None and all(s.text == s.quote for s in r.sections)
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["Where can I get free English classes?", "¿Dónde puedo pedir clases de inglés?"],
+)
+def test_asking_where_to_get_help_keeps_the_models_summary(db, question):
+    # Review of D-061: "can I get" and "puedo pedir" are not questions about qualifying.
+    said = "Lantern offers English classes."
+    provider = ScriptedProvider([lambda req: _answer(req.passages, summary=said)])
+    r = _ask(db, question, provider, locale="es" if "¿" in question else "en")
+    assert r.outcome == "answered" and r.summary == said
+
+
 def test_the_local_provider_writes_no_summary(db):
     r = _ask(db, "Where can I find free English classes?")
     assert r.outcome == "answered" and r.summary is None
@@ -928,3 +1019,153 @@ def test_a_section_sentence_with_the_listings_own_numbers_is_kept():
     raw = _answer([p], sections=[{"text": said, "quote": listing[:41], "source_ids": ["c1"]}])
     answer, _ = validate(raw, [p])
     assert answer is not None and answer.sections[0].text == said
+
+
+def _numbers_case(summary, passages):
+    """Validate a summary against two cited listings."""
+    from openaid_api.assistant.retrieval import Passage
+
+    ps = [
+        Passage(f"c{i}", i, i, slug, name, "description", "en", text, 1.0)
+        for i, (slug, name, text) in enumerate(passages, start=1)
+    ]
+    raw = _answer(
+        ps,
+        summary=summary,
+        sections=[{"text": p.text, "quote": p.text, "source_ids": [p.id]} for p in ps],
+    )
+    answer, errors = validate(raw, ps)
+    assert errors == [] and answer is not None
+    return answer.summary
+
+
+_AREA = ("esl-a", "Riverside ESL Program", "Our office is in area code 312 only.")
+_LINE = ("legal-b", "Harbor Legal Clinic", "Dial 555-0115 for the clinic.")
+
+
+def test_a_phone_number_pieced_together_from_two_listings_is_dropped():
+    assert _numbers_case("Call (312) 555-0115 to ask.", [_AREA, _LINE]) is None
+
+
+def test_a_local_number_without_its_area_code_is_kept():
+    listing = ("legal-b", "Harbor Legal Clinic", "Call (312) 555-0115 for the clinic.")
+    said = "Harbor Legal Clinic takes calls at 555-0115."
+    assert _numbers_case(said, [listing, _AREA]) == said
+
+
+def test_a_number_given_to_the_wrong_service_is_dropped():
+    ages = ("youth-a", "Northside Youth Center", "Open to young people aged 18 to 21.")
+    seniors = ("senior-b", "Elmwood Senior Meals", "Lunch for adults aged 60 and older.")
+    assert _numbers_case("Elmwood Senior Meals serves people aged 18.", [ages, seniors]) is None
+    said = "Elmwood Senior Meals serves adults aged 60 and older."
+    assert _numbers_case(said, [ages, seniors]) == said
+
+
+def test_arabic_indic_digits_match_the_listings_digits():
+    hours = ("esl-a", "Riverside ESL Program", "Classes on Tuesdays at 6 pm.")
+    said = "تبدأ الدروس الساعة \u0666 مساءً."  # "Classes start at ٦ (6) in the evening."
+    assert _numbers_case(said, [hours]) == said
+    wrong = said.replace("\u0666", "\u0667")
+    assert _numbers_case(wrong, [hours]) is None
+
+
+@pytest.mark.parametrize(
+    ("said", "kept"),
+    [
+        ("Three services offer English classes.", False),  # a count the listings don't give
+        ("Tres servicios ofrecen clases.", False),
+        ("Classes meet two times a week.", True),  # the listing says "2"
+        ("Classes meet twice a week.", True),  # not a number word this check reads
+        ("Un cours très utile.", True),  # "très" (very) is not Spanish "tres"
+        ("وثلاث خدمات تقدم الدروس.", False),  # "and three", the prefix joined on
+        ("Para jóvenes de veinticinco años.", False),
+    ],
+)
+def test_numbers_written_as_words_are_checked_like_digits(said, kept):
+    listing = ("esl-a", "Riverside ESL Program", "English classes meet 2 times a week.")
+    assert (_numbers_case(said, [listing]) == said) is kept
+
+
+def test_eval_rows_keep_each_listings_sentence_and_say_when_a_summary_was_dropped(db, tmp_path):
+    from openaid_api.assistant.evaluate import run
+
+    spec = tmp_path / "set.json"
+    question = {
+        "split": "s",
+        "locale": "en",
+        "area": None,
+        "outcomes": ["answered"],
+        "relevant": [],
+    }
+    spec.write_text(
+        json.dumps(
+            {
+                "name": "t",
+                "version": 1,
+                "human_review": False,
+                "queries": [
+                    {"id": "kept", "question": "English classes", **question},
+                    {"id": "dropped", "question": "English classes", **question},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    provider = ScriptedProvider(
+        [
+            lambda req: _answer(req.passages, summary="Free English classes."),
+            lambda req: _answer(req.passages, summary="Call 555-0199 today."),
+        ]
+    )
+    results = run(
+        lambda locale: AskContext(db, get_engine(), get_settings(), provider, locale=locale), spec
+    )
+    kept, dropped = results["rows"]
+    assert kept["summary"] == "Free English classes." and not kept["summary_dropped"]
+    assert dropped["summary"] is None and dropped["summary_dropped"]
+    assert kept["sentences"] and all(isinstance(t, str) for t in kept["sentences"])
+    assert results["s"]["summaries_dropped"] == 1
+
+
+@pytest.mark.parametrize(
+    ("said", "source", "kept"),
+    [
+        ("For ages 18-24.", "Serves ages 18\u201324.", True),  # a dash the model typed plain
+        ("Open 9-5.", "Hours 9am-5pm.", True),
+        ("Up to 1.200 $ por mes.", "Up to $1,200 per month.", True),
+        ("Open from 9:00 to 17:00.", "Hours: Monday-Friday 9:00-17:00.", True),
+    ],
+)
+def test_ranges_times_and_thousands_written_differently_are_kept(said, source, kept):
+    listing = ("esl-a", "Riverside ESL Program", source)
+    assert (_numbers_case(said, [listing]) == said) is kept
+
+
+def test_a_phone_number_typed_with_en_dashes_cannot_be_pieced_together():
+    other = ("legal-b", "Harbor Legal Clinic", "Office in area 773.")
+    line = ("esl-a", "Riverside ESL Program", "Call (312) 555-0115.")
+    assert _numbers_case("Call 773\u2013555\u20130115.", [line, other]) is None
+
+
+def test_a_period_in_a_service_name_does_not_hide_which_service_a_number_is_given_to():
+    pantry = ("pantry-a", "St. Mary's Food Pantry", "Serves ages 60 and older.")
+    shelter = ("shelter-b", "Hope House Shelter", "Serves ages 18 and older.")
+    assert (
+        _numbers_case("St. Mary's Food Pantry serves ages 18 and older.", [pantry, shelter]) is None
+    )
+    said = "St. Mary's Food Pantry serves ages 60 and older."
+    assert _numbers_case(said, [pantry, shelter]) == said
+
+
+def test_a_summary_that_could_not_be_shown_is_not_counted_as_dropped():
+    from openaid_api.assistant import validation
+    from openaid_api.assistant.retrieval import Passage
+
+    p = Passage("c1", 1, 1, "esl-a", "Example", "description", "en", "Free classes.", 1.0)
+    before = validation.summaries_dropped
+    declined = json.dumps(
+        {"outcome": "insufficient_evidence", "summary": "No listing covers that.", "sections": []}
+    )
+    answer, _ = validate(declined, [p])
+    assert answer is not None and answer.summary is None
+    assert validation.summaries_dropped == before

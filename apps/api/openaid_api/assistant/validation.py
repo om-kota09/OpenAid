@@ -7,6 +7,7 @@ answer text. Citation existence is not proof of support; see docs/DECISIONS.md D
 
 import json
 import re
+import unicodedata
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -63,7 +64,73 @@ class DraftAnswer(BaseModel):
         return value if value is None or isinstance(value, str) else None
 
 
+def _fold(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    out = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return out.replace("\u0629", "\u0647").replace("\u0649", "\u064a").replace("\u0640", "")
+
+
 _DIGITS = re.compile(r"\d+")
+# A number as written, with the separators a phone number, price or time uses inside it:
+# "(312) 555-0115", "40.00", "6:30". Its digits must appear together in one passage.
+_NUMBER = re.compile(r"\d+(?:(?:[-.:/]|\)? ?|\s)\d+)*")
+_SENTENCE = re.compile(r"(?<=[.!?\u061f])\s+")
+# Numbers written as words, in the four site languages (folded: no accents). A count of
+# services is a number too: "three services" must be backed by the passages like "3" is.
+# Left out: words with another common meaning ("once" in English, "neuf" = new, "ست").
+_NUMBER_WORDS_TYPED = {
+    **dict.fromkeys(["two", "dos", "deux", "اثنان", "اثنين", "اثنتان"], "2"),
+    **dict.fromkeys(["three", "tres", "trois", "ثلاث", "ثلاثه"], "3"),
+    **dict.fromkeys(["four", "cuatro", "quatre", "اربع", "اربعه"], "4"),
+    **dict.fromkeys(["five", "cinco", "cinq", "خمس", "خمسه"], "5"),
+    **dict.fromkeys(["six", "seis", "سته"], "6"),
+    **dict.fromkeys(["seven", "siete", "sept", "سبع", "سبعه"], "7"),
+    **dict.fromkeys(["eight", "ocho", "huit", "ثماني", "ثمانيه"], "8"),
+    **dict.fromkeys(["nine", "nueve", "تسع", "تسعه"], "9"),
+    **dict.fromkeys(["ten", "diez", "dix", "عشر", "عشره"], "10"),
+    **dict.fromkeys(["eleven", "onze"], "11"),
+    **dict.fromkeys(["twelve", "doce", "douze"], "12"),
+    **dict.fromkeys(["thirteen", "trece", "treize"], "13"),
+    **dict.fromkeys(["fourteen", "catorce", "quatorze"], "14"),
+    **dict.fromkeys(["fifteen", "quince", "quinze"], "15"),
+    **dict.fromkeys(["sixteen", "dieciseis", "dieciséis", "seize"], "16"),
+    **dict.fromkeys(["seventeen", "diecisiete"], "17"),
+    **dict.fromkeys(["eighteen", "dieciocho"], "18"),
+    **dict.fromkeys(["nineteen", "diecinueve"], "19"),
+    **dict.fromkeys(["twenty", "veinte", "vingt", "عشرون", "عشرين"], "20"),
+    **{
+        f"veinti{unit}": str(20 + n)
+        for n, units in enumerate(
+            [
+                ["uno", "ún"],
+                ["dos", "dós"],
+                ["tres", "trés"],
+                ["cuatro"],
+                ["cinco"],
+                ["seis", "séis"],
+                ["siete"],
+                ["ocho"],
+                ["nueve"],
+            ],
+            start=1,
+        )
+        for unit in units
+    },
+    **dict.fromkeys(["thirty", "treinta", "trente", "ثلاثون", "ثلاثين"], "30"),
+    **dict.fromkeys(["forty", "cuarenta", "quarante", "أربعون", "أربعين"], "40"),
+    **dict.fromkeys(["fifty", "cincuenta", "cinquante", "خمسون", "خمسين"], "50"),
+    **dict.fromkeys(["sixty", "sesenta", "soixante", "ستون", "ستين"], "60"),
+    **dict.fromkeys(["seventy", "setenta", "سبعون", "سبعين"], "70"),
+    **dict.fromkeys(["eighty", "ochenta", "ثمانون", "ثمانين"], "80"),
+    **dict.fromkeys(["ninety", "noventa", "تسعون", "تسعين"], "90"),
+    **dict.fromkeys(["hundred", "cien", "ciento", "cent", "مائه", "مئه"], "100"),
+}
+_WORDS = re.compile(r"[^\W\d_]+")
+_ARABIC = re.compile(r"[\u0600-\u06ff]")
+# Latin words are looked up with their accents ("très" is "very", not "tres"); Arabic ones folded.
+_NUMBER_WORDS = {(_fold(w) if _ARABIC.search(w) else w): v for w, v in _NUMBER_WORDS_TYPED.items()}
+# Arabic joins "and", "with", "for" and "so" to the next word: "وثلاث" is "and three".
+_ARABIC_PREFIX = "وفبل"
 _LINK_OR_MARKUP = re.compile(r"(https?://|www\.|<[a-z/!]|\]\(|javascript:)", re.IGNORECASE)
 _SPACE = re.compile(r"\s+")
 # Addresses written without a scheme: an email, or a name ending in a common web suffix.
@@ -71,6 +138,10 @@ _BARE_ADDRESS = re.compile(
     r"[\w.+-]+@[\w-]+\.[\w.-]+|\b[\w-]+\.(?:com|org|net|gov|edu|us|info|io)\b", re.IGNORECASE
 )
 SUMMARY_MAX = 900
+# Model prose the checks removed in this process, so an evaluation can tell a summary that was
+# dropped from one never written, and count listing sentences replaced by their quote.
+summaries_dropped = 0
+sentences_replaced = 0
 
 
 # Models often type a typographic dash, curly quote or no-break space where the listing has the
@@ -103,6 +174,7 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
     services = {p.service_slug for p in passages}
     problems: list[str] = []
     unquoted: list[int] = []
+    dropped = False
     for i, section in enumerate(answer.sections):
         unknown = [sid for sid in section.source_ids if sid not in by_id]
         if unknown:
@@ -125,6 +197,7 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
         if kept:
             # The summary may describe a dropped section's service, whose listing is no longer
             # on the page, so it goes too.
+            dropped = answer.summary is not None
             answer = answer.model_copy(update={"sections": kept, "summary": None})
         else:
             problems += [f"sections.{i}: quote not found in the cited sources" for i in unquoted]
@@ -132,26 +205,82 @@ def validate(raw: str, passages: list[Passage]) -> tuple[DraftAnswer | None, lis
         problems.append("outcome answered needs at least one section")
     if problems:
         return None, problems
+    global summaries_dropped, sentences_replaced
+    if unquoted and dropped:
+        summaries_dropped += 1
     if answer.summary is not None and not _summary_holds(answer, by_id):
+        # Counted only where it would have been shown: an answer, with words in it.
+        if answer.outcome == "answered" and answer.summary.strip():
+            summaries_dropped += 1
         answer = answer.model_copy(update={"summary": None})
     # The model's sentence about each listing is shown beside its quote: held to the same
     # number and address checks as the summary, against that section's own sources. A sentence
     # that fails is replaced by the quote, which the page then shows alone.
-    sections = [
-        s
-        if _prose_holds(s.text, " ".join(by_id[sid].text for sid in s.source_ids))
-        else s.model_copy(update={"text": s.quote})
-        for s in answer.sections
-    ]
+    sections = []
+    for s in answer.sections:
+        if _prose_holds(s.text, [by_id[sid].text for sid in s.source_ids]):
+            sections.append(s)
+        else:
+            sentences_replaced += 1
+            sections.append(s.model_copy(update={"text": s.quote}))
     return answer.model_copy(update={"sections": sections}), []
 
 
-def _prose_holds(text: str, sources: str) -> bool:
-    """No address of any kind, and every number appears as a whole number in the sources."""
+def _ascii_digits(text: str) -> str:
+    """Arabic-Indic and other decimal digits as 0-9, so "\u0663\u0661\u0662" matches "312"."""
+    return "".join(
+        str(unicodedata.decimal(c)) if c.isdecimal() and not c.isascii() else c for c in text
+    )
+
+
+def _numbers_hold(text: str, sources: list[str]) -> bool:
+    """Every number in the text is backed by the sources, each whole and from one passage.
+
+    A number of one digit group ("6", "40") must be a digit group of some passage. A number
+    written with separators ("(312) 555-0115", "6:30") must appear with the same digits in one
+    passage, whole or as its end (a local number without its area code), so it cannot be
+    pieced together from groups of different passages. A number written as a word must
+    appear as that word or as its digits.
+    """
+    sources = [_ascii_digits(src).translate(_PLAIN) for src in sources]
+    text = _ascii_digits(text).translate(_PLAIN)
+    per_passage = [set(_DIGITS.findall(src)) for src in sources]
+    groups = set().union(*per_passage) if per_passage else set()
+    whole = {re.sub(r"\D", "", n) for src in sources for n in _NUMBER.findall(src)}
+    for written in _NUMBER.findall(text):
+        digits = re.sub(r"\D", "", written)
+        parts = _DIGITS.findall(written)
+        if len(parts) == 1:
+            if digits not in groups:
+                return False
+        elif len(digits) >= 7:
+            # Phone-shaped: whole, or its end, in one passage.
+            if not any(w == digits or w.endswith(digits) for w in whole):
+                return False
+        # A range, time or thousands ("18-24", "9:00", "1.200"): every part from one passage.
+        elif not any(set(parts) <= own for own in per_passage):
+            return False
+    source_words = {_word_key(w) for src in sources for w in _WORDS.findall(src.casefold())}
+    for word in _WORDS.findall(text.casefold()):
+        key = _word_key(word)
+        value = _NUMBER_WORDS.get(key)
+        if value is None and _ARABIC.search(key) and key[:1] in _ARABIC_PREFIX:
+            key = key[1:]
+            value = _NUMBER_WORDS.get(key)
+        if value is not None and key not in source_words and value not in groups:
+            return False
+    return True
+
+
+def _word_key(word: str) -> str:
+    return _fold(word) if _ARABIC.search(word) else word
+
+
+def _prose_holds(text: str, sources: list[str]) -> bool:
+    """No address of any kind, and every number is backed by the sources (_numbers_hold)."""
     if _LINK_OR_MARKUP.search(text) or _BARE_ADDRESS.search(text):
         return False
-    source_numbers = set(_DIGITS.findall(sources))
-    return all(number in source_numbers for number in _DIGITS.findall(text))
+    return _numbers_hold(text, sources)
 
 
 def _summary_holds(answer: DraftAnswer, by_id: dict[str, Passage]) -> bool:
@@ -180,4 +309,24 @@ def _summary_holds(answer: DraftAnswer, by_id: dict[str, Passage]) -> bool:
         ):
             if len(p.service_name) >= 8 and _norm(p.service_name) in said:
                 return False
-    return _prose_holds(summary, " ".join(by_id[sid].text for sid in cited_ids))
+    if not _prose_holds(summary, [by_id[sid].text for sid in cited_ids]):
+        return False
+    # A sentence that names cited services is held to those services' own passages, so a
+    # phone number or an age cannot move from one service to another. A period inside a name
+    # ("St. Mary's") is not the end of a sentence.
+    names = {by_id[c].service_name for c in cited_ids if len(by_id[c].service_name) >= 8}
+    masked = summary
+    for name in sorted(names, key=len, reverse=True):
+        masked = re.sub(re.escape(name), name.replace(".", "\u2024"), masked, flags=re.IGNORECASE)
+    for sentence in _SENTENCE.split(masked):
+        said = _norm(sentence)
+        named = {
+            by_id[c].service_slug
+            for c in cited_ids
+            if by_id[c].service_name in names
+            and _norm(by_id[c].service_name.replace(".", "\u2024")) in said
+        }
+        own = [by_id[c].text for c in cited_ids if by_id[c].service_slug in named]
+        if named and not _numbers_hold(sentence, own):
+            return False
+    return True
