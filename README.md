@@ -35,7 +35,7 @@ A few things make search work for the people it's meant for:
 
 - Ask found an average of 0.898 of each question's relevant services in its top 5 over the 77 answerable questions, and 0.921 over the 42 held-out ones.
 - Directory search over the real data had Recall@10 of 0.81 (dev) and 0.82 (held-out).
-- With the live model the public site uses (`openai/gpt-oss-120b` on Groq) and the search-word fallback described below, Ask reached the right outcome (answer, ask which need, or decline) on 106 of the 108 Ask questions in the run of the code now live (107 in the two runs before it: one question's search words vary between runs). It declined all 31 that the listings can't answer, and every citation checked out. Per-query output is in `data/eval/results/`.
+- With the live model the public site uses (`openai/gpt-oss-120b` on Groq) and the search-word fallback described below, Ask reached the right outcome (answer, ask which need, or decline) on all 108 Ask questions in the last full run (2026-12-13), declined all 31 that the listings can't answer, and every one of its 133 citations checked out. That run predates the short written answer Ask now opens with (D-060), which was checked on 18 targeted questions instead (18 right, no outcome changed): a full run takes about 118 model calls, and the provider now allows 100 a day. Per-query output is in `data/eval/results/`.
 
 The query sets were written for this project and haven't been reviewed by anyone outside it. What didn't work, such as a multilingual embedding model that couldn't tell unanswerable questions from real ones, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 

@@ -37,7 +37,10 @@ def main(argv: list[str] | None = None) -> int:
     grant.add_argument("role", choices=["member", "editor", "admin"])
     grant.add_argument("--operator", required=True, help="who is running this, for the audit log")
     sub.add_parser("reindex", help="rebuild assistant chunks that are missing or out of date")
-    ev = sub.add_parser("eval-assistant", help="run the assistant evaluation set (no live calls)")
+    ev = sub.add_parser(
+        "eval-assistant",
+        help="run the assistant evaluation set (live calls if the provider is configured)",
+    )
     ev.add_argument("path", type=Path)
     ev.add_argument("--out", type=Path, help="write full results as JSON here")
     ev.add_argument(
