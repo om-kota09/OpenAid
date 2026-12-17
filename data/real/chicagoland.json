@@ -180,7 +180,7 @@
       "key": "mto-assist",
       "url": "https://www.tenants-rights.org/get-assistance/",
       "publisher": "Metropolitan Tenants Organization",
-      "retrieved_at": "2026-12-10T19:34:40Z"
+      "retrieved_at": "2026-12-17T08:10:02Z"
     },
     {
       "key": "mto-hotline",
@@ -2247,12 +2247,12 @@
       "locations": [
         {
           "label": "MTO office (enter on Harrison St)",
-          "address": "602 S. California Ave.",
+          "address": "601 S. California Ave.",
           "city": "Chicago",
           "county_code": null,
           "hours": "Tuesdays 12:00PM – 4:00 PM; Wednesdays and Thursdays 10:00AM – 4:00PM",
-          "latitude": 41.87373,
-          "longitude": -87.69618
+          "latitude": 41.87374,
+          "longitude": -87.69602
         }
       ],
       "sources": [
@@ -2263,7 +2263,7 @@
         },
         {
           "source": "mto-assist",
-          "excerpt": "We also accept walk-ins at our office (602 S. California Ave., Chicago, IL 60612).",
+          "excerpt": "We also accept walk-ins at our office (601 S. California Ave., Chicago, IL 60612).",
           "supports": "location"
         },
         {
