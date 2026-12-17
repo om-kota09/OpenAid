@@ -17,11 +17,17 @@ async function expectNoSeriousAxeViolations(page: Page) {
 /** Desktop shows a sidebar; narrow screens need the filter drawer opened first. */
 async function openFilters(page: Page) {
   const toggle = page.getByRole("button", { name: /Show filters|Mostrar filtros/ });
+  const sidebar = page.getByRole("complementary");
+  // On a direct page load the server renders the filters before React hydrates them, so for a moment
+  // they are on screen but inert: the phone toggle does not open, and "Update area" falls back to a
+  // native submit that drops every filter. Results are fetched only once hydrated, so wait for the
+  // count ("3 services"). After a client-side navigation the page is already live and this passes at once.
+  await expect(page.locator("#results-heading")).toHaveText(/\d/);
   if (await toggle.isVisible()) {
     await toggle.click();
     return page.locator("[id$='-drawer']");
   }
-  return page.getByRole("complementary");
+  return sidebar;
 }
 
 async function expectNoHorizontalScroll(page: Page) {
