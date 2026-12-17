@@ -122,10 +122,18 @@ export function Results({ locale }: { locale: Locale }) {
     (filters.area ? 1 : 0) +
     (filters.include_unknown ? 1 : 0);
 
+  // Before React hydrates, a submit is the browser's own GET to `action`, which replaces the whole query
+  // string. These hidden fields carry the current filters along so an early submit does not drop them.
+  const hiddenFilters = (omit: string[] = []) =>
+    [...filtersToParams({ ...filters, page: 1 })]
+      .filter(([key]) => !omit.includes(key))
+      .map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />);
+
   // Rendered in the desktop sidebar and the phone drawer; ids take a prefix so they stay unique.
   const filterPanel = (where: "side" | "drawer") => (
     <div className="grid gap-6 divide-y divide-line [&>*:not(:first-child)]:pt-6">
       <form
+        action={pathname}
         onSubmit={(e) => {
           e.preventDefault();
           const typed = draftArea.trim();
@@ -134,11 +142,13 @@ export function Results({ locale }: { locale: Locale }) {
         }}
         className="grid gap-2"
       >
+        {hiddenFilters(["area"])}
         <label htmlFor={`${drawerId}-${where}-area`} className="font-semibold">
           {t.results.area}
         </label>
         <input
           id={`${drawerId}-${where}-area`}
+          name="area"
           value={draftArea}
           maxLength={80}
           onChange={(e) => setDraftArea(e.target.value)}
@@ -207,9 +217,12 @@ export function Results({ locale }: { locale: Locale }) {
         </h1>
         <form
           role="search"
+          action={pathname}
           onSubmit={submitQuery}
           className="flex items-center gap-2 rounded-[18px] border border-line bg-surface p-1.5 shadow-[var(--shadow-raised)] focus-within:ring-2 focus-within:ring-primary"
         >
+          {hiddenFilters()}
+          {/* No name on purpose: search words never go into a URL (D-008), even on an early submit. */}
           <label htmlFor={qId} className="sr-only">
             {t.results.searchLabel}
           </label>
