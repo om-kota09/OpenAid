@@ -1,6 +1,6 @@
 # Real data: source registry
 
-`chicagoland.json` holds 101 services from 55 organizations, citing 114 source pages, for Cook, DuPage, Kane and Will counties (some statewide or national).
+`chicagoland.json` holds 101 services from 55 organizations and 114 source records, of which 112 are cited by a service (`ehi-about` and `hana-contact` are cited by none; the weekly source check fetches all 114), for Cook, DuPage, Kane and Will counties (some statewide or national).
 
 Services per category (a service can be in more than one): legal 19, health 21, housing 17, benefits 17, English and citizenship classes 16, food 14, domestic violence help 10, jobs 9.
 
