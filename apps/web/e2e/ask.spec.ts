@@ -1,9 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { waitForAnimations } from "./animations";
+
 async function expectAccessible(page: Page) {
   await expect(page).toHaveTitle(/\S/);
   await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
+  await waitForAnimations(page);
   const results = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);

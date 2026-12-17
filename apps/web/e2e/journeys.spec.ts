@@ -1,10 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import { waitForAnimations } from "./animations";
+
 async function expectNoSeriousAxeViolations(page: Page) {
   // Next.js streams metadata, so the <title> can land a moment after a client navigation.
   await expect(page).toHaveTitle(/\S/);
   await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
+  await waitForAnimations(page);
   // axe bundles its own playwright-core types, hence the cast.
   const results = await new AxeBuilder({ page: page as never }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
